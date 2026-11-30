@@ -30,7 +30,8 @@ const offP = p => p.de > p.preco && p.preco ? Math.round((1 - p.preco / p.de) * 
 const vendN = p => { const m = String(p.vendidos || '').match(/([\d.]+)\s*(mil)?/); return m ? parseFloat(m[1].replace('.', '')) * (m[2] ? 1000 : 1) : 0; };
 const TODOS = (() => { const v = new Set(), out = []; for (const p of [...PRODUTOS, ...PECAS]) { if (!p.preco || v.has(p.link)) continue; v.add(p.link); out.push(p); } return out; })();
 const ESP = {
-  'black-november': () => TODOS.filter(p => offP(p) >= 3).sort((a, b) => offP(b) - offP(a)).map(p => ({ ...p, rot: offP(p) + '% OFF' })),
+  'ofertas': () => TODOS.filter(p => offP(p) >= 3).sort((a, b) => offP(b) - offP(a)).map(p => ({ ...p, rot: offP(p) + '% OFF' })),
+  'black-november': () => ESP.ofertas(),
   'fueltech': () => TODOS.filter(p => /fueltech|ft ?(250|300|450|550|600|700)\b/i.test(p.nome + ' ' + (p.marca || ''))).sort((a, b) => offP(b) - offP(a) || vendN(b) - vendN(a)).map(p => ({ ...p, rot: offP(p) ? offP(p) + '% OFF' : (p.marca || 'FuelTech') })),
   'ofertas-turbo': () => TODOS.filter(p => p.categoria === 'turbo' || /turbo|turbina|wastegate|blow ?off|intercooler/i.test(p.nome)).sort((a, b) => offP(b) - offP(a) || vendN(b) - vendN(a)).map(p => ({ ...p, rot: offP(p) ? offP(p) + '% OFF' : (p.marca || 'Turbo') })),
   'ofertas-opala': () => TODOS.filter(p => p.modelo === 'opala' || /opala/i.test(p.nome)).sort((a, b) => offP(b) - offP(a) || vendN(b) - vendN(a)).map(p => ({ ...p, rot: offP(p) ? offP(p) + '% OFF' : (p.tipo || 'Opala') })),
