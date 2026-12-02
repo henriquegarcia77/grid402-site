@@ -7,64 +7,121 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="stylesheet" href="style.css?v=6">
 <style>
-.ct{max-width:520px;margin:0 auto;padding:48px 20px 60px;color:#1d1d1f;font-size:16px}
-.ct h1{font-size:34px;letter-spacing:-.03em;margin-bottom:6px}.ct .sub{color:#6e6e73;margin-bottom:22px}
-.tabs{display:flex;gap:6px;margin-bottom:16px}.tabs button{flex:1;padding:11px;border:1px solid #d2d2d7;background:#fff;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer}.tabs .on{background:#111;color:#fff;border-color:#111}
-.ct form{display:grid;gap:10px}.ct input[type=text],.ct input[type=email],.ct input[type=password]{padding:13px 14px;border:1px solid #d2d2d7;border-radius:10px;font:16px Inter,sans-serif}
-.ct label.ck{display:flex;gap:9px;font-size:14px;line-height:1.45;color:#424245;align-items:flex-start}.ct label.ck input{margin-top:3px}
-.ct .bt{background:#e10600;color:#fff;border:0;border-radius:10px;padding:14px;font:700 16px Inter,sans-serif;cursor:pointer}.ct .bt2{background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
-.ct .msg{font-size:14px;color:#e10600;min-height:18px}.ct a{color:#e10600;font-weight:600}.hp{position:absolute;left:-9999px}
-.box{background:#f5f5f7;border-radius:14px;padding:18px;margin:14px 0}.it{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e5e5ea}.it img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:8px}
+body{background:#f0f1f3}
+.ac{max-width:1100px;margin:0 auto;padding:44px 20px 70px;position:relative;font-family:Inter,system-ui,sans-serif;color:#111}
+.ac .vl{position:absolute;right:20px;top:44px;background:#e10600;color:#fff;border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px;text-decoration:none}
+.col{max-width:650px}
+.ac h1{text-align:center;font-size:28px!important;line-height:1.2!important;letter-spacing:-.02em;margin:0 0 8px!important;padding:0!important}.ac .sub{text-align:center;font-size:14px;color:#333;margin:0 0 22px}
+#gbtn,#gbtn2{display:flex;justify-content:center;margin-bottom:22px}#gbtn:empty,#gbtn2:empty{margin:0}
+.card{background:#fff;border-radius:14px;padding:36px;display:grid;gap:10px}
+.card input[type=text],.card input[type=email],.card input[type=password]{width:100%;padding:13px 14px;border:1px solid #dcdde0;border-radius:8px;font:15px Inter,sans-serif;background:#fff}
+.card input:focus{outline:2px solid #e10600;border-color:transparent}
+.esq{text-align:right;font-size:13px;margin:2px 0 4px}.esq a,.ac .lk{color:#111;text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit;padding:0}
+.bt{width:100%;background:#e10600;color:#fff;border:1px solid #e10600;border-radius:8px;padding:14px;font:700 15px Inter,sans-serif;text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
+.bt:hover{background:#c00500}.bt.o{background:#fff;color:#111;border-color:#e10600}.bt.o:hover{background:#fff5f5}
+.ou{display:flex;align-items:center;gap:14px;margin:30px 0 26px;font-weight:700;font-size:13px}.ou:before,.ou:after{content:"";flex:1;height:1px;background:#cfd0d4}
+.ck{display:flex;gap:9px;font-size:13.5px;line-height:1.45;color:#333;align-items:flex-start;text-align:left}.ck input{margin-top:3px;accent-color:#e10600}.ck a{color:#e10600;font-weight:600}
+.msg{font-size:14px;color:#e10600;min-height:18px;margin:0;text-align:center}.msg.v{color:#1a7f37}
+.hp{position:absolute;left:-9999px}[hidden]{display:none!important}
+.box{background:#fff;border-radius:14px;padding:22px;margin:14px 0}.box b{font-size:16px}
+.it{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;color:#111;text-decoration:none}.it img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:#fafafa}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .bt{width:auto;padding:10px 16px;font-size:13px}
+@media(max-width:760px){.ac{padding-top:24px}.ac .vl{position:static;display:inline-block;margin-bottom:18px}.card{padding:22px}}
 </style>
 </head>
 <body>
 <div id="hdr"></div>
-<main class="ct">
-<div id="fora" hidden>
-<h1>Minha conta</h1><p class="sub">Salve seu projeto em qualquer aparelho e receba aviso quando as peças baixarem de preço.</p>
-<div class="tabs"><button id="tC" class="on">Criar conta</button><button id="tE">Entrar</button></div>
-<form id="fC" autocomplete="on">
-<input type="text" name="nome" placeholder="Seu nome" maxlength="60" required autocomplete="given-name">
-<input type="email" name="email" placeholder="Seu e-mail" required autocomplete="email">
+<main class="ac">
+<a class="vl" href="loja.html">&lt; Voltar à loja</a>
+<div class="col">
+
+<section id="vLogin" hidden>
+<h1>Acesse sua conta</h1><p class="sub">Preencha seus dados de login para acessar seu projeto e seus avisos de oferta</p>
+<div id="gbtn"></div>
+<form class="card" id="fE">
+<input type="email" name="email" placeholder="E-mail" required autocomplete="email">
+<input type="password" name="senha" placeholder="Senha" required autocomplete="current-password">
+<div class="esq">Esqueceu sua senha? <a data-v="vRec">Recuperar</a></div>
+<button class="bt">Entrar</button><p class="msg" id="mE"></p>
+</form>
+<div class="ou">OU</div>
+<button class="bt" data-v="vCad">Primeiro acesso? <u>Cadastre-se</u></button>
+</section>
+
+<section id="vCad" hidden>
+<h1>Criar conta</h1><p class="sub">Salve seu projeto em qualquer aparelho e receba aviso quando as peças baixarem de preço</p>
+<div id="gbtn2"></div>
+<form class="card" id="fC">
+<input type="text" name="nome" placeholder="Nome" maxlength="60" required autocomplete="given-name">
+<input type="email" name="email" placeholder="E-mail" required autocomplete="email">
 <input type="password" name="senha" placeholder="Senha (mínimo 8 caracteres)" minlength="8" required autocomplete="new-password">
 <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="ck"><input type="checkbox" name="termos" required> <span>Li e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
-<label class="ck"><input type="checkbox" name="promo"> <span>Quero receber e-mails quando peças do meu projeto entrarem em oferta (opcional, dá para cancelar quando quiser).</span></label>
-<button class="bt">Criar conta</button><p class="msg" id="mC"></p></form>
-<form id="fE" hidden>
-<input type="email" name="email" placeholder="Seu e-mail" required autocomplete="email">
-<input type="password" name="senha" placeholder="Senha" required autocomplete="current-password">
-<button class="bt">Entrar</button><p class="msg" id="mE"></p></form>
-</div>
-<div id="dentro" hidden>
-<h1>Olá, <span id="nm"></span></h1><p class="sub" id="em"></p>
-<div class="box"><b>Meu projeto</b><div id="lst"></div><p style="margin-top:10px"><a href="loja.html">Adicionar peças na loja →</a></p></div>
+<label class="ck"><input type="checkbox" name="promo"> <span>Quero receber e-mails quando peças do meu projeto entrarem em oferta (opcional).</span></label>
+<button class="bt">Criar conta</button><p class="msg" id="mC"></p>
+</form>
+<div class="ou">OU</div>
+<button class="bt o" data-v="vLogin">Já tenho conta? <u>Entrar</u></button>
+</section>
+
+<section id="vGoo" hidden>
+<h1>Quase lá</h1><p class="sub">Para criar sua conta com o Google, confirme abaixo</p>
+<div class="card">
+<label class="ck"><input type="checkbox" id="gT"> <span>Li e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+<label class="ck"><input type="checkbox" id="gP"> <span>Quero receber e-mails quando peças do meu projeto entrarem em oferta (opcional).</span></label>
+<button class="bt" id="gOk">Criar conta</button><p class="msg" id="mG"></p></div>
+</section>
+
+<section id="vRec" hidden>
+<h1>Recuperar senha</h1><p class="sub">Digite seu e-mail e enviaremos um link para criar uma nova senha</p>
+<form class="card" id="fR"><input type="email" name="email" placeholder="E-mail" required autocomplete="email"><button class="bt">Enviar link</button><p class="msg" id="mR"></p></form>
+<div class="ou">OU</div><button class="bt o" data-v="vLogin">Voltar para o login</button>
+</section>
+
+<section id="vNova" hidden>
+<h1>Criar nova senha</h1><p class="sub">Escolha uma senha com pelo menos 8 caracteres</p>
+<form class="card" id="fN"><input type="password" name="senha" placeholder="Nova senha" minlength="8" required autocomplete="new-password"><button class="bt">Salvar senha</button><p class="msg" id="mN"></p></form>
+</section>
+
+<section id="vDentro" hidden>
+<h1 style="text-align:left">Olá, <span id="nm"></span></h1><p class="sub" style="text-align:left" id="em"></p>
+<div class="box"><b>Meu projeto</b><div id="lst"></div><p style="margin:12px 0 0"><a href="loja.html" style="color:#e10600;font-weight:700">Adicionar peças na loja →</a></p></div>
 <div class="box"><label class="ck"><input type="checkbox" id="pr"> <span>Receber e-mail quando peças do meu projeto entrarem em oferta.</span></label></div>
-<div class="box"><b>Seus dados (LGPD)</b><p style="font-size:14px;color:#424245;margin:6px 0 10px">Você pode baixar tudo o que guardamos sobre você ou excluir sua conta de vez.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="bt bt2" style="padding:10px 14px;text-decoration:none;border-radius:10px" href="/api/conta/meus-dados">Baixar meus dados</a><button class="bt bt2" id="ex" style="padding:10px 14px">Excluir conta</button><button class="bt bt2" id="sa" style="padding:10px 14px">Sair</button></div><p class="msg" id="mX"></p></div>
+<div class="box"><b>Seus dados (LGPD)</b><p style="font-size:14px;color:#444;margin:6px 0 12px">Baixe tudo o que guardamos sobre você ou exclua sua conta de vez.</p>
+<div class="row"><a class="bt o" style="text-decoration:none" href="/api/conta/meus-dados">Baixar meus dados</a><button class="bt o" id="ex">Excluir conta</button><button class="bt" id="sa">Sair</button></div><p class="msg" id="mX"></p></div>
+</section>
 </div>
 </main>
-<script src="config.js"></script><script src="header.js?v=11"></script><script src="common.js"></script>
+<script src="config.js"></script><script src="header.js?v=12"></script><script src="common.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const api=(r,o)=>fetch('/api/conta/'+r,o).then(async x=>{let d={};try{d=await x.json()}catch(e){};if(!x.ok)throw new Error(d.erro||'Não foi possível agora. Tente de novo.');return d});
+const V=['vLogin','vCad','vGoo','vRec','vNova','vDentro'];const ver=v=>{V.forEach(x=>$(x).hidden=x!==v);scrollTo(0,0)};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=e=>{e.preventDefault();ver(b.dataset.v)});
+const api=(r,o)=>fetch('/api/conta/'+r,o).then(async x=>{let d={};try{d=await x.json()}catch(e){};if(!x.ok){const er=new Error(d.erro||'Não foi possível agora. Tente de novo.');er.d=d;throw er}return d});
 const post=(r,b)=>api(r,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
 const proj=()=>{try{return JSON.parse(localStorage.getItem('g402projeto')||'[]')}catch(e){return[]}};
-$('tC').onclick=()=>{$('tC').className='on';$('tE').className='';$('fC').hidden=false;$('fE').hidden=true};
-$('tE').onclick=()=>{$('tE').className='on';$('tC').className='';$('fE').hidden=false;$('fC').hidden=true};
+const go=()=>location.href='conta.html';
+$('fE').onsubmit=e=>{e.preventDefault();const f=e.target;$('mE').textContent='Entrando…';post('entrar',{email:f.email.value,senha:f.senha.value}).then(go).catch(x=>$('mE').textContent=x.message)};
 $('fC').onsubmit=e=>{e.preventDefault();const f=e.target;$('mC').textContent='Criando…';
- post('cadastro',{nome:f.nome.value,email:f.email.value,senha:f.senha.value,site:f.site.value,termos:f.termos.checked,promo:f.promo.checked,itens:proj()}).then(()=>location.reload()).catch(x=>$('mC').textContent=x.message)};
-$('fE').onsubmit=e=>{e.preventDefault();const f=e.target;$('mE').textContent='Entrando…';
- post('entrar',{email:f.email.value,senha:f.senha.value}).then(()=>location.reload()).catch(x=>$('mE').textContent=x.message)};
-$('sa').onclick=()=>post('sair',{}).then(()=>location.reload());
-$('ex').onclick=()=>{const s=prompt('Para excluir sua conta e todos os dados, digite sua senha:');if(!s)return;
+ post('cadastro',{nome:f.nome.value,email:f.email.value,senha:f.senha.value,site:f.site.value,termos:f.termos.checked,promo:f.promo.checked,itens:proj()}).then(go).catch(x=>$('mC').textContent=x.message)};
+$('fR').onsubmit=e=>{e.preventDefault();post('recuperar',{email:e.target.email.value}).then(()=>{$('mR').className='msg v';$('mR').textContent='Se o e-mail tiver conta, o link chega em instantes. Veja também o spam.'}).catch(x=>$('mR').textContent=x.message)};
+const tk=new URLSearchParams(location.search).get('nova');
+$('fN').onsubmit=e=>{e.preventDefault();post('nova-senha',{token:tk,senha:e.target.senha.value}).then(go).catch(x=>$('mN').textContent=x.message)};
+// Google
+let cred='';const gLogin=c=>{cred=c.credential;post('google',{credential:cred}).then(go).catch(x=>{if(x.d&&x.d.precisaTermos)ver('vGoo');else alert(x.message)})};
+$('gOk').onclick=()=>{if(!$('gT').checked){$('mG').textContent='É preciso aceitar a Política de Privacidade.';return}
+ post('google',{credential:cred,termos:true,promo:$('gP').checked,itens:proj()}).then(go).catch(x=>$('mG').textContent=x.message)};
+api('config').then(c=>{if(!c.google)return;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+ s.onload=()=>{google.accounts.id.initialize({client_id:c.google,callback:gLogin});['gbtn','gbtn2'].forEach(id=>google.accounts.id.renderButton($(id),{type:'icon',shape:'square',theme:'outline',size:'large'}))};document.head.append(s)}).catch(()=>{});
+// estado
+$('sa').onclick=()=>post('sair',{}).then(go);
+$('ex').onclick=()=>{const s=prompt('Para excluir sua conta e todos os dados, digite sua senha (ou EXCLUIR se entrou com o Google):');if(!s)return;
  post('excluir',{senha:s}).then(()=>{try{localStorage.removeItem('g402projeto')}catch(e){};$('mX').textContent='Conta excluída.';setTimeout(()=>location.href='/',1500)}).catch(x=>$('mX').textContent=x.message)};
-api('eu').then(u=>{if(!u.logado){$('fora').hidden=false;return}
- $('dentro').hidden=false;$('nm').textContent=u.nome;$('em').textContent=u.email;$('pr').checked=u.promo;
- $('pr').onchange=()=>post('preferencias',{promo:$('pr').checked});
- api('carrinho').then(d=>{const l=d.itens||[];$('lst').innerHTML=l.length?'':'<p style="color:#6e6e73;font-size:14px;margin-top:6px">Nenhuma peça ainda.</p>';
-  l.forEach(i=>{const a=document.createElement('a');a.className='it';a.href=i.link;a.target='_blank';a.rel='noopener sponsored';a.style.color='#1d1d1f';
+if(tk){ver('vNova')}else api('eu').then(u=>{if(!u.logado){ver(location.hash==='#cadastro'?'vCad':'vLogin');return}
+ ver('vDentro');$('nm').textContent=u.nome;$('em').textContent=u.email;$('pr').checked=u.promo;$('pr').onchange=()=>post('preferencias',{promo:$('pr').checked});
+ api('carrinho').then(d=>{const l=d.itens||[];if(!l.length)$('lst').innerHTML='<p style="color:#666;font-size:14px;margin-top:8px">Nenhuma peça ainda.</p>';
+  l.forEach(i=>{const a=document.createElement('a');a.className='it';a.href=i.link;a.target='_blank';a.rel='noopener sponsored';
    if(i.img){const im=document.createElement('img');im.src=i.img;im.alt='';a.append(im)}const t=document.createElement('span');t.textContent=i.nome||'Peça';a.append(t);$('lst').append(a)})})
-}).catch(()=>{$('fora').hidden=false;$('mC').textContent='Contas em ativação. Volte em breve.'});
+}).catch(()=>{ver('vLogin');$('mE').textContent='Contas em ativação. Volte em breve.'});
 </script>
 </body></html>

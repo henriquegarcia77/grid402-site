@@ -62,7 +62,7 @@ body.g4sticky .g4fab{bottom:100px}
 const wrap=document.createElement('div');wrap.innerHTML=`
 <button class="g4fab" id="g4fab">🛒 Meu projeto <i id="g4n">0</i></button>
 <div class="g4ov" id="g4ov"></div>
-<div class="g4clip"><aside class="g4dr" aria-label="Meu projeto"><div class="g4hd"><small>// MONTE SEU PROJETO</small><h3>Meu projeto</h3><p id="g4sub"></p><a id="g4acc" href="conta.html" style="font-size:13px;font-weight:700;color:#e10600">Crie uma conta e receba aviso quando baixar o preço →</a><button class="g4x" id="g4x" aria-label="Fechar">✕</button></div>
+<div class="g4clip"><aside class="g4dr" aria-label="Meu projeto"><div class="g4hd"><small>// MONTE SEU PROJETO</small><h3>Meu projeto</h3><p id="g4sub"></p><a id="g4acc" href="conta.html#cadastro" style="font-size:13px;font-weight:700;color:#e10600">Crie uma conta e receba aviso quando baixar o preço →</a><button class="g4x" id="g4x" aria-label="Fechar">✕</button></div>
 <div class="g4ls" id="g4ls"></div>
 <div class="g4ft"><div class="g4tot"><span>Total estimado</span><b id="g4tot">R$ 0</b></div>
 <button class="g4bt g4b1" id="g4all">Abrir no Mercado Livre</button>
