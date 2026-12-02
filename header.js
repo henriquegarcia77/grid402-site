@@ -17,12 +17,12 @@ const here=p=>{const a=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')
 const st=document.createElement('style');st.textContent=`
 .snav{position:sticky;top:0;z-index:100;background:#0b0b0d;color:#fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 1px 0 #1f1f22}
 .snav a{color:inherit;text-decoration:none}
-.snav .r1{max-width:1280px;margin:0 auto;padding:10px 22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
-.snav .sf{display:flex;align-items:center;gap:10px;background:#1c1c1f;border:1px solid #2c2c30;border-radius:999px;padding:8px 14px;max-width:340px}
+.snav .r1{max-width:1280px;margin:0 auto;padding:6px 22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.snav .sf{display:flex;align-items:center;gap:8px;background:#1c1c1f;border:1px solid #2c2c30;border-radius:999px;padding:0 14px;height:40px;max-width:320px;min-width:0;box-sizing:border-box}
 .snav .sf svg,.snav .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;flex:none}
-.snav .sf input{background:none;border:0;outline:0;color:#fff;font:500 14px Inter,sans-serif;width:100%}
+.snav .sf input{background:none!important;border:0!important;outline:0!important;box-shadow:none!important;color:#fff;font:500 14px Inter,sans-serif;width:100%;min-width:0;padding:0!important;margin:0!important;height:auto!important;border-radius:0!important}
 .snav .sf input::placeholder{color:#8e8e93;text-transform:uppercase;font-size:12.5px;letter-spacing:.04em}
-.snav .hlogo{height:46px;width:auto;display:block}
+.snav .hlogo{height:40px;width:auto;display:block}
 .snav .rt{display:flex;justify-content:flex-end;align-items:center;gap:18px;font:600 13px Inter,sans-serif}
 .snav .rt a.tl{color:#c7c7cc}.snav .rt a.tl:hover,.snav .rt a.tl.cur{color:#fff}
 .snav .hi{position:relative;display:grid;place-items:center;width:40px;height:40px;background:none;border:0;color:#fff;cursor:pointer;padding:0}.snav .hi svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.snav .hi:hover{color:#e10600}.snav #hCnt{position:absolute;top:1px;right:-2px;background:#e10600;color:#fff;font:700 11px Inter,sans-serif;font-style:normal;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 4px}.snav #hCnt.on{display:grid}
@@ -30,14 +30,15 @@ const st=document.createElement('style');st.textContent=`
 .snav .r2{border-top:1px solid #1f1f22}
 .snav .r2 ul{max-width:1280px;margin:0 auto;padding:0 22px;list-style:none;display:flex;justify-content:space-between;gap:6px;overflow-x:auto;scrollbar-width:none}
 .snav .r2 ul::-webkit-scrollbar{display:none}
-.snav .r2 a{display:block;padding:12px 6px;font:600 13px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#e5e5ea;border-bottom:2px solid transparent}
+.snav .r2 a{display:block;padding:10px 6px;font:600 12.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#e5e5ea;border-bottom:2px solid transparent}
 .snav .r2 a:hover,.snav .r2 a.cur{color:#fff;border-color:#e10600}.snav .r2 a.hot{color:#ff453a}
 .strust{background:#1a1a1d;color:#fff;font-family:Inter,system-ui,sans-serif}
-.strust ul{max-width:1280px;margin:0 auto;padding:10px 22px;list-style:none;display:flex;justify-content:space-between;gap:18px;overflow-x:auto;scrollbar-width:none}
+.strust ul{max-width:1280px;margin:0 auto;padding:7px 22px;list-style:none;display:flex;justify-content:space-between;gap:18px;overflow-x:auto;scrollbar-width:none}
 .strust li{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:12.5px;color:#c7c7cc}
 .strust li b{display:block;color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
 .strust svg{width:26px;height:26px;fill:none;stroke:#ff3b30;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .snav .mb{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:1150px){.snav .rt a.tl{display:none}.snav .rt{gap:6px}}
 @media(max-width:860px){.snav .r1{grid-template-columns:auto 1fr auto;padding:8px 14px}.snav .sf{order:3;grid-column:1/-1;max-width:none}.snav .hlogo{height:38px}.snav .rt a.tl{display:none}.snav .r2 ul{justify-content:flex-start;padding:0 14px}.strust ul{padding:8px 14px}}
 body>nav:not(.gnav):not(.snav){display:none}`;document.head.appendChild(st);
 const T=(ic,b,s)=>`<li><svg viewBox="0 0 24 24">${ic}</svg><span><b>${b}</b>${s}</span></li>`;
