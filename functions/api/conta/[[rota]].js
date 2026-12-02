@@ -1,4 +1,4 @@
-import {json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde}  from '../_util.js';
+import {json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde,pronto} from '../_util.js';
 const ck=(t,max)=>`g402s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${max}`;
 async function sessao(env,uid){const t=rnd(32);await env.DB.prepare('INSERT INTO sessoes(token,uid,expira) VALUES(?,?,?)').bind(await sha(t),uid,Date.now()+2592e6).run();return ck(t,2592000)}
 const itensOk=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.link==='string'&&/^https:\/\/meli\.la\//.test(x.link)).slice(0,100).map(x=>({link:x.link,nome:limpa(x.nome||x.t,140),img:/^https:\/\//.test(x.img||'')?String(x.img).slice(0,300):'',preco:Number(x.preco)||0})):[];
