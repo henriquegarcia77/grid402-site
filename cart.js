@@ -5,7 +5,8 @@ if(window.__g4cart)return;window.__g4cart=1;
 const KEY='g402projeto';
 const brl=v=>v?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'';
 let cart=[];try{cart=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){};paint()};
+let logado=false,tmS;const sync=()=>{if(!logado)return;clearTimeout(tmS);tmS=setTimeout(()=>fetch('/api/conta/carrinho',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({itens:cart})}).catch(()=>{}),600)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){};paint();sync()};
 const code=l=>(l.match(/meli\.la\/(\w+)/)||[])[1];
 const g=n=>{try{return eval(n)}catch(e){return window[n]||[]}};
 const pools=()=>[].concat(g('PRODUTOS')||[],(g('PECAS_ANTIGOS')||[]).map(p=>({...p,marca:p.marca||p.tipo})),g('VESTUARIO')||[]);
@@ -61,7 +62,7 @@ body.g4sticky .g4fab{bottom:100px}
 const wrap=document.createElement('div');wrap.innerHTML=`
 <button class="g4fab" id="g4fab">🛒 Meu projeto <i id="g4n">0</i></button>
 <div class="g4ov" id="g4ov"></div>
-<div class="g4clip"><aside class="g4dr" aria-label="Meu projeto"><div class="g4hd"><small>// MONTE SEU PROJETO</small><h3>Meu projeto</h3><p id="g4sub"></p><button class="g4x" id="g4x" aria-label="Fechar">✕</button></div>
+<div class="g4clip"><aside class="g4dr" aria-label="Meu projeto"><div class="g4hd"><small>// MONTE SEU PROJETO</small><h3>Meu projeto</h3><p id="g4sub"></p><a id="g4acc" href="conta.html" style="font-size:13px;font-weight:700;color:#e10600">Crie uma conta e receba aviso quando baixar o preço →</a><button class="g4x" id="g4x" aria-label="Fechar">✕</button></div>
 <div class="g4ls" id="g4ls"></div>
 <div class="g4ft"><div class="g4tot"><span>Total estimado</span><b id="g4tot">R$ 0</b></div>
 <button class="g4bt g4b1" id="g4all">Abrir no Mercado Livre</button>
@@ -127,6 +128,8 @@ if(sp){const codes=sp.split(/[.,]/).filter(Boolean);
   if(miss&&!(g('PECAS_ANTIGOS')||[]).length){const s=document.createElement('script');s.src=new URL('antigos.js',document.querySelector('script[src*="cart.js"]').src).href;s.onload=go;s.onerror=go;document.head.appendChild(s)}else go()}
 function addMany(list){let n=0;list.forEach(p=>{if(p&&p.link&&!has(p.link)){cart.push({link:p.link,nome:p.nome,img:p.img||'',preco:p.preco||p.v||0});n++}});save();open();toast(n?`${n} peças adicionadas ao projeto 🏁`:'Essas peças já estão no projeto')}
 window.G4projeto={open,add,addMany};
+fetch('/api/conta/eu').then(r=>r.ok?r.json():null).then(u=>{if(!u||!u.logado)return;logado=true;const a=document.getElementById('g4acc');if(a)a.textContent='✓ Salvo na sua conta ('+u.nome+')';
+ return fetch('/api/conta/carrinho').then(r=>r.json()).then(d=>{const ant=cart.length;(d.itens||[]).forEach(i=>{if(!has(i.link))cart.push({link:i.link,nome:i.nome||i.t||'Peça do projeto',img:i.img||'',preco:i.preco||0})});save()})}).catch(()=>{});
 /* ===== Oferta ao sair (exit-intent): 1x por sessão ===== */
 (()=>{let shown=false;try{shown=sessionStorage.getItem('g4exit')==='1'}catch(e){}
 const t0=Date.now();

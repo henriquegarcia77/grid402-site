@@ -1,0 +1,33 @@
+export const json=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...h}});
+export const emailOk=e=>typeof e==='string'&&e.length<=120&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+export const limpa=(s,n=80)=>String(s||'').replace(/[<>"'`]/g,'').trim().slice(0,n);
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+export const rnd=(n=32)=>hex(crypto.getRandomValues(new Uint8Array(n)));
+export const sha=async s=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+export async function hashSenha(senha,salt=rnd(16)){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:100000},k,256);
+  return `pbkdf2$${salt}$${hex(b)}`;
+}
+export async function confere(senha,guardada){const salt=guardada.split('$')[1];return (await hashSenha(senha,salt))===guardada}
+// limite simples por IP: max tentativas em 15 min
+export async function limite(env,req,acao,max=10){
+  const ip=req.headers.get('cf-connecting-ip')||'x';const ch=acao+':'+await sha(ip);const agora=Date.now();
+  const r=await env.DB.prepare('SELECT n,ate FROM tentativas WHERE chave=?').bind(ch).first();
+  if(r&&r.ate>agora){if(r.n>=max)return false;await env.DB.prepare('UPDATE tentativas SET n=n+1 WHERE chave=?').bind(ch).run();}
+  else await env.DB.prepare('INSERT OR REPLACE INTO tentativas(chave,n,ate) VALUES(?,1,?)').bind(ch,agora+9e5).run();
+  return true;
+}
+export async function usuario(env,req){
+  const m=(req.headers.get('cookie')||'').match(/g402s=([a-f0-9]{64})/);if(!m)return null;
+  const s=await env.DB.prepare('SELECT uid,expira FROM sessoes WHERE token=?').bind(await sha(m[1])).first();
+  if(!s||s.expira<Date.now())return null;
+  return env.DB.prepare('SELECT id,nome,email,promo,criado_em FROM usuarios WHERE id=?').bind(s.uid).first();
+}
+export async function enviaEmail(env,para,nome,assunto,html){
+  if(!env.BREVO_KEY)return false;
+  const r=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_KEY,'content-type':'application/json'},
+    body:JSON.stringify({sender:{name:'Grid 402 Performance',email:env.EMAIL_REMETENTE||'contato@grid402performance.com.br'},to:[{email:para,name:nome||para}],subject:assunto,htmlContent:html})});
+  return r.ok;
+}
+export const molde=(titulo,corpo,rodape='')=>`<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1d1d1f"><div style="background:#0a0a0a;color:#fff;padding:18px 22px;font-weight:800;font-size:20px">GRID <span style="color:#e10600">402</span> PERFORMANCE</div><div style="padding:22px"><h2 style="margin:0 0 12px">${titulo}</h2>${corpo}</div><div style="padding:14px 22px;font-size:12px;color:#6e6e73;border-top:1px solid #eee">${rodape}Você recebe este e-mail porque se cadastrou em grid402performance.com.br. <a href="https://grid402performance.com.br/politica-de-privacidade">Política de privacidade</a></div></div>`;

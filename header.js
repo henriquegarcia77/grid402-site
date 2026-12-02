@@ -43,7 +43,7 @@ document.getElementById('hdr').outerHTML=`
  <div class="r1">
   <form class="sf" id="searchForm" role="search">${SEARCH}<input id="q" placeholder="Buscar seu produto" autocomplete="off" aria-label="Buscar produto"></form>
   <a href="/" aria-label="Grid 402 Performance — início">${LOGO}</a>
-  <div class="rt">${top.map(l=>`<a class="tl${here(l[1])?' cur':''}" href="${l[1]}">${l[0]}</a>`).join('')}<button class="ic" id="hProj" aria-label="Meu projeto">${BAG}<span>Projeto</span></button></div>
+  <div class="rt">${top.map(l=>`<a class="tl${here(l[1])?' cur':''}" href="${l[1]}">${l[0]}</a>`).join('')}<a class="tl" href="conta.html" aria-label="Minha conta">Conta</a><button class="ic" id="hProj" aria-label="Meu projeto">${BAG}<span>Projeto</span></button></div>
  </div>
  <div class="r2" role="navigation" aria-label="Categorias"><ul>${cats.map(c=>`<li><a href="${c[1]}" class="${c[2]||''}${here(c[1])?' cur':''}">${c[0]}</a></li>`).join('')}<li><a href="/loja.html"${here('loja.html')?' class="cur"':''}>Todos os produtos</a></li></ul></div>
 </header>
@@ -76,7 +76,7 @@ const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hi
 for(let i=0;i<22;i++){const f=document.createElement('i');const z=2+Math.random()*5;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;s.appendChild(f)}
 document.body.appendChild(s)})();
 
-(()=>{const s=document.createElement('script');s.src=new URL('cart.js?v=3',(document.currentScript&&document.currentScript.src)||location.href).href;s.defer=true;(document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(s)):document.body.appendChild(s))})();
+(()=>{const s=document.createElement('script');s.src=new URL('cart.js?v=4',(document.currentScript&&document.currentScript.src)||location.href).href;s.defer=true;(document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(s)):document.body.appendChild(s))})();
 
 /* ===== Rodapé padrão Grid 402 (todas as páginas, menos o blog) ===== */
 (()=>{
@@ -108,7 +108,7 @@ const html=`<footer class="gfoot"><div class="gw"><div class="gc">
 <div><h6>Loja</h6><ul>${cats.map(c=>`<li><a href="pecas/${c[0]}">${c[1]}</a></li>`).join('')}<li><a href="loja.html"><b>Ver todos →</b></a></li></ul></div>
 <div><h6>Clássicos</h6><ul>${mods.map(m=>`<li><a href="pecas/${m[0]}">Peças ${m[1]}</a></li>`).join('')}<li><a href="loja.html?cat=classicos"><b>Todos os modelos →</b></a></li></ul></div>
 <div><h6>Navegar</h6><ul><li><a href="index.html">Home</a></li><li><a href="sobre">Sobre a Grid 402</a></li><li><a href="politica-de-privacidade">Política de privacidade</a></li><li><a href="loja.html">Loja</a></li><li><a href="na-pista.html">Na pista</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="vestuario.html">Vestuário</a></li><li><a href="blog.html">Blog</a></li></ul></div>
-<div><h6>Ferramentas</h6><ul><li><a href="na-pista.html#tempo">Tempo do carro</a></li><li><a href="na-pista.html">Tempo de reação</a></li><li><a href="na-pista.html">Calculadora de bico</a></li><li><a href="#" onclick="window.G4projeto&&G4projeto.open();return false">🛒 Meu projeto</a></li></ul></div>
+<div><h6>Ferramentas</h6><ul><li><a href="na-pista.html#tempo">Tempo do carro</a></li><li><a href="na-pista.html">Tempo de reação</a></li><li><a href="na-pista.html">Calculadora de bico</a></li><li><a href="#" onclick="window.G4projeto&&G4projeto.open();return false">🛒 Meu projeto</a></li><li><a href="conta.html">Minha conta</a></li></ul></div>
 </div>
 <div class="gb"><span>© ${y} <b>Grid 402 Performance</b>. Todos os direitos reservados.</span><span>Os produtos são vendidos e entregues pelo Mercado Livre. Links de afiliado.</span><span><a href="/politica-de-privacidade" style="color:inherit;text-decoration:underline">Política de Privacidade e Dados</a> · <a href="/sobre" style="color:inherit;text-decoration:underline">Sobre</a></span></div>
 ${'<span id="y" hidden></span>'}</div></footer>`;
@@ -122,3 +122,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  try{window.clarity&&clarity('event','clique_ml');window.clarity&&clarity('set','clique_ml_local',w)}catch(_){}
  try{(window.dataLayer=window.dataLayer||[]).push({event:'clique_ml',ml_local:w,ml_link:a.href,pagina:location.pathname})}catch(_){}
 },true);
+// "Continuar lendo" (newsletter) nos posts mais completos
+(()=>{const G=['3-step-o-que-e-como-funciona','vela-de-ignicao-grau-termico-motor-preparado','turbina-com-folga-no-eixo-sintomas','sonda-wideband-o-que-e-qual-comprar','relacao-de-diferencial-arrancada-como-escolher','lambda-mistura-ar-combustivel-ideal'];
+const m=location.pathname.match(/\/blog\/([\w-]+?)(?:\.html)?$/);if(!m||!G.includes(m[1]))return;
+const s=document.createElement('script');s.src='/gate.js?v=1';s.defer=true;(document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(s)):document.body.appendChild(s))})();

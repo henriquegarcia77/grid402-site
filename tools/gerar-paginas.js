@@ -131,3 +131,8 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sm);
 console.log('páginas geradas:', feitos);
 // data da última conferência de preços (mostrada na home e na loja)
 require('fs').writeFileSync(require('path').join(__dirname,'..','precos-data.js'),`window.PRECOS_EM="${hoje}";\n`);
+// ofertas.json: lista enxuta usada pelo e-mail de promoções do carrinho (functions/api/admin/promos.js)
+{ let todos=[...PRODUTOS,...PECAS]; try{ todos=todos.concat(eval(rd('vestuario.js')+';VESTUARIO')) }catch(e){}
+  const of=todos.filter(p=>p.de&&p.preco&&p.de>p.preco).map(p=>({link:p.link,nome:p.nome||p.titulo,img:p.img,de:p.de,preco:p.preco}));
+  fs.writeFileSync(path.join(ROOT,'ofertas.json'),JSON.stringify({em:hoje,itens:of}));
+  console.log('ofertas.json:',of.length); }

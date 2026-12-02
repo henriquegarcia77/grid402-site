@@ -1,0 +1,6 @@
+-- Banco D1 "grid402" (binding DB). Rodar uma vez no painel do Cloudflare > D1 > Console.
+CREATE TABLE IF NOT EXISTS usuarios(id INTEGER PRIMARY KEY, nome TEXT NOT NULL, email TEXT UNIQUE NOT NULL, senha TEXT NOT NULL, promo INTEGER DEFAULT 0, consent_em TEXT NOT NULL, criado_em TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessoes(token TEXT PRIMARY KEY, uid INTEGER NOT NULL, expira INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS carrinho(uid INTEGER PRIMARY KEY, itens TEXT NOT NULL DEFAULT '[]', atualizado TEXT);
+CREATE TABLE IF NOT EXISTS newsletter(email TEXT PRIMARY KEY, nome TEXT, origem TEXT, consent_em TEXT NOT NULL, token TEXT NOT NULL, ativo INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS tentativas(chave TEXT PRIMARY KEY, n INTEGER, ate INTEGER);

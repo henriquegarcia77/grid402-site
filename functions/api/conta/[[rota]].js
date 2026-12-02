@@ -1,0 +1,51 @@
+import {json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde} from '../_util.js';
+const ck=(t,max)=>`g402s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${max}`;
+async function sessao(env,uid){const t=rnd(32);await env.DB.prepare('INSERT INTO sessoes(token,uid,expira) VALUES(?,?,?)').bind(await sha(t),uid,Date.now()+2592e6).run();return ck(t,2592000)}
+const itensOk=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.link==='string'&&/^https:\/\/meli\.la\//.test(x.link)).slice(0,100).map(x=>({link:x.link,nome:limpa(x.nome||x.t,140),img:/^https:\/\//.test(x.img||'')?String(x.img).slice(0,300):'',preco:Number(x.preco)||0})):[];
+export async function onRequest({request,env,params}){
+  if(!env.DB)return json({erro:'Contas ainda não ativadas.'},503);
+  const rota=(params.rota||[]).join('/'),M=request.method;
+  const body=async()=>{try{return await request.json()}catch(e){return {}}};
+  if(rota==='cadastro'&&M==='POST'){
+    if(!await limite(env,request,'cad',5))return json({erro:'Muitas tentativas. Aguarde 15 minutos.'},429);
+    const b=await body();if(b.site)return json({ok:true});
+    const email=String(b.email||'').trim().toLowerCase(),nome=limpa(b.nome,60),senha=String(b.senha||'');
+    if(!nome||!emailOk(email))return json({erro:'Nome e e-mail válidos são obrigatórios.'},400);
+    if(senha.length<8||senha.length>128)return json({erro:'A senha precisa ter pelo menos 8 caracteres.'},400);
+    if(b.termos!==true)return json({erro:'É preciso aceitar a Política de Privacidade.'},400);
+    if(await env.DB.prepare('SELECT 1 FROM usuarios WHERE email=?').bind(email).first())return json({erro:'Este e-mail já tem conta. Faça login.'},409);
+    const agora=new Date().toISOString();
+    const r=await env.DB.prepare('INSERT INTO usuarios(nome,email,senha,promo,consent_em,criado_em) VALUES(?,?,?,?,?,?)').bind(nome,email,await hashSenha(senha),b.promo===true?1:0,agora,agora).run();
+    const uid=r.meta.last_row_id;
+    await env.DB.prepare('INSERT OR REPLACE INTO carrinho(uid,itens,atualizado) VALUES(?,?,?)').bind(uid,JSON.stringify(itensOk(b.itens)),agora).run();
+    await enviaEmail(env,email,nome,'Sua conta na Grid 402 foi criada',molde(`Bem-vindo, ${nome}!`,`<p>Sua conta está pronta. As peças do seu projeto ficam salvas e você pode acessar de qualquer aparelho.</p>${b.promo===true?'<p>Você escolheu receber avisos quando peças do seu projeto entrarem em oferta.</p>':''}<p><a href="https://grid402performance.com.br/conta.html">Minha conta</a></p>`));
+    return json({ok:true,nome},200,{'set-cookie':await sessao(env,uid)});
+  }
+  if(rota==='entrar'&&M==='POST'){
+    if(!await limite(env,request,'login',8))return json({erro:'Muitas tentativas. Aguarde 15 minutos.'},429);
+    const b=await body();const email=String(b.email||'').trim().toLowerCase();
+    const u=await env.DB.prepare('SELECT id,nome,senha FROM usuarios WHERE email=?').bind(email).first();
+    if(!u||!await confere(String(b.senha||''),u.senha))return json({erro:'E-mail ou senha incorretos.'},401);
+    return json({ok:true,nome:u.nome},200,{'set-cookie':await sessao(env,u.id)});
+  }
+  const u=await usuario(env,request);
+  if(rota==='eu')return json(u?{logado:true,nome:u.nome,email:u.email,promo:!!u.promo}:{logado:false});
+  if(!u)return json({erro:'Faça login.'},401);
+  if(rota==='sair'&&M==='POST'){const m=(request.headers.get('cookie')||'').match(/g402s=([a-f0-9]{64})/);if(m)await env.DB.prepare('DELETE FROM sessoes WHERE token=?').bind(await sha(m[1])).run();return json({ok:true},200,{'set-cookie':ck('',0)})}
+  if(rota==='carrinho'){
+    if(M==='PUT'){const b=await body();await env.DB.prepare('INSERT OR REPLACE INTO carrinho(uid,itens,atualizado) VALUES(?,?,?)').bind(u.id,JSON.stringify(itensOk(b.itens)),new Date().toISOString()).run();return json({ok:true})}
+    const c=await env.DB.prepare('SELECT itens FROM carrinho WHERE uid=?').bind(u.id).first();return json({itens:c?JSON.parse(c.itens):[]});
+  }
+  if(rota==='preferencias'&&M==='POST'){const b=await body();await env.DB.prepare('UPDATE usuarios SET promo=? WHERE id=?').bind(b.promo===true?1:0,u.id).run();return json({ok:true})}
+  if(rota==='meus-dados'){ // LGPD art. 18: acesso e portabilidade
+    const c=await env.DB.prepare('SELECT itens,atualizado FROM carrinho WHERE uid=?').bind(u.id).first();
+    return new Response(JSON.stringify({conta:u,projeto:c?JSON.parse(c.itens):[]},null,2),{headers:{'content-type':'application/json','content-disposition':'attachment; filename="meus-dados-grid402.json"'}});
+  }
+  if(rota==='excluir'&&M==='POST'){ // LGPD art. 18: eliminação
+    const b=await body();const s=await env.DB.prepare('SELECT senha FROM usuarios WHERE id=?').bind(u.id).first();
+    if(!await confere(String(b.senha||''),s.senha))return json({erro:'Senha incorreta.'},401);
+    await env.DB.batch([env.DB.prepare('DELETE FROM carrinho WHERE uid=?').bind(u.id),env.DB.prepare('DELETE FROM sessoes WHERE uid=?').bind(u.id),env.DB.prepare('DELETE FROM usuarios WHERE id=?').bind(u.id),env.DB.prepare('DELETE FROM newsletter WHERE email=?').bind(u.email)]);
+    return json({ok:true},200,{'set-cookie':ck('',0)});
+  }
+  return json({erro:'Rota não encontrada'},404);
+}
