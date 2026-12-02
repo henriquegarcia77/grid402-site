@@ -131,7 +131,7 @@
 <footer><div class="wrap"><span>© <span id="y"></span> Grid 402 · Datas sujeitas a alteração pelos organizadores</span></div></footer>
 
 <script src="config.js"></script>
-<script src="header.js?v=9"></script>
+<script src="header.js?v=11"></script>
 <script src="eventos.js"></script>
 <script>
 const IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
@@ -170,7 +170,7 @@ if(n){
     <div class="cd" id="cd"></div></div>`;
   const alvo=new Date(n.inicio+'T09:00:00'),fim=new Date(d(n.fim||n.inicio).getTime()+864e5);
   const tick=()=>{const t=alvo-new Date();
-    if(t<=0){cd.innerHTML=new Date()<fim?'<div class="live">🔴 Acontecendo agora</div>':'';return}
+    if(t<=0){cd.innerHTML=new Date()<fim?((n.ingresso||n.site)?`<a class="live" href="${n.ingresso||n.site}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">🔴 Acontecendo agora · Comprar ingresso →</a>`:'<div class="live">🔴 Acontecendo agora</div>'):'';return}
     const v=[t/864e5,t/36e5%24,t/6e4%60,t/1e3%60].map(x=>String(Math.floor(x)).padStart(2,'0'));
     cd.innerHTML=['dias','horas','min','seg'].map((l,i)=>`<div><b>${v[i]}</b><span>${l}</span></div>`).join('')};
   tick();setInterval(tick,1000);

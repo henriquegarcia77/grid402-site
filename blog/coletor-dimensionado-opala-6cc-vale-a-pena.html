@@ -134,11 +134,12 @@ a:hover .pc-i2,.pcover.big:hover .pc-i2{transform:rotate(16deg) translateY(6px)}
 <section class="more"><div class="wrap"><h2>Leia também</h2><div class="mg" id="more"></div></div></section>
 <footer><div class="wrap"><span>© <span id="y"></span> Grid 402 Performance · Compras pelo Mercado Livre</span></div></footer>
 <script src="config.js"></script>
-<script src="header.js?v=10"></script>
+<script src="header.js?v=11"></script>
 <script src="produtos.js"></script>
 <script src="antigos.js"></script>
-<script>window.POST_ID="coletor-dimensionado-opala-6cc-vale-a-pena";</script><script src="posts.js?v=1796173344590"></script>
-<script src="blogui.js?v=6"></script>
+<script src="vestuario.js"></script>
+<script>window.POST_ID="coletor-dimensionado-opala-6cc-vale-a-pena";</script><script src="posts.js?v=1796248152176"></script>
+<script src="blogui.js?v=7"></script>
 <script>
 const id=window.POST_ID||new URLSearchParams(location.search).get('id');
 const p=POSTS.find(x=>x.id===id)||POSTS[0];
@@ -165,11 +166,11 @@ art.insertAdjacentHTML('beforeend',`<section class="related" id="rel"><h2>Todos 
  const thumb=x=>{const pp=postProds(x)[0];return pp?pp.img:''};
  const last=POSTS.filter(x=>x!==p).sort((a,b)=>b.data.localeCompare(a.data)).slice(0,4);
  promo.innerHTML=`<div class="in"><div class="sb sb-s"><h5>Buscar</h5><form id="sbf"><input id="sbq" placeholder="Turbina, bico, FuelTech…"><button>🔍</button></form></div>
- <div class="sb sb-cta"><h5>Arrancada e antigos</h5><p>Peças de performance e de restauração para clássicos. Tudo com compra segura pelo Mercado Livre.</p><a href="index.html">Peças de arrancada →</a><a href="antigos.html" class="alt">Peças de antigos →</a></div>
+ <div class="sb sb-cta"><h5>Loja Grid 402</h5><p>Peças de performance para arrancada, turbo e injeção. Compra segura pelo Mercado Livre.</p><a href="loja.html">Ver a loja →</a><a href="pecas/ofertas" class="alt">Ofertas de Natal →</a></div>
  <div class="sb sb-l"><h5>Últimos artigos</h5>${last.map(x=>`<a href="blog/${x.id}"><img src="${thumb(x)}" alt=""><span>${x.titulo}</span></a>`).join('')}</div>
 </div>`}
 sbf.onsubmit=e=>{e.preventDefault();const t=sbq.value.trim();if(t)location.href='index.html?q='+encodeURIComponent(t)+'#loja'};
-document.body.insertAdjacentHTML('beforeend','<div class="sbar" id="sbar"><b>Grid 402:</b> peças para arrancada e carros antigos.<a href="index.html">Arrancada</a><a href="antigos.html" class="alt">Antigos</a><button aria-label="Fechar" id="sbx">×</button></div>');
+document.body.insertAdjacentHTML('beforeend','<div class="sbar" id="sbar"><b>Grid 402:</b> peças para arrancada e preparação.<a href="loja.html">Ir para a loja</a><button aria-label="Fechar" id="sbx">×</button></div>');
 let sbClosed=false;try{sbClosed=sessionStorage.getItem('g402bar')==='1'}catch(e){}
 addEventListener('scroll',()=>{if(!sbClosed)sbar.classList.toggle('on',scrollY>600)},{passive:true});
 sbx.onclick=()=>{sbClosed=true;sbar.classList.remove('on');try{sessionStorage.setItem('g402bar','1')}catch(e){}};

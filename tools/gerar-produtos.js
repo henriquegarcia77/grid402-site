@@ -17,7 +17,7 @@ const MODELOS = eval(rd('antigos.js') + ';MODELOS');
 const POSTS = eval(rd('posts.js') + ';POSTS');
 let FICHAS = {};
 try { FICHAS = JSON.parse(rd('tools/fichas.json')); } catch (e) { }
-const hoje = new Date().toISOString().slice(0, 10);
+const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const brl = v => 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

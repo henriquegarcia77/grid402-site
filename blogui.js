@@ -1,5 +1,5 @@
 /* capa dinâmica dos posts: usa as fotos dos produtos recomendados no próprio post */
-function allProds(){if(window._AP)return window._AP;const a=(typeof PRODUTOS!=='undefined'?PRODUTOS:[]).slice();(typeof PECAS_ANTIGOS!=='undefined'?PECAS_ANTIGOS:[]).forEach(x=>a.push(Object.assign({marca:x.tipo||'Antigos',categoria:x.modelo},x)));return window._AP=a}
+function allProds(){if(window._AP)return window._AP;const a=(typeof PRODUTOS!=='undefined'?PRODUTOS:[]).slice();(typeof PECAS_ANTIGOS!=='undefined'?PECAS_ANTIGOS:[]).forEach(x=>a.push(Object.assign({marca:x.tipo||'Antigos',categoria:x.modelo},x)));(typeof VESTUARIO!=='undefined'?VESTUARIO:[]).forEach(x=>a.push(Object.assign({marca:x.tipo||'Vestuário',categoria:'vestuario'},x)));return window._AP=a}
 function findProd(l){return allProds().find(x=>x.link===l)}
 function postProds(p){const ls=[...p.texto.matchAll(/data-l="([^"]+)"/g)].flatMap(m=>m[1].split(','));return ls.map(findProd).filter(Boolean)}
 /* produtos parecidos com o assunto do post (para vitrine que ficou sem item disponível) */

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!--seo--><title>Loja de peças para arrancada e carros antigos | Grid 402 Performance</title><meta name="description" content="Loja Grid 402: turbo, injeção FuelTech, bicos, nitro, motor forjado, rodas, 3 step, manômetros e peças para Opala, Maverick e Fusca. Compra segura pelo Mercado Livre."><link rel="canonical" href="https://grid402performance.com.br/loja"><meta property="og:title" content="Loja Grid 402 Performance"><meta property="og:description" content="Peças para arrancada e carros antigos com compra pelo Mercado Livre."><meta property="og:url" content="https://grid402performance.com.br/loja"><meta property="og:image" content="https://grid402performance.com.br/og.jpg"><meta name="theme-color" content="#e10600"><!--/seo-->
+<!--seo--><title>Loja de peças para arrancada | Grid 402 Performance</title><meta name="description" content="Loja Grid 402: turbo, injeção FuelTech, bicos, nitro, motor forjado, rodas, 3 step, manômetros e peças para Opala, Maverick e Fusca. Compra segura pelo Mercado Livre."><link rel="canonical" href="https://grid402performance.com.br/loja"><meta property="og:title" content="Loja Grid 402 Performance"><meta property="og:description" content="Peças para arrancada e carros antigos com compra pelo Mercado Livre."><meta property="og:url" content="https://grid402performance.com.br/loja"><meta property="og:image" content="https://grid402performance.com.br/og.jpg"><meta name="theme-color" content="#e10600"><!--/seo-->
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -15,10 +15,10 @@
 :root{--red:#e10600;--line:#e5e5ea;--mut:#6e6e73}
 body{background:#f2f2f4;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;margin:0}
 .lwrap{max-width:1320px;margin:0 auto;padding:0 20px}
-.lband{background:#0b0b0d;color:#fff;padding:96px 0 0;margin-bottom:0}
+.lband{background:#0b0b0d;color:#fff;padding:28px 0 18px;margin-bottom:0}
 .lband h1{font-size:clamp(26px,3.2vw,40px)!important;letter-spacing:-.03em!important;text-transform:none!important;line-height:1.08!important;margin:0 0 8px!important;color:#fff}
 .lband p{color:#a1a1a6;margin:0 0 18px;font-size:15px;max-width:760px}
-.lnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #222;margin-top:10px}.lnav::-webkit-scrollbar{display:none}
+.lnav[hidden],.crumb[hidden]{display:none!important}.lnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #222;margin-top:10px}.lnav::-webkit-scrollbar{display:none}
 .lnav a{color:#ddd;text-transform:uppercase;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:15px 14px;white-space:nowrap;border-bottom:3px solid transparent}
 .lnav a:hover,.lnav a.on{color:#fff;border-bottom-color:var(--red)}
 .ltop{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;flex-wrap:wrap}
@@ -70,19 +70,18 @@ body{background:#f2f2f4;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;mar
 <body>
 <div id="hdr"></div>
 <div class="lband"><div class="lwrap">
-  <h1>Loja de peças para arrancada e carros antigos</h1>
-  <p>Turbo, injeção, bicos, nitro, motor forjado, rodas, acessórios e peças para clássicos. Monte seu projeto 🛒 e compre com segurança pelo Mercado Livre.</p><p class="lstamp" id="lstamp" style="font-size:13px;opacity:.75;margin-top:6px"></p>
-  <div class="lnav" id="lnav"></div>
+  <h1>Loja Grid 402: peças para arrancada</h1><p class="lstamp" id="lstamp" style="font-size:13px;opacity:.75;margin-top:6px"></p>
+  <div class="lnav" id="lnav" hidden></div>
 </div></div>
 <div class="sov" id="sov"></div>
 <main class="lwrap">
   <div class="ltop">
-    <div class="crumb"><a href="index.html">Home</a> &nbsp;|&nbsp; <span id="crumbc">Todos os produtos</span></div>
+    <div class="crumb" hidden><span id="crumbc"></span></div>
     <div class="ltools">
       <button class="ftog" id="ftog">☰ Filtros</button>
       <div class="lsearch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pq" type="search" placeholder="Buscar produto: turbina, bico, FuelTech…"></div>
       <label for="sort">Ordenar</label>
-      <select id="sort"><option value="rel">Em destaque</option><option value="off">Maior desconto</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="az">Nome A–Z</option></select>
+      <select id="sort"><option value="rel">Em destaque</option><option value="novo">Novidades</option><option value="off">Maior desconto</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="az">Nome A–Z</option></select>
     </div>
   </div>
   <div class="lgrid">
@@ -111,7 +110,7 @@ body{background:#f2f2f4;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;mar
   <div class="copy"><span>© <span id="y"></span> Grid 402 Performance</span><span>Os produtos são vendidos e entregues pelo Mercado Livre.</span></div>
 </div></footer>
 <script src="config.js"></script>
-<script src="header.js?v=9"></script>
+<script src="header.js?v=11"></script>
 <script src="produtos.js"></script>
 <script src="precos-data.js"></script>
 <script>
@@ -140,7 +139,7 @@ function render(){
   let L=ALL.filter(p=>(!st.cats.size||st.cats.has(p.categoria))&&(!st.mods.size||st.mods.has(p.modelo))&&(!st.brands.size||st.brands.has(p.marca))&&(!st.q||norm(p.nome+' '+p.marca+' '+cname(p.categoria)+' '+(p.modelo||'')).includes(norm(st.q)))&&(st.min==null||p.preco>=st.min)&&(st.max==null||p.preco<=st.max));
   const s=$('sort').value;
   if(s==='rel')L.sort((a,b)=>{const ia=TOP.indexOf(a.link),ib=TOP.indexOf(b.link);return (ia<0?99:ia)-(ib<0?99:ib)||(b.destaque?1:0)-(a.destaque?1:0)});
-  if(s==='off')L.sort((a,b)=>((b.de>b.preco?(b.de-b.preco)/b.de:0)-(a.de>a.preco?(a.de-a.preco)/a.de:0)));if(s==='menor')L.sort((a,b)=>(a.preco||1e9)-(b.preco||1e9));if(s==='maior')L.sort((a,b)=>b.preco-a.preco);if(s==='az')L.sort((a,b)=>a.nome.localeCompare(b.nome));
+  if(s==='novo')L.sort((a,b)=>(b.novo?1:0)-(a.novo?1:0));if(s==='off')L.sort((a,b)=>((b.de>b.preco?(b.de-b.preco)/b.de:0)-(a.de>a.preco?(a.de-a.preco)/a.de:0)));if(s==='menor')L.sort((a,b)=>(a.preco||1e9)-(b.preco||1e9));if(s==='maior')L.sort((a,b)=>b.preco-a.preco);if(s==='az')L.sort((a,b)=>a.nome.localeCompare(b.nome));
   const per=innerWidth<=860?10:16;st.lim=st.lim||per;
   $('grid').innerHTML=L.length?L.slice(0,st.lim).map(card).join(''):`<div class="empty">Nenhum produto encontrado com esses filtros.<br><br><button class="more" onclick="document.getElementById('clear').click()">Limpar filtros</button></div>`;
   $('moreBtn').style.display=L.length>st.lim?'':'none';

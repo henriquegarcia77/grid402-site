@@ -3,41 +3,78 @@
 /* Google Tag Manager */
 (function(w,d,s,l,i){if(w.__gtm)return;w.__gtm=1;w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5JPP3RPN');
 try{sessionStorage.setItem('g402load','1');if(!/index\.html$|\/$/.test(location.pathname))localStorage.setItem('g402visit',Date.now())}catch(e){}
-/* Cabeçalho estilo Apple — igual em todas as páginas */
+/* Cabeçalho de loja — igual em todas as páginas: busca, logo, projeto, menu de categorias e faixa de confiança */
 (()=>{
 const LOGO='<img src="logo-sm.png" alt="Grid 402 Performance" class="hlogo">';
 const SEARCH='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
 const BAG='<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
-const links=[["Home","index.html"],["Loja","loja.html"],["Na pista","na-pista.html"],["Eventos","eventos.html"],["Vestuário","vestuario.html"],["Blog","blog.html"]];
+const cats=[["Injeção e FuelTech","/pecas/injecao"],["Turbo","/pecas/turbo"],["Motor","/pecas/motor"],["Alimentação","/pecas/alimentacao"],["Ignição","/pecas/ignicao"],["Rodas","/pecas/rodas"],["Acessórios","/pecas/acessorios"],["Vestuário","/vestuario.html"],["Ofertas","/pecas/ofertas","hot"]];
+const top=[["Loja","/loja.html"],["Eventos","/eventos.html"],["Na pista","/na-pista.html"],["Blog","/blog.html"]];
 const isIndex=!!document.getElementById('pq');
+const here=p=>{const a=location.pathname.replace(/\.html$/,'').replace(/\/$/,''),b=p.replace(/\.html$/,'');return a===b||a.endsWith(b)};
+const st=document.createElement('style');st.textContent=`
+.snav{position:sticky;top:0;z-index:100;background:#0b0b0d;color:#fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 1px 0 #1f1f22}
+.snav a{color:inherit;text-decoration:none}
+.snav .r1{max-width:1280px;margin:0 auto;padding:10px 22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.snav .sf{display:flex;align-items:center;gap:10px;background:#1c1c1f;border:1px solid #2c2c30;border-radius:999px;padding:8px 14px;max-width:340px}
+.snav .sf svg,.snav .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;flex:none}
+.snav .sf input{background:none;border:0;outline:0;color:#fff;font:500 14px Inter,sans-serif;width:100%}
+.snav .sf input::placeholder{color:#8e8e93;text-transform:uppercase;font-size:12.5px;letter-spacing:.04em}
+.snav .hlogo{height:46px;width:auto;display:block}
+.snav .rt{display:flex;justify-content:flex-end;align-items:center;gap:18px;font:600 13px Inter,sans-serif}
+.snav .rt a.tl{color:#c7c7cc}.snav .rt a.tl:hover,.snav .rt a.tl.cur{color:#fff}
+.snav .ic{display:flex;align-items:center;gap:6px;background:#e10600;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:700 13px Inter,sans-serif;cursor:pointer}
+.snav .r2{border-top:1px solid #1f1f22}
+.snav .r2 ul{max-width:1280px;margin:0 auto;padding:0 22px;list-style:none;display:flex;justify-content:space-between;gap:6px;overflow-x:auto;scrollbar-width:none}
+.snav .r2 ul::-webkit-scrollbar{display:none}
+.snav .r2 a{display:block;padding:12px 6px;font:600 13px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#e5e5ea;border-bottom:2px solid transparent}
+.snav .r2 a:hover,.snav .r2 a.cur{color:#fff;border-color:#e10600}.snav .r2 a.hot{color:#ff453a}
+.strust{background:#1a1a1d;color:#fff;font-family:Inter,system-ui,sans-serif}
+.strust ul{max-width:1280px;margin:0 auto;padding:10px 22px;list-style:none;display:flex;justify-content:space-between;gap:18px;overflow-x:auto;scrollbar-width:none}
+.strust li{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:12.5px;color:#c7c7cc}
+.strust li b{display:block;color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.strust svg{width:26px;height:26px;fill:none;stroke:#ff3b30;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.snav .mb{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:860px){.snav .r1{grid-template-columns:auto 1fr auto;padding:8px 14px}.snav .sf{order:3;grid-column:1/-1;max-width:none}.snav .hlogo{height:38px}.snav .rt a.tl{display:none}.snav .r2 ul{justify-content:flex-start;padding:0 14px}.strust ul{padding:8px 14px}}
+body>nav:not(.gnav):not(.snav){display:none}`;document.head.appendChild(st);
+const T=(ic,b,s)=>`<li><svg viewBox="0 0 24 24">${ic}</svg><span><b>${b}</b>${s}</span></li>`;
 document.getElementById('hdr').outerHTML=`
-<header class="gnav" id="gnav"><div class="gwrap">
-  <div class="mob"><a class="lg" href="index.html" aria-label="Grid 402">${LOGO}</a></div>
-  <ul class="glinks" id="gmenu">
-    <li class="lg"><a href="index.html" aria-label="Grid 402 — início">${LOGO}</a></li>
-    ${links.map(l=>`<li class="${l[2]||''}"><a href="${l[1]}"${location.pathname.endsWith(l[1])?' class="cur"':''}>${l[0]}</a></li>`).join('')}
-    <li class="ic"><button class="sBtn" aria-label="Buscar">${SEARCH}</button></li>
-  </ul>
-  <div class="mob gact"><button class="sBtn" aria-label="Buscar">${SEARCH}</button><button id="mBtn" class="burger" aria-label="Menu"><span></span><span></span></button></div>
-</div>
-<div class="gpanel"><div class="pwrap">
-  <form id="searchForm">${SEARCH}<input id="q" placeholder="Buscar peças" autocomplete="off"></form>
-  <small>Buscas rápidas</small>
-  <ul class="quick"><li><a href="#" data-q="bico">→ Bicos injetores</a></li><li><a href="#" data-q="turbina">→ Turbinas</a></li><li><a href="#" data-q="FuelTech">→ FuelTech</a></li><li><a href="#" data-q="forjad">→ Forjados</a></li></ul>
-</div></div></header>
-<div class="gdim" id="gdim"></div>`;
-const g=document.getElementById('gnav'),d=document.getElementById('gdim'),q=document.getElementById('q');
-const close=()=>{g.classList.remove('srch','open');d.classList.remove('on')};
-document.querySelectorAll('.sBtn').forEach(b=>b.onclick=()=>{const o=!g.classList.contains('srch');close();if(o){g.classList.add('srch');d.classList.add('on');setTimeout(()=>q.focus(),300)}});
-document.getElementById('mBtn').onclick=()=>{const o=!g.classList.contains('open');close();if(o)g.classList.add('open')};
-d.onclick=close;addEventListener('keydown',e=>e.key==='Escape'&&close());
-const go=t=>{close();if(isIndex&&window.doSearch)doSearch(t);else location.href='loja.html?q='+encodeURIComponent(t)};
+<header class="snav" id="gnav">
+ <div class="r1">
+  <form class="sf" id="searchForm" role="search">${SEARCH}<input id="q" placeholder="Buscar seu produto" autocomplete="off" aria-label="Buscar produto"></form>
+  <a href="/" aria-label="Grid 402 Performance — início">${LOGO}</a>
+  <div class="rt">${top.map(l=>`<a class="tl${here(l[1])?' cur':''}" href="${l[1]}">${l[0]}</a>`).join('')}<button class="ic" id="hProj" aria-label="Meu projeto">${BAG}<span>Projeto</span></button></div>
+ </div>
+ <div class="r2" role="navigation" aria-label="Categorias"><ul>${cats.map(c=>`<li><a href="${c[1]}" class="${c[2]||''}${here(c[1])?' cur':''}">${c[0]}</a></li>`).join('')}<li><a href="/loja.html"${here('loja.html')?' class="cur"':''}>Todos os produtos</a></li></ul></div>
+</header>
+<div class="strust"><ul>
+${T('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>','Compra protegida','pelo Mercado Livre')}
+${T('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>','Parcelamento','nas condições do Mercado Livre')}
+${T('<circle cx="12" cy="12" r="9"/><path d="M8 15l8-6M9 9h.01M15 15h.01"/>','Ofertas reais','preço conferido todo dia')}
+${T('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>','Envio para todo o Brasil','prazo e frete no anúncio')}
+${T('<path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>','Marcas originais','FuelTech, Bosch, Weber e mais')}
+</ul></div>`;
+const q=document.getElementById('q');
+const go=t=>{if(!t)return;if(isIndex&&window.doSearch)doSearch(t);else location.href='/loja.html?q='+encodeURIComponent(t)};
 document.getElementById('searchForm').onsubmit=e=>{e.preventDefault();go(q.value.trim())};
-document.querySelectorAll('[data-q]').forEach(a=>a.onclick=e=>{e.preventDefault();q.value=a.dataset.q;go(a.dataset.q)});
-// na própria loja, links de categoria filtram sem recarregar
-if(isIndex) document.querySelectorAll('#gmenu a[href*="?cat="]').forEach(a=>a.onclick=e=>{e.preventDefault();close();setCat(new URL(a.href).searchParams.get('cat'))});
-document.getElementById('gmenu').addEventListener('click',()=>g.classList.remove('open'));
+document.getElementById('hProj').onclick=()=>{if(window.G4projeto&&G4projeto.open)G4projeto.open();else{const b=document.querySelector('.g4fab');if(b)b.click();else location.href='/loja.html'}};
 })();
+
+/* ===== Natal Grid 402 (até 06/01): faixa no topo e neve leve ===== */
+(()=>{const d=new Date();if(!(d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)))return;
+const st=document.createElement('style');st.textContent=`
+.xmas{background:linear-gradient(90deg,#0f5132,#b3121b 50%,#0f5132);color:#fff;text-align:center;font:700 13px Inter,system-ui,sans-serif;padding:8px 14px;letter-spacing:.02em}
+.xmas a{color:#ffd60a;text-decoration:underline;margin-left:6px}
+.snav{box-shadow:0 2px 0 #b3121b,0 4px 0 #0f5132}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.snow i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.75;animation:sn linear infinite}
+@keyframes sn{to{transform:translate3d(30px,105vh,0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}`;document.head.appendChild(st);
+const b=document.createElement('div');b.className='xmas';b.innerHTML='🎄 Natal Grid 402: presentes para quem acelera, com preço conferido todo dia <a href="/pecas/ofertas">Ver ofertas de Natal</a>';
+const h=document.getElementById('gnav');if(h)h.before(b);else document.body.prepend(b);
+const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');
+for(let i=0;i<22;i++){const f=document.createElement('i');const z=2+Math.random()*5;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;s.appendChild(f)}
+document.body.appendChild(s)})();
 
 (()=>{const s=document.createElement('script');s.src=new URL('cart.js?v=3',(document.currentScript&&document.currentScript.src)||location.href).href;s.defer=true;(document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(s)):document.body.appendChild(s))})();
 
@@ -70,7 +107,7 @@ const html=`<footer class="gfoot"><div class="gw"><div class="gc">
 <div class="gs"><a href="https://www.instagram.com/grid402performance/" target="_blank" rel="noopener" aria-label="Instagram">${ig}</a><a href="https://www.facebook.com/profile.php?id=61588606083936" target="_blank" rel="noopener" aria-label="Facebook">${fb}</a></div></div>
 <div><h6>Loja</h6><ul>${cats.map(c=>`<li><a href="pecas/${c[0]}">${c[1]}</a></li>`).join('')}<li><a href="loja.html"><b>Ver todos →</b></a></li></ul></div>
 <div><h6>Clássicos</h6><ul>${mods.map(m=>`<li><a href="pecas/${m[0]}">Peças ${m[1]}</a></li>`).join('')}<li><a href="loja.html?cat=classicos"><b>Todos os modelos →</b></a></li></ul></div>
-<div><h6>Navegar</h6><ul><li><a href="index.html">Home</a></li><li><a href="loja.html">Loja</a></li><li><a href="na-pista.html">Na pista</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="vestuario.html">Vestuário</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+<div><h6>Navegar</h6><ul><li><a href="index.html">Home</a></li><li><a href="sobre">Sobre a Grid 402</a></li><li><a href="loja.html">Loja</a></li><li><a href="na-pista.html">Na pista</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="vestuario.html">Vestuário</a></li><li><a href="blog.html">Blog</a></li></ul></div>
 <div><h6>Ferramentas</h6><ul><li><a href="na-pista.html#tempo">Tempo do carro</a></li><li><a href="na-pista.html">Tempo de reação</a></li><li><a href="na-pista.html">Calculadora de bico</a></li><li><a href="#" onclick="window.G4projeto&&G4projeto.open();return false">🛒 Meu projeto</a></li></ul></div>
 </div>
 <div class="gb"><span>© ${y} <b>Grid 402 Performance</b>. Todos os direitos reservados.</span><span>Os produtos são vendidos e entregues pelo Mercado Livre. Links de afiliado.</span></div>
