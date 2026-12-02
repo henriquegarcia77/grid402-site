@@ -1,4 +1,4 @@
-import {json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde,pronto} from '../_util.js';
+import {json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde,pronto,teto} from '../_util.js';
 const ck=(t,max)=>`g402s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${max}`;
 async function sessao(env,uid){const t=rnd(32);await env.DB.prepare('INSERT INTO sessoes(token,uid,expira) VALUES(?,?,?)').bind(await sha(t),uid,Date.now()+2592e6).run();return ck(t,2592000)}
 const itensOk=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.link==='string'&&/^https:\/\/meli\.la\//.test(x.link)).slice(0,100).map(x=>({link:x.link,nome:limpa(x.nome||x.t,140),img:/^https:\/\//.test(x.img||'')?String(x.img).slice(0,300):'',preco:Number(x.preco)||0})):[];
@@ -10,6 +10,7 @@ async function rotear({request,env,params}){
   const body=async()=>{try{return await request.json()}catch(e){return {}}};
   if(rota==='cadastro'&&M==='POST'){
     if(!await limite(env,request,'cad',5))return json({erro:'Muitas tentativas. Aguarde 15 minutos.'},429);
+    if(!await teto(env,'cadastro',300))return json({erro:'Muitos cadastros hoje. Tente amanhã.'},429);
     const b=await body();if(b.site)return json({ok:true});
     const email=String(b.email||'').trim().toLowerCase(),nome=limpa(b.nome,60),senha=String(b.senha||'');
     if(!nome||!emailOk(email))return json({erro:'Nome e e-mail válidos são obrigatórios.'},400);

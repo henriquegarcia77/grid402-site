@@ -1,10 +1,11 @@
-import {json,emailOk,limpa,rnd,limite,enviaEmail,molde,pronto} from './_util.js';
+import {json,emailOk,limpa,rnd,limite,enviaEmail,molde,pronto,teto} from './_util.js';
 // POST {nome,email,consent,origem} -> inscreve | GET ?sair=token -> descadastra
 export async function onRequestPost({request,env}){
   if(!env.DB)return json({erro:'indisponível'},503);await pronto(env);
   if(!await limite(env,request,'nl',8))return json({erro:'Muitas tentativas. Tente em alguns minutos.'},429);
   let b;try{b=await request.json()}catch(e){return json({erro:'Dados inválidos'},400)}
   if(b.site)return json({ok:true}); // honeypot anti-robô
+  if(!await teto(env,'newsletter',500))return json({erro:'Limite de inscrições de hoje atingido. Tente amanhã.'},429);
   const email=String(b.email||'').trim().toLowerCase(),nome=limpa(b.nome,60);
   if(!nome||!emailOk(email))return json({erro:'Preencha nome e e-mail válidos.'},400);
   if(b.consent!==true)return json({erro:'É preciso aceitar receber os e-mails.'},400);

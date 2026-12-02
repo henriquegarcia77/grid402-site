@@ -24,8 +24,19 @@ export async function usuario(env,req){
   if(!s||s.expira<Date.now())return null;
   return env.DB.prepare('SELECT id,nome,email,promo,criado_em FROM usuarios WHERE id=?').bind(s.uid).first();
 }
+// teto diário global (protege os limites grátis: Brevo 300 e-mails/dia, D1 e Functions)
+export async function teto(env,nome,max){
+  const dia=new Date().toISOString().slice(0,10),ch='dia:'+nome+':'+dia;
+  const r=await env.DB.prepare('SELECT n FROM tentativas WHERE chave=?').bind(ch).first();
+  if(r&&r.n>=max)return false;
+  if(r)await env.DB.prepare('UPDATE tentativas SET n=n+1 WHERE chave=?').bind(ch).run();
+  else{await env.DB.prepare('INSERT OR REPLACE INTO tentativas(chave,n,ate) VALUES(?,1,?)').bind(ch,Date.now()+864e5).run();
+    await env.DB.prepare('DELETE FROM tentativas WHERE ate<?').bind(Date.now()).run();}
+  return true;
+}
 export async function enviaEmail(env,para,nome,assunto,html){
-  if(!env.BREVO_KEY)return false;
+  if(!env.BREVO_KEY||!env.DB)return false;
+  if(!await teto(env,'email',250))return false; // nunca passa de 250/dia (Brevo grátis = 300)
   const r=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_KEY,'content-type':'application/json'},
     body:JSON.stringify({sender:{name:'Grid 402 Performance',email:env.EMAIL_REMETENTE||'contato@grid402performance.com.br'},to:[{email:para,name:nome||para}],subject:assunto,htmlContent:html})});
   return r.ok;
