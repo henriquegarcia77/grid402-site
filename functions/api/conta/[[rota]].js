@@ -1,10 +1,12 @@
-import {json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde,pronto,teto} from '../_util.js';
+import {json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde,pronto,teto,origemOk} from '../_util.js';
 const ck=(t,max)=>`g402s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${max}`;
 async function sessao(env,uid){const t=rnd(32);await env.DB.prepare('INSERT INTO sessoes(token,uid,expira) VALUES(?,?,?)').bind(await sha(t),uid,Date.now()+2592e6).run();return ck(t,2592000)}
 const itensOk=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.link==='string'&&/^https:\/\/meli\.la\//.test(x.link)).slice(0,100).map(x=>({link:x.link,nome:limpa(x.nome||x.t,140),img:/^https:\/\//.test(x.img||'')?String(x.img).slice(0,300):'',preco:Number(x.preco)||0})):[];
 export async function onRequest(ctx){try{return await rotear(ctx)}catch(e){return json({erro:'Erro interno',detalhe:String(e&&e.message||e).slice(0,200)},500)}}
 async function rotear({request,env,params}){
   if(!env.DB)return json({erro:'Contas ainda não ativadas.'},503);
+  if(!origemOk(request))return json({erro:'Origem não permitida'},403);
+  if(!/application\/json/.test(request.headers.get('content-type')||'')&&request.method!=='GET')return json({erro:'Formato inválido'},415);
   await pronto(env);
   const rota=(params.rota||[]).join('/'),M=request.method;
   const body=async()=>{try{return await request.json()}catch(e){return {}}};

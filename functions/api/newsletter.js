@@ -1,6 +1,7 @@
-import {json,emailOk,limpa,rnd,limite,enviaEmail,molde,pronto,teto} from './_util.js';
+import {json,emailOk,limpa,rnd,limite,enviaEmail,molde,pronto,teto,origemOk} from './_util.js';
 // POST {nome,email,consent,origem} -> inscreve | GET ?sair=token -> descadastra
 export async function onRequestPost({request,env}){
+  if(!origemOk(request))return json({erro:'Origem não permitida'},403);
   if(!env.DB)return json({erro:'indisponível'},503);await pronto(env);
   if(!await limite(env,request,'nl',8))return json({erro:'Muitas tentativas. Tente em alguns minutos.'},429);
   let b;try{b=await request.json()}catch(e){return json({erro:'Dados inválidos'},400)}

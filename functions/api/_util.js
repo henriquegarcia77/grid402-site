@@ -46,3 +46,10 @@ export const molde=(titulo,corpo,rodape='')=>`<div style="font-family:Arial,sans
 // cria as tabelas na primeira chamada (seguro repetir)
 let _ok=false;
 export async function pronto(env){if(_ok||!env.DB)return;for(const q of [`CREATE TABLE IF NOT EXISTS usuarios(id INTEGER PRIMARY KEY, nome TEXT NOT NULL, email TEXT UNIQUE NOT NULL, senha TEXT NOT NULL, promo INTEGER DEFAULT 0, consent_em TEXT NOT NULL, criado_em TEXT NOT NULL)`,`CREATE TABLE IF NOT EXISTS sessoes(token TEXT PRIMARY KEY, uid INTEGER NOT NULL, expira INTEGER NOT NULL)`,`CREATE TABLE IF NOT EXISTS carrinho(uid INTEGER PRIMARY KEY, itens TEXT NOT NULL DEFAULT '[]', atualizado TEXT)`,`CREATE TABLE IF NOT EXISTS newsletter(email TEXT PRIMARY KEY, nome TEXT, origem TEXT, consent_em TEXT NOT NULL, token TEXT NOT NULL, ativo INTEGER DEFAULT 1)`,`CREATE TABLE IF NOT EXISTS tentativas(chave TEXT PRIMARY KEY, n INTEGER, ate INTEGER)`,`CREATE TABLE IF NOT EXISTS recuperacao(token TEXT PRIMARY KEY, uid INTEGER NOT NULL, expira INTEGER NOT NULL)`])await env.DB.prepare(q).run();_ok=true}
+
+// bloqueia POST/PUT vindo de outros sites (proteção CSRF)
+export function origemOk(request){
+  if(request.method==='GET'||request.method==='HEAD')return true;
+  const o=request.headers.get('origin');if(!o)return false;
+  try{const h=new URL(o).hostname;return h==='grid402performance.com.br'||h==='www.grid402performance.com.br'||h.endsWith('.grid402-site.pages.dev')||h==='grid402-site.pages.dev'}catch(e){return false}
+}
