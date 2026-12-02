@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grid 402 Performance | Peças para Arrancada e Carros Antigos</title>
+<title>Grid 402 Performance | Peças para Arrancada e Preparação</title>
 <!--seo--><meta name="description" content="Turbo, injeção FuelTech, carburador Weber, nitro, rodas e peças para Opala, Fusca e Maverick. Compra segura pelo Mercado Livre.">
 <link rel="canonical" href="https://grid402performance.com.br/"><meta property="og:type" content="website"><meta property="og:site_name" content="Grid 402 Performance"><meta property="og:title" content="Grid 402 Performance — Peças para arrancada"><meta property="og:description" content="Turbo, injeção FuelTech, carburador Weber, nitro, rodas e peças para Opala, Fusca e Maverick. Compra segura pelo Mercado Livre."><meta property="og:url" content="https://grid402performance.com.br/"><meta property="og:image" content="https://grid402performance.com.br/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e10600"><!--/seo-->
 
@@ -275,6 +275,11 @@ h2{font-size:clamp(34px,4.5vw,54px)}
 .stk.o{background:#ff6a00;color:#fff}.stk.y{background:#ffd400;color:#000}.stk.wt{background:#fff;color:#000}
 .pb .note{font:800 clamp(13px,1.5vw,18px)/1 Inter,sans-serif;letter-spacing:.04em;margin-top:8px;opacity:.95}
 .pb .note:before{content:"";display:inline-block;width:4px;height:1em;background:#e10600;margin-right:8px;vertical-align:-2px}
+.pb.xm{background:radial-gradient(ellipse at 28% 60%,rgba(255,40,40,.55) 0,transparent 55%),radial-gradient(ellipse at 85% 20%,rgba(0,200,90,.35) 0,transparent 45%),repeating-linear-gradient(115deg,#0a0708 0 22px,#120a0c 22px 44px)}
+.pb.xm .neon{color:#ff2d2d;-webkit-text-stroke:2px #ffd0d0;text-shadow:0 0 8px #ff1a1a,0 0 28px #ff1a1a,0 0 60px rgba(255,26,26,.7)}
+.pb.xm .sub2{color:#3ee07a;text-shadow:0 0 14px rgba(62,224,122,.8)}
+.pb.xm::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1.2px,transparent 1.6px);background-size:46px 46px;opacity:.18;pointer-events:none}
+.tg.nv{background:#0a7a35}
 .pb.blue{background:radial-gradient(ellipse at 30% 60%,rgba(0,140,255,.5) 0,transparent 55%),repeating-linear-gradient(115deg,#07090d 0 22px,#0b0e14 22px 44px)}
 .pb.blue .neon{color:#33b6ff;-webkit-text-stroke:2px #bfe8ff;text-shadow:0 0 8px #0a9cff,0 0 28px #0a9cff,0 0 60px rgba(10,156,255,.7)}
 .pb.amber{background:radial-gradient(ellipse at 30% 60%,rgba(255,140,0,.45) 0,transparent 55%),repeating-linear-gradient(115deg,#0d0a07 0 22px,#14100b 22px 44px)}
@@ -286,6 +291,28 @@ h2{font-size:clamp(34px,4.5vw,54px)}
 .hv-d button.on{width:28px;background:#e10600}
 .hv-a{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px;cursor:pointer}
 .hv-a.l{left:14px}.hv-a.r{right:14px}
+
+/* banners v2: mais movimento e chamada para ação */
+.pb .spd{position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 140px,rgba(255,255,255,.06) 140px 143px,transparent 143px 260px);animation:pbspd 1.4s linear infinite;mix-blend-mode:screen}
+@keyframes pbspd{to{background-position:-260px 0}}
+.pb .glow{position:absolute;z-index:1;width:60%;aspect-ratio:1;left:-6%;top:50%;translate:0 -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 62%);animation:pbglow 4s ease-in-out infinite;pointer-events:none}
+@keyframes pbglow{50%{opacity:.45;scale:1.08}}
+.pb .cut{animation:pbflt 6s ease-in-out infinite;overflow:visible!important}
+.pb .cut img{border-radius:50%}
+.pb .c2{animation-delay:-2s}.pb .c3{animation-delay:-4s}
+@keyframes pbflt{50%{translate:0 -12px}}
+.pb .cut .pp{position:absolute;left:50%;bottom:-4%;translate:-50% 0;background:#111;color:#fff;font:900 clamp(13px,1.4vw,19px)/1 Inter,sans-serif;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.5);border:2px solid #fff}
+.pb .cut .po{position:absolute;right:2%;top:4%;background:#7cff2e;color:#000;font:900 clamp(13px,1.3vw,18px)/1 Inter,sans-serif;padding:8px 10px;border-radius:12px;transform:rotate(10deg);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.neon{animation:pbneon 3.2s ease-in-out infinite}
+@keyframes pbneon{0%,100%{filter:brightness(1)}48%{filter:brightness(1.25)}50%{filter:brightness(.8)}52%{filter:brightness(1.3)}}
+.pb .cta{position:relative;overflow:hidden;margin-top:14px;display:inline-flex;align-items:center;gap:10px;background:#e10600;color:#fff;font:900 clamp(15px,1.6vw,20px)/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:16px 28px;border-radius:999px;box-shadow:0 0 0 4px rgba(225,6,0,.25),0 14px 30px rgba(225,6,0,.45);animation:pbpulse 2.2s ease-in-out infinite}
+.pb .cta:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);translate:-120% 0;animation:pbshine 2.8s ease-in-out infinite}
+@keyframes pbpulse{50%{box-shadow:0 0 0 10px rgba(225,6,0,0),0 14px 30px rgba(225,6,0,.55)}}
+@keyframes pbshine{60%,100%{translate:120% 0}}
+.pb:hover .cta{background:#ff1a0d}
+.pb .c2 .pp{bottom:auto;top:-6%}.pb .c1 .po{right:auto;left:6%;transform:rotate(-10deg)}
+@media(prefers-reduced-motion:reduce){.pb .spd,.pb .glow,.pb .cut,.neon,.pb .cta,.pb .cta:after{animation:none}}
+@media(max-width:900px){.pb .cta{padding:13px 22px;margin-top:10px}.pb .cut .pp{font-size:12px;padding:6px 10px}}
 /* faixa de confiança */
 .trust{background:#161618;color:#fff;padding:0!important}
 .trust .w{width:min(1240px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 22px}
@@ -398,6 +425,7 @@ h2{font-size:clamp(34px,4.5vw,54px)}
 @media(max-width:900px){.lstage{height:34vh!important}.lbig{font-size:30vw!important;transform:translateY(-30%)!important}.lbottom .hero-in{padding:0;background:none;backdrop-filter:none}.lbottom .h1like{font-size:36px!important}}
 @media(max-width:900px){.hsub{font-size:16px}.hsearch .btn{padding:10px 16px}}
 .save{display:inline-block;background:#e8f6ec;color:#1a7f37;font:700 12px var(--font);padding:4px 8px;border-radius:6px;margin-bottom:6px}
+.g402i{max-width:1240px;margin:30px auto 0;padding:0 22px}.g402i div{background:#0b0b0d;color:#e5e5ea;border-radius:22px;padding:26px 28px}.g402i h1{font-size:clamp(22px,2.6vw,30px);margin:0 0 8px;color:#fff;letter-spacing:-.02em}.g402i p{margin:0;font-size:15px;line-height:1.6;max-width:900px}.g402i a{color:#ff453a;font-weight:700}
 </style>
 </head>
 <body>
@@ -407,20 +435,14 @@ h2{font-size:clamp(34px,4.5vw,54px)}
 
 <section class="hv" id="hv" aria-label="Destaques da Grid 402"><div class="hv-t" id="hvT"></div><button class="hv-a l" aria-label="Anterior" id="hvL">‹</button><button class="hv-a r" aria-label="Próximo" id="hvR">›</button><div class="hv-d" id="hvD"></div></section>
 <div class="mlbar"><b>🤝 Você compra no Mercado Livre</b><span>Todo produto daqui abre o anúncio oficial no Mercado Livre: pagamento, entrega e garantia são deles, com Compra Garantida.</span></div>
-<section class="trust" aria-label="Por que comprar pela Grid 402"><div class="w">
-<div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Compra protegida</b><span>Pagamento e entrega pelo Mercado Livre</span></p></div>
-<div><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><p><b>Marcas originais</b><span>FuelTech, Bosch, Weber e mais</span></p></div>
-<div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><p><b>Parcelado no cartão</b><span>Condições do próprio Mercado Livre</span></p></div>
-<div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><p><b>Entrega para todo o Brasil</b><span>Prazo e frete mostrados no anúncio</span></p></div>
-</div></section>
 <section class="ofs" id="ofertas"><h2><span>Ofertas de hoje</span><a class="vt" href="pecas/ofertas">Ver todas →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="ofT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
 <section class="mv" id="maisvendidos"><h2><span>Produtos mais vendidos</span><a class="vt" href="pecas/mais-vendidos">Ver todos →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="mvT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
+<section class="mv" id="novidades"><h2><span>Novidades na loja</span><a class="vt" href="loja.html?sort=novo">Ver todas →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="nvT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
+<section class="mv" id="camisas"><h2><span>Camisetas e bonés de arrancada</span><a class="vt" href="vestuario">Ver vestuário →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="vsT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
 <section class="evh" id="proximos-eventos"><h2><span>Próximos eventos</span><a class="vt" href="eventos">Ver agenda →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="evT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
-<h1 class="sr-only">Grid 402 Performance: peças de arrancada e carros antigos</h1>
+<section class="g402i"><div><h1>Grid 402 Performance: peças para arrancada e preparação</h1><p>A <b>Grid 402</b> é uma vitrine de peças de performance para arrancada, turbo, injeção e preparação. Selecionamos os produtos, conferimos o preço todos os dias e você compra com segurança direto no Mercado Livre. <a href="sobre">Conheça a Grid 402 →</a></p></div></section>
 
 
-<div class="perks"><div class="ptrack in">
-  <div class="perk"><svg viewBox="0 0 48 48"><path class="d" d="M24 4 8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10L24 4z"/><path class="d2" d="m17 24 5 5 10-11"/></svg><div><b>Compra segura</b><small>Pagamento pelo Mercado Livre</small></div></div>
   <div class="perk"><svg viewBox="0 0 48 48"><circle class="d" cx="24" cy="24" r="18"/><path class="d2" d="M24 24 34 14"/><path class="d" d="M12 30h4M32 30h4M24 10v3M13 17l2 2M35 17l-2 2"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/></svg><div><b>Parcelado</b><small>Nas condições do Mercado Livre</small></div></div>
   <div class="perk"><svg viewBox="0 0 48 48"><path class="d" d="M4 30h6l4-8h16l6 8h8v6H4z"/><circle class="d2" cx="13" cy="36" r="4"/><circle class="d2" cx="35" cy="36" r="4"/><path class="d spd" d="M2 18h10M6 13h8"/></svg><div><b>Entrega pelo Mercado Livre</b><small>Para todo o Brasil, com rastreio</small></div></div>
   <div class="perk"><svg viewBox="0 0 48 48"><path class="d" d="M10 44V6"/><path class="d2 flag" d="M10 8h28l-5 8 5 8H10"/><path d="M16 8h6v8h-6zM28 8h6v8h-6zM22 16h6v8h-6z" fill="currentColor" class="flag"/></svg><div><b>Especialista em arrancada</b><small>Turbo, injeção e preparação</small></div></div>
@@ -433,7 +455,6 @@ h2{font-size:clamp(34px,4.5vw,54px)}
   <div class="dots" id="dots"></div>
 </div></section>
 
-<div class="mega" aria-hidden="true"><div><span>GRID</span><span class="f">402</span><span>PERFORMANCE</span><span class="f">★</span><span>GRID</span><span class="f">402</span><span>PERFORMANCE</span><span class="f">★</span></div></div>
 
 <section id="descontos" style="padding-top:0"><div class="wrap">
   <div class="sh reveal"><div><small class="mono">🔻 BAIXOU DE PREÇO</small><h2>Maiores descontos de hoje</h2></div><a class="btn ghost" href="loja.html?sort=off">Ver todos →</a></div>
@@ -457,11 +478,6 @@ h2{font-size:clamp(34px,4.5vw,54px)}
   <ol class="mpsteps"><li><b>🏁</b><span>Não sabe por onde começar? Calcule o tempo do seu carro e receba um <em>plano de peças</em> pronto</span></li><li><b>1</b><span>Escolha as peças e toque em <em>🛒 Adicionar</em></span></li><li><b>2</b><span>Veja o total no botão 🛒 Meu projeto</span></li><li><b>3</b><span>Abra cada peça no Mercado Livre e compre com segurança</span></li><li><b>4</b><span>Compartilhe o projeto no WhatsApp</span></li></ol>
 </div></div></section>
 
-<section id="loja" style="padding-top:0"><div class="wrap">
-  <div class="sh reveal"><div><small class="mono">LOJA</small><h2>Compre por categoria</h2></div><a class="btn red" href="loja.html">Ver todos os produtos →</a></div>
-  <div class="hcats reveal" id="hcats"></div>
-  <div style="text-align:center;margin-top:28px"><a class="btn red big" href="loja.html">Ver todos os produtos da loja →</a></div>
-</div></section>
 
 <section style="padding-top:0"><div class="wrap">
   <div class="sh reveal"><div><small class="mono">TRABALHAMOS COM</small><h2>Marcas</h2></div></div>
@@ -474,10 +490,6 @@ h2{font-size:clamp(34px,4.5vw,54px)}
     <span class="btn" style="background:#fff;color:var(--ink);border-color:#fff">Ir para a pista →</span></a>
 </div></section>
 
-<div class="news"><div class="wrap">
-  <div><h3>Compre direto pelo Mercado Livre</h3><p>Pagamento, entrega e garantia com toda a segurança do Mercado Livre.</p></div>
-  <a href="#" class="btn" data-ml>Ver loja completa →</a>
-</div></div>
 
 
 
@@ -492,7 +504,7 @@ h2{font-size:clamp(34px,4.5vw,54px)}
 
 <section id="faq" style="padding-top:0"><div class="wrap"><div class="sh reveal"><div><small class="mono">DÚVIDAS</small><h2>Perguntas frequentes</h2></div></div><div class="faq"><details><summary>Vocês vendem as peças?</summary><p>Não. A Grid 402 seleciona as peças e mostra o preço do dia. A compra, o pagamento e a entrega são feitos pelo Mercado Livre, com a garantia de devolução deles.</p></details><details><summary>O preço do site é o mesmo do Mercado Livre?</summary><p>Conferimos os preços todos os dias. Como o vendedor pode mudar o valor a qualquer momento, o preço que vale é o que aparece no Mercado Livre na hora da compra.</p></details><details><summary>Comprar por aqui custa mais caro?</summary><p>Não. Os links são de afiliado: você paga o mesmo preço, e o Mercado Livre repassa uma pequena comissão que mantém o site e o blog no ar.</p></details><details><summary>Não sei quais peças meu carro precisa. Por onde começo?</summary><p>Use a calculadora em Na pista para estimar o tempo do seu carro e receber um plano de peças, ou leia os guias do blog sobre carburação, injeção e turbo.</p></details></div></div></section>
 <!--catnav--><!--/catnav-->
-<!--blognav--><section class="hblog"><style>.hblog{background:#f4f3f0;padding:46px 0 40px!important}.hblog h2{width:min(1240px,100%);margin:0 auto 18px;padding:0 22px;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hblog h2 span{border-bottom:3px solid #e10600;padding-bottom:4px}.hblog h2 a{font-size:15px;font-weight:700;color:#e10600;white-space:nowrap}.hb-t{width:min(1240px,100%);margin:0 auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 10px;scrollbar-width:none}.hb-t::-webkit-scrollbar{display:none}.hb{flex:0 0 280px;scroll-snap-align:start;background:#fff;border:1px solid #e6e6e9;border-radius:10px;overflow:hidden;text-decoration:none;color:#1d1d1f;display:flex;flex-direction:column}.hb .cv{height:120px;background:var(--c,#e10600);position:relative;display:flex;align-items:flex-end;padding:12px 14px;color:#fff;font:900 20px/1 Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}.hb .cv:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(0,0,0,.18) 0 16px,transparent 16px 32px)}.hb .cv i{position:relative;font-style:normal}.hb .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}.hb small{font:800 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e10600}.hb h3{font-size:16px;line-height:1.3;margin:0}.hb p{font-size:13px;color:#555;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hb em{margin-top:auto;font-style:normal;font-size:12px;color:#888}</style><h2><span>Do blog</span><a href="blog">Ver todos →</a></h2><div class="hb-t"><a class="hb" href="blog/instalar-wideband-fueltech-nano-passo-a-passo"><div class="cv" style="--c:#0891b2"><i>WIDEBAND</i></div><div class="bd"><small>Injeção</small><h3>Instalar wideband FuelTech Nano: passo a passo, posição da sonda e erros comuns</h3><p>Como instalar a wideband FuelTech Nano: onde soldar a porca, ângulo da sonda, ligação elétrica, calibração e os erros que dão leitura falsa.</p><em>8 min de leitura</em></div></a><a class="hb" href="blog/tubo-emulsionador-weber-40-caneta-o-que-faz"><div class="cv" style="--c:#dc2626"><i>CANETA</i></div><div class="bd"><small>Carburação</small><h3>Tubo emulsionador Weber 40 (caneta): o que faz e como escolher</h3><p>Para que serve a caneta (tubo emulsionador) do Weber 40/44, como ela trabalha com o giclê principal e o de ar, e como testar sem se perder.</p><em>8 min de leitura</em></div></a><a class="hb" href="blog/pressao-de-oleo-baixa-motor-preparado-causas"><div class="cv" style="--c:#b45309"><i>ÓLEO</i></div><div class="bd"><small>Preparação</small><h3>Pressão de óleo baixa no motor preparado: causas, como medir e o que fazer</h3><p>Luz do óleo piscando ou manômetro caindo? Veja como medir a pressão de óleo certo, as causas mais comuns no motor preparado e quando parar o carro.</p><em>8 min de leitura</em></div></a><a class="hb" href="blog/bobina-de-ignicao-fraca-sintomas-como-testar"><div class="cv" style="--c:#7c3aed"><i>BOBINA</i></div><div class="bd"><small>Ignição</small><h3>Bobina de ignição fraca: sintomas, como testar e quando trocar</h3><p>Falha em carga, partida difícil com motor quente e corte em alta: veja os sintomas de bobina fraca e como testar com multímetro e centelhador.</p><em>7 min de leitura</em></div></a><a class="hb" href="blog/chevette-preparado-por-onde-comecar"><div class="cv" style="--c:#0f766e"><i>CHEVETTE</i></div><div class="bd"><small>Clássicos</small><h3>Chevette preparado: por onde começar sem jogar dinheiro fora</h3><p>Roteiro para preparar o Chevette na ordem certa: revisão, ignição, carburação, suspensão, embreagem e quando pensar em turbo ou motor Opala.</p><em>8 min de leitura</em></div></a><a class="hb" href="blog/turbina-com-folga-no-eixo-sintomas"><div class="cv" style="--c:#ea580c"><i>FOLGA</i></div><div class="bd"><small>Turbo</small><h3>Turbina com folga no eixo: sintomas, como checar e o que fazer</h3><p>Folga radial e axial na turbina: o que é normal, como conferir em casa, sintomas como fumaça azul e óleo no intercooler, causas e quando recondicionar.</p><em>8 min de leitura</em></div></a><a class="hb" href="blog/relacao-de-diferencial-arrancada-como-escolher"><div class="cv" style="--c:#7c3aed"><i>DIFERENCIAL</i></div><div class="bd"><small>Preparação</small><h3>Relação de diferencial na arrancada: como escolher e calcular</h3><p>Relação curta ou longa? Veja o que significa coroa e pinhão, a fórmula da velocidade por marcha e como escolher para 201 e 402 metros.</p><em>8 min de leitura</em></div></a><a class="hb" href="blog/avanco-centrifugo-vacuo-distribuidor-como-funciona"><div class="cv" style="--c:#b45309"><i>AVANÇO</i></div><div class="bd"><small>Clássicos</small><h3>Avanço centrífugo e a vácuo do distribuidor: como funciona e como testar</h3><p>Entenda o avanço inicial, centrífugo e a vácuo do distribuidor no Opala, Fusca e Chevette, os defeitos comuns e como testar em casa.</p><em>8 min de leitura</em></div></a></div></section><!--/blognav-->
+<!--blognav--><section class="hblog"><style>.hblog{background:#f4f3f0;padding:46px 0 40px!important}.hblog h2{width:min(1240px,100%);margin:0 auto 18px;padding:0 22px;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hblog h2 span{border-bottom:3px solid #e10600;padding-bottom:4px}.hblog h2 a{font-size:15px;font-weight:700;color:#e10600;white-space:nowrap}.hb-t{width:min(1240px,100%);margin:0 auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 10px;scrollbar-width:none}.hb-t::-webkit-scrollbar{display:none}.hb{flex:0 0 280px;scroll-snap-align:start;background:#fff;border:1px solid #e6e6e9;border-radius:10px;overflow:hidden;text-decoration:none;color:#1d1d1f;display:flex;flex-direction:column}.hb .cv{height:120px;background:var(--c,#e10600);position:relative;display:flex;align-items:flex-end;padding:12px 14px;color:#fff;font:900 20px/1 Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}.hb .cv:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(0,0,0,.18) 0 16px,transparent 16px 32px)}.hb .cv i{position:relative;font-style:normal}.hb .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}.hb small{font:800 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e10600}.hb h3{font-size:16px;line-height:1.3;margin:0}.hb p{font-size:13px;color:#555;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hb em{margin-top:auto;font-style:normal;font-size:12px;color:#888}</style><h2><span>Do blog</span><a href="blog">Ver todos →</a></h2><div class="hb-t"><a class="hb" href="blog/presentes-de-natal-para-quem-curte-arrancada"><div class="cv" style="--c:#b3121b"><i>NATAL</i></div><div class="bd"><small>Pista</small><h3>Presentes de Natal para quem curte arrancada: ideias por faixa de preço</h3><p>Ideias de presente de Natal para quem faz arrancada: camisetas, conta-giros, peças de turbo e injeção, separadas por faixa de preço.</p><em>7 min de leitura</em></div></a><a class="hb" href="blog/valvula-wastegate-como-regular-pressao-turbo"><div class="cv" style="--c:#ea580c"><i>WASTEGATE</i></div><div class="bd"><small>Turbo</small><h3>Válvula wastegate: como funciona e como regular a pressão do turbo</h3><p>Como a wastegate controla a pressão do turbo, qual mola usar, interna ou externa e o passo a passo seguro para regular sem sobrepressão.</p><em>8 min de leitura</em></div></a><a class="hb" href="blog/roda-fonica-o-que-e-como-instalar-ap"><div class="cv" style="--c:#1d4ed8"><i>RODA FÔNICA</i></div><div class="bd"><small>Injeção</small><h3>Roda fônica: o que é, padrão 60-2 e como instalar no AP</h3><p>O que é roda fônica, como funciona o padrão 60-2, cuidados na instalação no VW AP, distância do sensor e alinhamento com o PMS.</p><em>8 min de leitura</em></div></a><a class="hb" href="blog/bobina-individual-no-ap-regua-g6-vale-a-pena"><div class="cv" style="--c:#0891b2"><i>BOBINAS</i></div><div class="bd"><small>Ignição</small><h3>Bobina individual no AP: régua G6, o que precisa e se vale a pena</h3><p>Como funciona a bobina individual no VW AP com régua de Gol G6, o que é preciso (central, roda fônica, chicote) e quando vale a pena.</p><em>7 min de leitura</em></div></a><a class="hb" href="blog/conta-giros-shift-light-como-escolher-instalar"><div class="cv" style="--c:#7c3aed"><i>SHIFT LIGHT</i></div><div class="bd"><small>Pista</small><h3>Conta-giros com shift light: como escolher, instalar e definir a troca</h3><p>Como escolher conta-giros com shift light para arrancada: tamanho, escala, ligação do sinal, instalação e a rotação certa para a troca.</p><em>7 min de leitura</em></div></a><a class="hb" href="blog/catch-tank-e-surge-tank-diferenca"><div class="cv" style="--c:#0f766e"><i>CATCH x SURGE</i></div><div class="bd"><small>Alimentação</small><h3>Catch tank e surge tank: diferença, para que servem e quando usar</h3><p>Catch tank cuida do respiro e do óleo; surge tank evita que a bomba puxe ar. Veja a diferença e quando o carro turbo precisa de cada um.</p><em>7 min de leitura</em></div></a><a class="hb" href="blog/bomba-de-combustivel-externa-12-bar-turbo"><div class="cv" style="--c:#0f766e"><i>BOMBA</i></div><div class="bd"><small>Alimentação</small><h3>Bomba de combustível externa 12 bar: como escolher e instalar no turbo</h3><p>Bomba de combustível externa para turbo e aspirado: vazão x pressão, posição na linha, filtros, relé e os sinais de que a bomba chegou no limite.</p><em>7 min de leitura</em></div></a><a class="hb" href="blog/mangueira-aeroquip-an-medidas-6an-8an-10an"><div class="cv" style="--c:#0f766e"><i>AN</i></div><div class="bd"><small>Alimentação</small><h3>Mangueira aeroquip AN: o que é 6AN, 8AN e 10AN e qual usar</h3><p>Entenda as medidas AN (6AN, 8AN, 10AN), qual usar em combustível, óleo e respiro, malha de inox, nylon ou PTFE e como montar sem vazamento.</p><em>7 min de leitura</em></div></a></div></section><!--/blognav-->
 <footer class="foot"><div class="wrap">
   <div class="cols">
     <div><a href="index.html" class="logo">GRID<b>402</b></a><p style="margin-top:12px;max-width:280px">Peças de performance para arrancada e carros antigos. Vendas pelo Mercado Livre.</p></div>
@@ -506,7 +518,7 @@ h2{font-size:clamp(34px,4.5vw,54px)}
 
 <script src="config.js"></script>
 <script src="eventos.js"></script>
-<script src="header.js?v=9"></script>
+<script src="header.js?v=11"></script>
 <script src="produtos.js"></script>
 <script src="precos-data.js"></script>
 <script>window.LOGOS=window.LOGOS||{};</script>
@@ -558,9 +570,9 @@ if(!('IntersectionObserver' in window))return load();const io=new IntersectionOb
 
 // Carrossel
 const car=document.getElementById('carousel'), dots=document.getElementById('dots');
-car.innerHTML=PRODUTOS.filter(p=>p.destaque).map(card).join('');
+car.innerHTML=(()=>{const a=PRODUTOS.filter(p=>p.destaque||(p.novo&&p.preco));for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,16)})().map(card).join('');
 (()=>{const TOP=["https://meli.la/1bR42xn","https://meli.la/2ufwkyX","https://meli.la/2ArcQ1S","https://meli.la/1EAaKnz","https://meli.la/2YKW1eY","https://meli.la/2mjsDh8","https://meli.la/2DskHqY","https://meli.la/1PzCW9o"];
-const g=document.getElementById('mpgrid');if(!g)return;const L=TOP.map(l=>PRODUTOS.find(p=>p.link===l)).filter(Boolean);PRODUTOS.filter(p=>p.preco&&p.categoria!=='classicos'&&!L.includes(p)).slice(0,8-L.length).forEach(p=>L.push(p));
+const g=document.getElementById('mpgrid');if(!g)return;const L=TOP.map(l=>PRODUTOS.find(p=>p.link===l)).filter(Boolean);PRODUTOS.filter(p=>p.preco&&p.categoria!=='classicos'&&!L.includes(p)).sort(()=>Math.random()-.5).slice(0,8-L.length).forEach(p=>L.push(p));
 g.innerHTML=L.map((p,i)=>card(p).replace('<div class="ph">',`<span class="rank"><i>★</i> escolha do box</span><div class="ph">`)).join('')})();
 
 function drawDots(){dots.innerHTML=Array.from({length:Math.ceil(car.scrollWidth/car.clientWidth)},(_,i)=>`<span data-i="${i}"></span>`).join('');upd()}
@@ -574,7 +586,7 @@ car.onmouseenter=()=>clearInterval(auto);car.onmouseleave=()=>auto=setInterval((
 
 // Home: categorias levam para a loja
 const ICO={injecao:'⚡',alimentacao:'⛽',turbo:'🌀',motor:'🔩',conversao:'🔧',nitro:'💨',rodas:'🛞',tanque:'🛢️',acessorios:'⏱️',classicos:'🚗',freios:'🛑',suspensao:'🔧',ignicao:'🔥',manutencao:'🧰'};
-document.getElementById('hcats').innerHTML=CATEGORIAS.map(c=>{const n=PRODUTOS.filter(p=>p.categoria===c.id);const im=(n.find(p=>p.img&&p.img.startsWith('data:'))||n[0]||{}).img||'';return `<a href="loja.html?cat=${c.id}" class="hcat"><span class="hi">${im?`<img src="${im}" alt="" loading="lazy">`:''}</span><b>${ICO[c.id]||''} ${c.nome}</b><small>${n.length} produtos</small></a>`}).join('');
+if(document.getElementById('hcats'))document.getElementById('hcats').innerHTML=CATEGORIAS.map(c=>{const n=PRODUTOS.filter(p=>p.categoria===c.id);const im=(n.find(p=>p.img&&p.img.startsWith('data:'))||n[0]||{}).img||'';return `<a href="loja.html?cat=${c.id}" class="hcat"><span class="hi">${im?`<img src="${im}" alt="" loading="lazy">`:''}</span><b>${ICO[c.id]||''} ${c.nome}</b><small>${n.length} produtos</small></a>`}).join('');
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-cat]');if(c){e.preventDefault();location.href='loja.html?cat='+c.dataset.cat}
   const b=e.target.closest('[data-brand]');if(b){location.href='loja.html?marca='+encodeURIComponent(b.dataset.brand)}
@@ -593,16 +605,16 @@ const st=document.getElementById('hstamp');if(st){if(!window.PRECOS_EM){st.remov
 const R=v=>'R$ '+(+v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});const R0=v=>'R$ '+Math.floor(v).toLocaleString('pt-BR');
 const off=p=>p.de>p.preco&&p.preco?Math.round((1-p.preco/p.de)*100):0;
 const vend=p=>{const m=String(p.vendidos||'').match(/([\d.]+)\s*(mil)?/);return m?parseFloat(m[1].replace('.',''))*(m[2]?1000:1):0};
-const cut=(p,c,lazy)=>p&&p.img?`<span class="cut ${c}"><img src="${E(p.img)}" alt="${E(p.nome)}"${lazy?' loading="lazy"':''}></span>`:'';
+const cut=(p,c,lazy)=>p&&p.img?`<span class="cut ${c}"><img src="${E(p.img)}" alt="${E(p.nome)}"${lazy?' loading="lazy"':''}>${off(p)?`<span class="po">-${off(p)}%</span>`:''}${c!=='c3'||!off(p)?`<span class="pp">${R0(p.preco)}</span>`:''}</span>`:'';
 const withImg=P.filter(p=>p.img&&p.preco);const maxOff=Math.max(0,...withImg.map(off));
-const ft=withImg.filter(p=>/ft ?(450|550|600|700|300)/i.test(p.nome)).sort((a,b)=>off(b)-off(a));const ftOff=Math.max(0,...ft.map(off));
+const ft=withImg.filter(p=>/fueltech|ft ?(300|450|550|600|700)/i.test(p.nome+' '+p.marca)).sort((a,b)=>off(b)-off(a)||vend(b)-vend(a));const ftOff=Math.max(0,...ft.map(off));
 const tb=withImg.filter(p=>p.categoria==='turbo').sort((a,b)=>vend(b)-vend(a)||b.preco-a.preco);const tbMin=Math.min(...tb.map(p=>p.preco));
-const op=withImg.filter(p=>/opala/i.test(p.nome)).sort((a,b)=>vend(b)-vend(a));
+const ig=withImg.filter(p=>p.categoria==='ignicao'&&!/fueltech/i.test(p.nome+' '+p.marca)).sort((a,b)=>vend(b)-vend(a));
 const ve=(typeof VESTUARIO!=='undefined'?VESTUARIO:[]).filter(v=>v.img);
-const BN=false;const B=[];const hojeBr=(window.PRECOS_EM||'').split('-').reverse().join('/');
-if(ft.length)B.push(`<a class="pb" href="pecas/fueltech"><div class="w"><div class="prods">${cut(ft[0],'c1')}${cut(ft[1],'c2')}${cut(ft[2],'c3')}</div><div class="txt">${BN?'<div class="neon">BLACK</div><div class="sub2">November</div>':'<div class="neon">OFERTAS</div><div class="sub2">do dia</div>'}<div class="brandl">GRID 402 PERFORMANCE</div><div class="stks"><span class="stk wt">FuelTech</span>${ftOff?`<span class="stk g"><small>ofertas com até</small><b>${ftOff}%</b> OFF</span>`:''}<span class="stk o">Frete<br>pelo ML</span></div><div class="note">${maxOff?`E ATÉ ${maxOff}% OFF EM OUTRAS PEÇAS DO SITE`:'COMPRA 100% PELO MERCADO LIVRE'}</div></div></div></a>`);
+const BN=false;const B=[];const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const XM=(()=>{const d=new Date();return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)})();const hojeBr=(window.PRECOS_EM||'').split('-').reverse().join('/');
+if(ft.length)B.push(`<a class="pb${XM?' xm':''}" href="pecas/fueltech"><div class="w"><div class="prods">${cut(ft[0],'c1')}${cut(ft[1],'c2')}${cut(ft[2],'c3')}</div><div class="txt">${XM?'<div class="neon">NATAL</div><div class="sub2">FuelTech em oferta</div>':'<div class="neon">OFERTAS</div><div class="sub2">do dia</div>'}<div class="brandl">GRID 402 PERFORMANCE</div><div class="stks"><span class="stk wt">FuelTech</span>${ftOff?`<span class="stk g"><small>ofertas com até</small><b>${ftOff}%</b> OFF</span>`:''}<span class="stk o">Frete<br>pelo ML</span></div><div class="note">${maxOff?`E ATÉ ${maxOff}% OFF EM OUTRAS PEÇAS DO SITE`:'COMPRA 100% PELO MERCADO LIVRE'}</div></div></div></a>`);
 if(tb.length)B.push(`<a class="pb blue" href="pecas/ofertas-turbo"><div class="w"><div class="prods">${cut(tb[0],'c1',1)}${cut(tb[1],'c2',1)}${cut(tb[2],'c3',1)}</div><div class="txt"><div class="neon">TURBO</div><div class="sub2">linha completa</div><div class="stks"><span class="stk y"><small>a partir de</small>${R0(tbMin)}</span><span class="stk wt">Blow off · Wastegate<br>Aeroquip · Kits</span></div><div class="note">MAIS VENDIDOS DA ARRANCADA</div></div></div></a>`);
-if(op.length)B.push(`<a class="pb amber" href="pecas/ofertas-opala"><div class="w"><div class="prods">${cut(op[0],'c1',1)}${cut(op[1],'c2',1)}${cut(op[2],'c3',1)}</div><div class="txt"><div class="neon">OPALA</div><div class="sub2">peças e restauro</div><div class="stks"><span class="stk o">Coletor · Radiador<br>Carburador</span><span class="stk y">4cc e 6cc</span></div><div class="note">RUA, RESTAURO E ARRANCADA</div></div></div></a>`);
+if(ig.length)B.push(`<a class="pb amber" href="pecas/ignicao"><div class="w"><div class="prods">${cut(ig[0],'c1',1)}${cut(ig[1],'c2',1)}${cut(ig[2],'c3',1)}</div><div class="txt"><div class="neon">IGNIÇÃO</div><div class="sub2">faísca forte</div><div class="stks"><span class="stk o">Bobinas · Velas<br>Cabos · Módulos</span><span class="stk y"><small>a partir de</small>${R0(Math.min(...ig.map(p=>p.preco)))}</span></div><div class="note">MAIS CAVALO SEM FALHA NA PISTA</div></div></div></a>`);
 {const ul=withImg.filter(p=>p.ultimas).sort((a,b)=>vend(b)-vend(a));
 if(ul.length)B.splice(1,0,`<a class="pb" href="${E(ul[0].link)}" target="_blank" rel="sponsored noopener"><div class="w"><div class="prods">${cut(ul[0],'c1',1)}${cut(ul[1],'c2',1)}${cut(ul[2],'c3',1)}</div><div class="txt"><div class="neon">ÚLTIMAS</div><div class="sub2">unidades no anúncio</div><div class="stks"><span class="stk y">${ul.length} ${ul.length>1?'peças':'peça'} com estoque baixo</span><span class="stk wt">${E(ul[0].nome.slice(0,38))}</span></div><div class="note">ESTOQUE LIDO DO MERCADO LIVRE EM ${hojeBr}</div></div></div></a>`);
 const bx=withImg.filter(p=>p.baixou&&p.baixou>p.preco).sort((a,b)=>(b.baixou-b.preco)/b.baixou-(a.baixou-a.preco)/a.baixou);
@@ -610,6 +622,8 @@ if(bx.length)B.splice(1,0,`<a class="pb blue" href="pecas/ofertas"><div class="w
 const lb=document.querySelector('.hblog .hb');if(lb){const t=lb.querySelector('h3').textContent,c=lb.querySelector('small').textContent,cv=lb.querySelector('.cv i').textContent,cor=lb.querySelector('.cv').style.getPropertyValue('--c')||'#e10600';
 B.push(`<a class="pb" href="${lb.getAttribute('href')}" style="background:${cor}"><div class="w" style="grid-template-columns:1fr"><div class="txt"><div class="neon wh">${E(cv)}</div><div class="sub2">novo no blog</div><div class="stks"><span class="stk y">Ler agora →</span><span class="stk wt">${E(c)}</span></div><div class="note">${E(t.toUpperCase())}</div></div></div></a>`)}}
 if(ve.length)B.push(`<a class="pb" href="vestuario"><div class="w"><div class="prods">${cut(ve[0],'c1',1)}${cut(ve[1],'c2',1)}${cut(ve[2],'c3',1)}</div><div class="txt"><div class="neon">RACING</div><div class="sub2">vestuário</div><div class="stks"><span class="stk wt">Bonés · Camisetas</span><span class="stk g"><small>vista a</small><b>pista</b></span></div><div class="note">FUELTECH, DRAG RACING E CLÁSSICOS</div></div></div></a>`);
+{const f=B.shift();const r=shuf(B);B.length=0;B.push(f,...r)}
+for(let k=0;k<B.length;k++){if(/novo no blog/.test(B[k])){B[k]=B[k].replace(/^(<a [^>]*>)/,'$1<i class="spd"></i>');continue}const lab=/vestuario/.test(B[k])?'Ver camisetas':/target="_blank"/.test(B[k])?'Ver no Mercado Livre':'Ver ofertas';B[k]=B[k].replace(/^(<a [^>]*>)/,'$1<i class="spd"></i><i class="glow"></i>').replace(/<\/div><\/div><\/a>$/,`<span class="cta">${lab} →</span></div></div></a>`)}
 const T=document.getElementById('hvT'),D=document.getElementById('hvD');T.innerHTML=B.join('');
 const n=B.length;D.innerHTML=B.map((_,i)=>`<button aria-label="Banner ${i+1}"${i?'':' class="on"'}></button>`).join('');
 let i=0,t;const go=k=>{i=(k+n)%n;T.scrollTo({left:T.clientWidth*i,behavior:'smooth'})};const reset=()=>{clearInterval(t);t=setInterval(()=>go(i+1),5500)};
@@ -623,8 +637,12 @@ const O=withImg.filter(p=>off(p)>=1).sort((a,b)=>off(b)-off(a));
 document.getElementById('ofT').innerHTML=O.map(p=>`<a class="of" href="${E(p.link)}" target="_blank" rel="sponsored noopener"><div class="tile"><i></i><img src="${E(p.img)}" alt="${E(p.nome)}" loading="lazy"><b>${off(p)}% OFF</b></div><h3>${E(p.nome)}</h3><s>${R(p.de)}</s><div class="pr">${R(p.preco)}</div><span class="go">COMPRAR NO MERCADO LIVRE</span></a>`).join('');
 if(!O.length)document.getElementById('ofertas').remove();
 // mais vendidos
-const M=withImg.filter(p=>vend(p)>=100).sort((a,b)=>vend(b)-vend(a)||(b.nota||0)-(a.nota||0)).slice(0,18);
+const M=shuf(withImg.filter(p=>vend(p)>=100).sort((a,b)=>vend(b)-vend(a)||(b.nota||0)-(a.nota||0)).slice(0,36)).slice(0,18);
 document.getElementById('mvT').innerHTML=M.map(p=>`<a class="mvc" href="${E(p.link)}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${E(p.img)}" alt="${E(p.nome)}" loading="lazy"></div>${off(p)?(BN?'<span class="tg">BLACK NOVEMBER</span>':'<span class="tg">OFERTA</span>'):''}<h3>${E(p.nome)}</h3>${p.chega?`<span class="ch">🚚 Chega ${E(p.chega)}</span>`:''}<div class="st">${p.nota?`<b>★ ${(+p.nota).toFixed(1)}</b> · `:''}${E(p.vendidos)} vendidos</div>${off(p)?`<s>${R(p.de)}</s>`:''}<div class="pr">${R(p.preco)}${off(p)?`<em>${off(p)}% OFF</em>`:''}</div><span class="mlb">Ver preço no Mercado Livre →</span></a>`).join('');
+// novidades e vestuário (ordem muda a cada visita)
+const mini=p=>`<a class="mvc" href="${E(p.link)}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${E(p.img)}" alt="${E(p.nome)}" loading="lazy"></div>${off(p)?'<span class="tg">OFERTA</span>':'<span class="tg nv">NOVO</span>'}<h3>${E(p.nome)}</h3><div class="st">${p.nota?`<b>★ ${(+p.nota).toFixed(1)}</b> · `:''}${p.vendidos?E(p.vendidos)+' vendidos':''}</div>${off(p)?`<s>${R(p.de)}</s>`:''}<div class="pr">${R(p.preco)}${off(p)?`<em>${off(p)}% OFF</em>`:''}</div><span class="mlb">Ver preço no Mercado Livre →</span></a>`;
+{const N=shuf(withImg.filter(p=>p.novo));if(N.length)document.getElementById('nvT').innerHTML=N.slice(0,20).map(mini).join('');else document.getElementById('novidades').remove()}
+{const V=shuf(ve.filter(v=>v.preco));if(V.length)document.getElementById('vsT').innerHTML=V.slice(0,16).map(mini).join('');else document.getElementById('camisas').remove()}
 // setas dos trilhos
 document.querySelectorAll('.rail').forEach(r=>{const t=r.querySelector('.rail-t');r.querySelector('.ra.l').onclick=()=>t.scrollBy({left:-t.clientWidth*.8,behavior:'smooth'});r.querySelector('.ra.r').onclick=()=>t.scrollBy({left:t.clientWidth*.8,behavior:'smooth'})});
 })();</script>
@@ -637,6 +655,6 @@ return `<a class="evc" href="${link}"${/^http/.test(link)?' target="_blank" rel=
 const r=T.closest('.rail');r.querySelector('.ra.l').onclick=()=>T.scrollBy({left:-T.clientWidth*.8,behavior:'smooth'});r.querySelector('.ra.r').onclick=()=>T.scrollBy({left:T.clientWidth*.8,behavior:'smooth'});})();</script>
 <script src="common.js"></script>
 
-<script>(()=>{const t=document.querySelector(".ptrack");t.innerHTML+=t.innerHTML})()</script>
+
 </body>
 </html>
