@@ -1,1 +1,1 @@
-window.PRECOS_EM="2026-11-30";
+window.PRECOS_EM="2026-12-01";
