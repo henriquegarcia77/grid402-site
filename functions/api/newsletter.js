@@ -1,6 +1,7 @@
-import {json,emailOk,limpa,rnd,limite,enviaEmail,molde} from './_util.js';
+import {json,emailOk,limpa,rnd,limite,enviaEmail,molde,pronto} from './_util.js';
 // POST {nome,email,consent,origem} -> inscreve | GET ?sair=token -> descadastra
 export async function onRequestPost({request,env}){
+  if(!env.DB)return json({erro:'indisponível'},503);await pronto(env);
   if(!await limite(env,request,'nl',8))return json({erro:'Muitas tentativas. Tente em alguns minutos.'},429);
   let b;try{b=await request.json()}catch(e){return json({erro:'Dados inválidos'},400)}
   if(b.site)return json({ok:true}); // honeypot anti-robô
@@ -18,7 +19,7 @@ export async function onRequestPost({request,env}){
   return json({ok:true});
 }
 export async function onRequestGet({request,env}){
-  const t=new URL(request.url).searchParams.get('sair')||'';
+  await pronto(env);const t=new URL(request.url).searchParams.get('sair')||'';
   if(/^[a-f0-9]{48}$/.test(t))await env.DB.prepare('UPDATE newsletter SET ativo=0 WHERE token=?').bind(t).run();
   return new Response('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font-family:sans-serif;padding:40px;text-align:center"><h2>Inscrição cancelada</h2><p>Você não vai mais receber nossos e-mails.</p><a href="/">Voltar ao site</a>',{headers:{'content-type':'text/html; charset=utf-8'}});
 }
