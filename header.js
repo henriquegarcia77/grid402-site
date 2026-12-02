@@ -80,7 +80,7 @@ document.body.appendChild(s)})();
 
 /* ===== Rodapé padrão Grid 402 (todas as páginas, menos o blog) ===== */
 (()=>{
-if(/\/blog(\.html|\/|$)|\/post\.html/.test(location.pathname)||window.POST_ID)return;
+if(/\/blog(\.html|\/|$)|\/post\.html/.test(location.pathname)||window.POST_ID){const f=()=>{const d=document.createElement('div');d.style.cssText='text-align:center;font:13px Inter,sans-serif;color:#86868b;padding:18px 16px 28px';d.innerHTML='© '+new Date().getFullYear()+' Grid 402 Performance · <a href="/politica-de-privacidade" style="color:inherit;text-decoration:underline">Política de Privacidade e Dados</a> · <a href="/sobre" style="color:inherit;text-decoration:underline">Sobre</a>';document.body.appendChild(d)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();return}
 const CL=/antigos\.html/.test(location.pathname)||!!document.querySelector('footer.cfoot');
 const cats=[['injecao','Injeção'],['turbo','Turbo'],['motor','Motor'],['nitro','Nitro'],['rodas','Rodas'],['acessorios','Acessórios até R$ 300'],['freios','Freios'],['suspensao','Suspensão'],['ignicao','Velas de ignição'],['manutencao','Filtros e revisão']];
 const mods=[['opala','Opala'],['maverick','Maverick'],['fusca','Fusca'],['chevette','Chevette'],['gol','Gol quadrado'],['galaxie','Galaxie']];
@@ -107,10 +107,10 @@ const html=`<footer class="gfoot"><div class="gw"><div class="gc">
 <div class="gs"><a href="https://www.instagram.com/grid402performance/" target="_blank" rel="noopener" aria-label="Instagram">${ig}</a><a href="https://www.facebook.com/profile.php?id=61588606083936" target="_blank" rel="noopener" aria-label="Facebook">${fb}</a></div></div>
 <div><h6>Loja</h6><ul>${cats.map(c=>`<li><a href="pecas/${c[0]}">${c[1]}</a></li>`).join('')}<li><a href="loja.html"><b>Ver todos →</b></a></li></ul></div>
 <div><h6>Clássicos</h6><ul>${mods.map(m=>`<li><a href="pecas/${m[0]}">Peças ${m[1]}</a></li>`).join('')}<li><a href="loja.html?cat=classicos"><b>Todos os modelos →</b></a></li></ul></div>
-<div><h6>Navegar</h6><ul><li><a href="index.html">Home</a></li><li><a href="sobre">Sobre a Grid 402</a></li><li><a href="loja.html">Loja</a></li><li><a href="na-pista.html">Na pista</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="vestuario.html">Vestuário</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+<div><h6>Navegar</h6><ul><li><a href="index.html">Home</a></li><li><a href="sobre">Sobre a Grid 402</a></li><li><a href="politica-de-privacidade">Política de privacidade</a></li><li><a href="loja.html">Loja</a></li><li><a href="na-pista.html">Na pista</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="vestuario.html">Vestuário</a></li><li><a href="blog.html">Blog</a></li></ul></div>
 <div><h6>Ferramentas</h6><ul><li><a href="na-pista.html#tempo">Tempo do carro</a></li><li><a href="na-pista.html">Tempo de reação</a></li><li><a href="na-pista.html">Calculadora de bico</a></li><li><a href="#" onclick="window.G4projeto&&G4projeto.open();return false">🛒 Meu projeto</a></li></ul></div>
 </div>
-<div class="gb"><span>© ${y} <b>Grid 402 Performance</b>. Todos os direitos reservados.</span><span>Os produtos são vendidos e entregues pelo Mercado Livre. Links de afiliado.</span></div>
+<div class="gb"><span>© ${y} <b>Grid 402 Performance</b>. Todos os direitos reservados.</span><span>Os produtos são vendidos e entregues pelo Mercado Livre. Links de afiliado.</span><span><a href="/politica-de-privacidade" style="color:inherit;text-decoration:underline">Política de Privacidade e Dados</a> · <a href="/sobre" style="color:inherit;text-decoration:underline">Sobre</a></span></div>
 ${'<span id="y" hidden></span>'}</div></footer>`;
 const put=()=>{const old=document.querySelector('footer:not(.gfoot)');if(old){old.outerHTML=html}else if(!document.querySelector('.gfoot'))document.body.insertAdjacentHTML('beforeend',html)};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',put):put();
