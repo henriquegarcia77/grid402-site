@@ -7,6 +7,7 @@
 <!--seo--><meta name="description" content="Turbo, injeção FuelTech, carburador Weber, nitro, rodas e peças para Opala, Fusca e Maverick. Compra segura pelo Mercado Livre.">
 <link rel="canonical" href="https://grid402performance.com.br/"><meta property="og:type" content="website"><meta property="og:site_name" content="Grid 402 Performance"><meta property="og:title" content="Grid 402 Performance — Peças para arrancada"><meta property="og:description" content="Turbo, injeção FuelTech, carburador Weber, nitro, rodas e peças para Opala, Fusca e Maverick. Compra segura pelo Mercado Livre."><meta property="og:url" content="https://grid402performance.com.br/"><meta property="og:image" content="https://grid402performance.com.br/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e10600"><!--/seo-->
 
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://http2.mlstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
@@ -539,10 +540,10 @@ const card=p=>{const off=offOf(p);return `<a class="prod" href="${p.link}" targe
   <div class="ph">${off?`<span class="off">${off}% OFF</span>`:''}
     ${p.img?`<img src="${p.img}" alt="${p.nome}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="noimg" style="display:none">${svg(p.categoria)}</span>`:`<span class="noimg">${svg(p.categoria)}</span>`}</div>
   <div class="info"><span class="brand">${p.marca}</span>${hot(p)}<h4 title="${p.nome}">${p.nome}</h4>${ps(p)}
-    ${p.de?`<span class="de">${brl(p.de)}</span>`:''}
+    ${p.de>p.preco?`<span class="de">${brl(p.de)}</span>`:''}
     ${p.preco?`<span class="pix"><small>A PARTIR DE</small>${brl(p.preco)}</span>
     ${p.parcelas?`<span class="parc">em até <b>${p.parcelas}x de ${brl(p.preco/p.parcelas)}</b></span>`:""}`:`<span class="pix" style="font-size:18px"><small>PREÇO</small>Ver no Mercado Livre</span>`}
-    <span class="buy"><span><b class="lg">Comprar no Mercado Livre →</b><b class="sm">Comprar →</b></span></span></div></a>`};
+    <span class="buy"><span><b class="lg">Ver preço no Mercado Livre →</b><b class="sm">Ver preço →</b></span></span></div></a>`};
 
 // Menu + categorias + rodapé
 
@@ -623,7 +624,7 @@ document.getElementById('ofT').innerHTML=O.map(p=>`<a class="of" href="${E(p.lin
 if(!O.length)document.getElementById('ofertas').remove();
 // mais vendidos
 const M=withImg.filter(p=>vend(p)>=100).sort((a,b)=>vend(b)-vend(a)||(b.nota||0)-(a.nota||0)).slice(0,18);
-document.getElementById('mvT').innerHTML=M.map(p=>`<a class="mvc" href="${E(p.link)}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${E(p.img)}" alt="${E(p.nome)}" loading="lazy"></div>${off(p)?(BN?'<span class="tg">BLACK NOVEMBER</span>':'<span class="tg">OFERTA</span>'):''}<h3>${E(p.nome)}</h3>${p.chega?`<span class="ch">🚚 Chega ${E(p.chega)}</span>`:''}<div class="st">${p.nota?`<b>★ ${(+p.nota).toFixed(1)}</b> · `:''}${E(p.vendidos)} vendidos</div>${off(p)?`<s>${R(p.de)}</s>`:''}<div class="pr">${R(p.preco)}${off(p)?`<em>${off(p)}% OFF</em>`:''}</div><span class="mlb">Comprar no Mercado Livre →</span></a>`).join('');
+document.getElementById('mvT').innerHTML=M.map(p=>`<a class="mvc" href="${E(p.link)}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${E(p.img)}" alt="${E(p.nome)}" loading="lazy"></div>${off(p)?(BN?'<span class="tg">BLACK NOVEMBER</span>':'<span class="tg">OFERTA</span>'):''}<h3>${E(p.nome)}</h3>${p.chega?`<span class="ch">🚚 Chega ${E(p.chega)}</span>`:''}<div class="st">${p.nota?`<b>★ ${(+p.nota).toFixed(1)}</b> · `:''}${E(p.vendidos)} vendidos</div>${off(p)?`<s>${R(p.de)}</s>`:''}<div class="pr">${R(p.preco)}${off(p)?`<em>${off(p)}% OFF</em>`:''}</div><span class="mlb">Ver preço no Mercado Livre →</span></a>`).join('');
 // setas dos trilhos
 document.querySelectorAll('.rail').forEach(r=>{const t=r.querySelector('.rail-t');r.querySelector('.ra.l').onclick=()=>t.scrollBy({left:-t.clientWidth*.8,behavior:'smooth'});r.querySelector('.ra.r').onclick=()=>t.scrollBy({left:t.clientWidth*.8,behavior:'smooth'})});
 })();</script>

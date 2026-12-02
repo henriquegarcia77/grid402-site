@@ -45,7 +45,7 @@ idx=/<!--blognav-->[\s\S]*?<!--\/blognav-->/.test(idx)?idx.replace(/<!--blognav-
 fs.writeFileSync(ip,idx);
 // sitemap
 const sp=path.join(R,'sitemap.xml');let sm=fs.readFileSync(sp,'utf8').replace(/<url><loc>[^<]*\/blog\/pagina\/\d+<\/loc>.*<\/url>\n/g,'');
-const hoje=new Date().toISOString().slice(0,10);
+const hoje=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
 sm=sm.replace('</urlset>',Array.from({length:N-1},(_,i)=>`<url><loc>${SITE}/blog/pagina/${i+2}</loc><lastmod>${hoje}</lastmod></url>\n`).join('')+'</urlset>');
 fs.writeFileSync(sp,sm);
 console.log(`blog: ${posts.length} posts, ${N} páginas`);

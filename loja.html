@@ -135,7 +135,7 @@ const card=p=>{const off=p.de>p.preco?Math.round((1-p.preco/p.de)*100):0;const t
  const bd=top>-1?`<span class="bd">⭐ ESCOLHA DO BOX</span>`:off?`<span class="bd">${off}% OFF</span>`:p.preco&&p.preco<=300?`<span class="bd dk">ATÉ R$ 300</span>`:`<span class="bd dk">${(p.tipo||cname(p.categoria)).toUpperCase()}</span>`;
  return `<a class="pc4" href="${p.link}" target="_blank" rel="sponsored noopener"><div class="im">${p.img?`<img src="${p.img}" alt="${p.nome.replace(/"/g,'')}" loading="lazy">`:''}</div>${bd}<div class="mk">${p.modelo&&window.__MOD?((__MOD.find(m=>m.id===p.modelo)||{}).nome||'')+' · ':''}${p.marca}</div>${hot(p)}<h3>${p.nome}</h3>${ps(p)}
  ${p.de>p.preco?`<span class="old">${brl(p.de)}</span>`:''}${p.preco?`<div class="pr">${brl(p.preco)}</div>${p.parcelas>1?`<div class="pa">em até ${p.parcelas}x de ${brl(p.preco/p.parcelas)}</div>`:'<div class="pa">no Mercado Livre</div>'}`:'<div class="pr" style="font-size:15px">Ver preço</div>'}
- <div class="bts"><span class="buy">Comprar no Mercado Livre</span></div></a>`};
+ <div class="bts"><span class="buy">Ver preço no Mercado Livre</span></div></a>`};
 function render(){
   let L=ALL.filter(p=>(!st.cats.size||st.cats.has(p.categoria))&&(!st.mods.size||st.mods.has(p.modelo))&&(!st.brands.size||st.brands.has(p.marca))&&(!st.q||norm(p.nome+' '+p.marca+' '+cname(p.categoria)+' '+(p.modelo||'')).includes(norm(st.q)))&&(st.min==null||p.preco>=st.min)&&(st.max==null||p.preco<=st.max));
   const s=$('sort').value;

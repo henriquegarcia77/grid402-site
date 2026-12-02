@@ -160,8 +160,8 @@ function drawP(){const per=innerWidth<=760?6:9;_lim=_lim||per;const q=norm(pq.va
   more.style.display=L.length>_lim?'':'none';
   cars.innerHTML=L.length?L.slice(0,_lim).map(p=>`<a class="car" href="${p.link}" target="_blank" rel="sponsored noopener">
     ${p.img?`<div class="cimg"><img src="${p.img}" alt="${p.nome}" loading="lazy" onerror="this.parentNode.remove()"></div>`:''}<div class="yr">${p.tipo}</div><h4>${p.nome}</h4>
-    ${p.de?`<s class="de">${brl(p.de)}</s>`:''}<div class="pr">${p.preco?brl(p.preco):'Ver preço'}</div>
-    <span class="go">Comprar no Mercado Livre →</span></a>`).join(''):'<p style="color:#86868b">Nenhuma peça encontrada.</p>';cars.classList.add('in')}
+    ${p.de>p.preco?`<s class="de">${brl(p.de)}</s>`:''}<div class="pr">${p.preco?brl(p.preco):'Ver preço'}</div>
+    <span class="go">Ver preço no Mercado Livre →</span></a>`).join(''):'<p style="color:#86868b">Nenhuma peça encontrada.</p>';cars.classList.add('in')}
 pq.oninput=()=>{_lim=0;drawP()};moreBtn.onclick=()=>{_lim+=innerWidth<=760?6:9;drawP()};
 function pecas(id){
   const m=MODELOS.find(x=>x.id===id);

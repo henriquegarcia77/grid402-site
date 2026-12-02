@@ -20,7 +20,7 @@ const SEO = require('./seo-conteudo.js');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const brl = v => 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const absImg = u => /^https?:/.test(u) ? u : SITE + '/' + u.replace(/^\//, '');
-const hoje = new Date().toISOString().slice(0, 10);
+const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }); // data do Brasil (rotina roda à noite)
 
 const CATS = CATEGORIAS.map(c => c.id);
 const MODS = MODELOS.map(m => m.id);
@@ -130,4 +130,4 @@ sm = sm.replace(/(<loc>[^<]*\/(?:pecas\/[\w-]+|loja)<\/loc><lastmod>)[^<]*/g, `$
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sm);
 console.log('páginas geradas:', feitos);
 // data da última conferência de preços (mostrada na home e na loja)
-require('fs').writeFileSync(require('path').join(__dirname,'..','precos-data.js'),`window.PRECOS_EM="${new Date().toISOString().slice(0,10)}";\n`);
+require('fs').writeFileSync(require('path').join(__dirname,'..','precos-data.js'),`window.PRECOS_EM="${hoje}";\n`);
