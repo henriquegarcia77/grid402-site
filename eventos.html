@@ -102,6 +102,20 @@
 
 
 <script type="application/ld+json" id="evld">[{"@context": "https://schema.org", "@type": "SportsEvent", "name": "Super Final SPID CUP 2026", "startDate": "2026-11-19", "endDate": "2026-11-22", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Decisão da temporada do campeonato do SPID, com títulos em aberto e grid forte de Pro Mod.", "sport": "Arrancada", "location": {"@type": "Place", "name": "São Paulo International Dragway (SPID)", "address": {"@type": "PostalAddress", "addressLocality": "Itatiba", "addressRegion": "SP", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "url": "https://agendaesportiva.com.br/superfinal_spidcup_ingressos", "availability": "https://schema.org/InStock"}}, {"@context": "https://schema.org", "@type": "SportsEvent", "name": "Festival FT Viemar — 5ª Etapa Copa FT BR Sport", "startDate": "2026-12-01", "endDate": "2026-12-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Última etapa da Copa FT BR Sport de Arrancada junto com o Festival FT Viemar. Cerca de 350 pilotos e mais de 30 categorias.", "sport": "Arrancada", "location": {"@type": "Place", "name": "Autódromo FuelTech Velopark", "address": {"@type": "PostalAddress", "addressLocality": "Nova Santa Rita", "addressRegion": "RS", "addressCountry": "BR"}}}, {"@context": "https://schema.org", "@type": "SportsEvent", "name": "KM de Arrancada BSB", "startDate": "2026-12-04", "endDate": "2026-12-05", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Dois dias de arrancada no autódromo de Brasília.", "sport": "Arrancada", "location": {"@type": "Place", "name": "Autódromo Internacional de Brasília", "address": {"@type": "PostalAddress", "addressLocality": "Brasília", "addressRegion": "DF", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "url": "https://www.sympla.com.br/eventos/brasilia-df/esportivo", "availability": "https://schema.org/InStock"}}, {"@context": "https://schema.org", "@type": "SportsEvent", "name": "A Lista 012", "startDate": "2026-12-05", "endDate": "2026-12-05", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Lista dos carros mais rápidos da região 012 frente a frente.", "sport": "Arrancada", "location": {"@type": "Place", "name": "Race Valley", "address": {"@type": "PostalAddress", "addressLocality": "Tremembé", "addressRegion": "SP", "addressCountry": "BR"}}}, {"@context": "https://schema.org", "@type": "SportsEvent", "name": "5ª Etapa Raiz Race Valley", "startDate": "2026-12-05", "endDate": "2026-12-05", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Etapa do campeonato Raiz no complexo Race Valley.", "sport": "Arrancada", "location": {"@type": "Place", "name": "Race Valley", "address": {"@type": "PostalAddress", "addressLocality": "Tremembé", "addressRegion": "SP", "addressCountry": "BR"}}}, {"@context": "https://schema.org", "@type": "SportsEvent", "name": "2º Festival Outlaws Race Valley", "startDate": "2026-12-12", "endDate": "2026-12-13", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Festival Outlaws fechando o ano em São Paulo.", "sport": "Arrancada", "location": {"@type": "Place", "name": "Race Valley", "address": {"@type": "PostalAddress", "addressLocality": "Tremembé", "addressRegion": "SP", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "url": "https://www.sympla.com.br/produtor/racevalleyingressos", "availability": "https://schema.org/InStock"}}, {"@context": "https://schema.org", "@type": "SportsEvent", "name": "Lista Área 43 — Londrina", "startDate": "2026-12-12", "endDate": "2026-12-12", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "TOP 20 da Lista Área 43 e Shark Tank no mesmo dia.", "sport": "Arrancada", "location": {"@type": "Place", "name": "Av. Henrique Mansano, 777 — Jardim dos Alpes I", "address": {"@type": "PostalAddress", "addressLocality": "Londrina", "addressRegion": "PR", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "url": "https://www.sympla.com.br/evento/lista-area-43-londrina-12-de-dezembro/3652394", "availability": "https://schema.org/InStock"}}]</script>
+<style>
+.evtabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:12px 0;background:var(--bg,#fff);margin-bottom:18px}
+.evtabs button{flex:1;max-width:200px;border:1px solid #d4d4d8;background:#fff;border-radius:999px;padding:10px 14px;font:600 15px Inter,sans-serif;cursor:pointer;color:#111}
+.evtabs button[aria-selected=true]{background:#e10600;border-color:#e10600;color:#fff}
+.evpanel[hidden]{display:none}
+.ncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ncard{display:block;border:1px solid #e4e4e7;border-radius:16px;padding:16px;text-decoration:none;color:inherit;background:#fff}
+.ncard:hover{border-color:#e10600}
+.ncard small{color:#e10600;font-weight:700;text-transform:uppercase;font-size:12px}
+.ncard h3{margin:6px 0;font-size:17px;line-height:1.3}
+.ncard p{margin:0;color:#52525b;font-size:14px}
+.ncard time{display:block;margin-top:8px;color:#71717a;font-size:12px}
+@media(max-width:720px){.evtabs{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #e4e4e7;box-shadow:0 -4px 16px rgba(0,0,0,.08)}.evtabs button{max-width:none;font-size:14px;padding:10px 6px}body{padding-bottom:72px}}
+</style>
 </head>
 <body>
 <div id="hdr"></div>
@@ -109,12 +123,27 @@
 <section class="next" id="next"></section>
 <section id="aovivo" style="display:none"></section>
 
-<div class="wrap" style="padding-top:70px">
+<div class="wrap" style="padding-top:40px">
+  <nav class="evtabs" role="tablist" aria-label="Seções de eventos">
+    <button role="tab" aria-selected="true" data-p="agenda">📅 Agenda</button>
+    <button role="tab" aria-selected="false" data-p="noticias">📰 Notícias</button>
+    <button role="tab" aria-selected="false" data-p="redes">📲 Listas e redes</button>
+  </nav>
+  <div class="evpanel" id="p-agenda">
   <div class="sh reveal"><div><small class="mono">AGENDA</small><h2>Próximos eventos</h2></div><p>Arrancada, No Prep e festivais pelo Brasil. Clique para ver o Instagram, comprar ingresso ou salvar na sua agenda.</p></div>
   <div class="ufs" id="ufs"></div>
   <div class="list" id="list"></div>
   <h2 class="h2s reveal">Em breve</h2>
   <div class="list" id="soon"></div>
+  </div>
+  <div class="evpanel" id="p-noticias" hidden>
+    <div class="sh"><div><small class="mono">NOTÍCIAS</small><h2>Pista, eventos e pilotos</h2></div><p>Cobertura de eventos, histórias de pilotos e guias de pista do blog Grid 402.</p></div>
+    <div class="ncards" id="ncards"></div>
+  </div>
+  <div class="evpanel" id="p-redes" hidden>
+    <div class="sh"><div><small class="mono">LISTAS E REDES</small><h2>Siga as listas e os eventos</h2></div><p>Instagram e sites oficiais dos organizadores. Fotos e vídeos ficam nos perfis oficiais.</p></div>
+    <div class="ncards" id="redes"></div>
+  </div>
   <div class="cta-ev reveal">
     <div><h3>Vai correr? Prepare o carro.</h3><p>Peças de performance com compra segura pelo Mercado Livre.</p></div>
     <a href="loja.html" class="btn red">Ver peças →</a>
@@ -296,6 +325,20 @@ R.setAnimationLoop(()=>{if(!run)return;t+=.016;const len=L*.5,cyc=t%6,p=Math.max
   if(car){car.children[0].position.x=len*p*p;car.children[1].position.x=len*Math.pow(Math.max(0,Math.min((cyc-1.06)/3.4,1)),2);car.children[0].rotation.z=car.children[1].rotation.z=p>0&&p<.25?.06:0}
   O.update();R.render(S,C)});
 cv.addEventListener('pointerdown',()=>{O.autoRotate=false});
+</script>
+<script src="posts.js"></script>
+<script>
+(function(){
+ var E=function(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var tabs=document.querySelectorAll('.evtabs button');
+ function show(p){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.p===p)});document.querySelectorAll('.evpanel').forEach(function(d){d.hidden=d.id!=='p-'+p});try{history.replaceState(null,'',p==='agenda'?location.pathname:'#'+p)}catch(e){}window.scrollTo({top:document.querySelector('.evtabs').parentNode.offsetTop-10})}
+ tabs.forEach(function(b){b.onclick=function(){show(b.dataset.p)}});
+ if(typeof POSTS!=='undefined'){var n=POSTS.filter(function(p){return p.categoria==='Pista'||p.categoria==='Pilotos'}).sort(function(a,b){return (b.data||'').localeCompare(a.data||'')});
+  document.getElementById('ncards').innerHTML=n.map(function(p){var d=(p.data||'').split('-');return '<a class="ncard" href="blog/'+E(p.id)+'"><small>'+E(p.categoria)+'</small><h3>'+E(p.titulo)+'</h3><p>'+E(p.resumo)+'</p>'+(d.length==3?'<time datetime="'+E(p.data)+'">'+d[2]+'/'+d[1]+'/'+d[0]+'</time>':'')+'</a>'}).join('')}
+ if(typeof EVENTOS!=='undefined'){var seen={},r=[];EVENTOS.forEach(function(e){[['insta','Instagram'],['site','Site oficial']].forEach(function(k){var u=e[k[0]];if(u&&!seen[u]){seen[u]=1;r.push({u:u,t:k[1],n:e.local||e.nome,c:(e.cidade||'')+(e.uf?' / '+e.uf:'')})}})});
+  document.getElementById('redes').innerHTML=r.map(function(x){return '<a class="ncard" href="'+E(x.u)+'" target="_blank" rel="noopener"><small>'+x.t+'</small><h3>'+E(x.u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</h3><p>'+E(x.n)+' · '+E(x.c)+'</p></a>'}).join('')}
+ var h=location.hash.slice(1);if(h==='noticias'||h==='redes')show(h);
+})();
 </script>
 </body>
 </html>
