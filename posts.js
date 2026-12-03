@@ -748,8 +748,8 @@ const POSTS = [
  },
  {
   "id": "gicle-carburador-o-que-e",
-  "titulo": "Giclê de carburador: o que é, como ler a numeração e qual medida usar",
-  "resumo": "Giclê principal, de ar e de marcha lenta: o que cada um faz, como ler o número gravado (ex.: 130) e quando aumentar ou diminuir a medida.",
+  "titulo": "Giclê de carburador: o que é, numeração e qual medida usar (guia 2026)",
+  "resumo": "Giclê do carburador sem mistério: o que faz o principal, o de ar e o de lenta, como ler o número (ex.: 130) e quando subir ou descer a medida.",
   "categoria": "Carburação",
   "data": "2026-11-23",
   "tempo": "8 min",
