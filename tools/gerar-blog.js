@@ -25,15 +25,15 @@ for(let n=1;n<=N;n++){
  h=h.replace(/<script>\nconst fmt=[\s\S]*?draw\('Todos'\);\n<\/script>/,`<script>
 const PAG=${n},POR=${POR_PAGINA};
 const fmt=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
-const cats=['Todos',...new Set(POSTS.map(p=>p.categoria))];
+const cats=['Todos','Eventos e pilotos',...new Set(POSTS.map(p=>p.categoria))];
 filters.innerHTML=cats.map((c,i)=>\`<button class="\${i?'':'on'}">\${c}</button>\`).join('');
 const card=p=>\`<a class="post" href="blog/\${p.id}"><div class="cover">\${coverHTML(p)}</div><div class="body"><h3>\${p.titulo}</h3><p>\${p.resumo}</p><small>\${fmt(p.data)} · \${p.tempo} de leitura</small></div></a>\`;
 const ord=[...POSTS].sort((a,b)=>b.data.localeCompare(a.data));
 function draw(c){const pag=document.getElementById('pag');
   if(c==='Todos'){posts.innerHTML=ord.slice((PAG-1)*POR,PAG*POR).map(card).join('');if(pag)pag.style.display=''}
-  else{posts.innerHTML=ord.filter(p=>p.categoria===c).map(card).join('');if(pag)pag.style.display='none'}}
+  else{posts.innerHTML=ord.filter(p=>c==='Eventos e pilotos'?(p.evento||p.categoria==='Pilotos'):p.categoria===c).map(card).join('');if(pag)pag.style.display='none'}}
 filters.onclick=e=>{if(e.target.tagName!=='BUTTON')return;[...filters.children].forEach(b=>b.classList.toggle('on',b===e.target));draw(e.target.textContent)};
-draw('Todos');
+const qc=new URLSearchParams(location.search).get('cat');if(qc==='eventos'){[...filters.children].forEach(b=>b.classList.toggle('on',b.textContent==='Eventos e pilotos'));draw('Eventos e pilotos')}else draw('Todos');
 </script>`);
  const out=n===1?path.join(R,'blog.html'):path.join(R,'blog','pagina',n+'.html');
  fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,h);

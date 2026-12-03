@@ -72,26 +72,26 @@ a:hover .pc-i2,.pcover.big:hover .pc-i2{transform:rotate(16deg) translateY(6px)}
 <a class="post" href="blog/adriano-scariot-recorde-dianteira-turbo" data-id="adriano-scariot-recorde-dianteira-turbo"><div class="cover"><div class="pcover" style="--c:#16a085"><div class="pc-bg"></div><span class="pc-tag">Pilotos</span></div></div><div class="body"><h3>Adriano Scariot: piloto e mecânico, recordista mundial na dianteira turbo</h3><p>De Paranaguá para o recorde mundial: Adriano Scariot fez 6,118 s com pneu radial na Dianteira Turbo B, preparando o próprio carro.</p><small>19 de novembro de 2026 · 5 min de leitura</small></div></a>
 <a class="post" href="blog/roderjan-busato-equipe-mrb-pro-mod" data-id="roderjan-busato-equipe-mrb-pro-mod"><div class="cover"><div class="pcover" style="--c:#8e44ad"><div class="pc-bg"></div><span class="pc-tag">Pilotos</span></div></div><div class="body"><h3>Roderjan Busato: do Passat 76 à maior equipe de Pro Mod do Brasil</h3><p>Ele assistia às provas em Curitiba aos 15 anos. Depois correu de Passat, Gol Turbo e Camaro 69, e hoje comanda a equipe MRB na Pro Mod.</p><small>19 de novembro de 2026 · 5 min de leitura</small></div></a>
 </div>
-<div class="pag" id="pag" role="navigation" aria-label="Páginas do blog"><a href="blog/pagina/8" rel="prev">‹ Anterior</a><a href="blog">1</a><a href="blog/pagina/2">2</a><a href="blog/pagina/3">3</a><a href="blog/pagina/4">4</a><a href="blog/pagina/5">5</a><a href="blog/pagina/6">6</a><a href="blog/pagina/7">7</a><a href="blog/pagina/8">8</a><span class="on">9</span><a href="blog/pagina/10">10</a><a href="blog/pagina/10" rel="next">Próxima ›</a></div>
+<div class="pag" id="pag" role="navigation" aria-label="Páginas do blog"><a href="blog/pagina/8" rel="prev">‹ Anterior</a><a href="blog">1</a><a href="blog/pagina/2">2</a><a href="blog/pagina/3">3</a><a href="blog/pagina/4">4</a><a href="blog/pagina/5">5</a><a href="blog/pagina/6">6</a><a href="blog/pagina/7">7</a><a href="blog/pagina/8">8</a><span class="on">9</span><a href="blog/pagina/10">10</a><a href="blog/pagina/11">11</a><a href="blog/pagina/10" rel="next">Próxima ›</a></div>
 </div>
 <footer><div class="wrap"><span>© <span id="y"></span> Grid 402 Performance · Compras pelo Mercado Livre</span></div></footer>
 <script src="config.js"></script>
 <script src="header.js?v=9"></script>
 <script src="produtos.js"></script>
-<script src="posts.js?v=1796334468610"></script>
+<script src="posts.js?v=1796336640187"></script>
 <script src="blogui.js?v=5"></script>
 <script>
 const PAG=9,POR=12;
 const fmt=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
-const cats=['Todos',...new Set(POSTS.map(p=>p.categoria))];
+const cats=['Todos','Eventos e pilotos',...new Set(POSTS.map(p=>p.categoria))];
 filters.innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}">${c}</button>`).join('');
 const card=p=>`<a class="post" href="blog/${p.id}"><div class="cover">${coverHTML(p)}</div><div class="body"><h3>${p.titulo}</h3><p>${p.resumo}</p><small>${fmt(p.data)} · ${p.tempo} de leitura</small></div></a>`;
 const ord=[...POSTS].sort((a,b)=>b.data.localeCompare(a.data));
 function draw(c){const pag=document.getElementById('pag');
   if(c==='Todos'){posts.innerHTML=ord.slice((PAG-1)*POR,PAG*POR).map(card).join('');if(pag)pag.style.display=''}
-  else{posts.innerHTML=ord.filter(p=>p.categoria===c).map(card).join('');if(pag)pag.style.display='none'}}
+  else{posts.innerHTML=ord.filter(p=>c==='Eventos e pilotos'?(p.evento||p.categoria==='Pilotos'):p.categoria===c).map(card).join('');if(pag)pag.style.display='none'}}
 filters.onclick=e=>{if(e.target.tagName!=='BUTTON')return;[...filters.children].forEach(b=>b.classList.toggle('on',b===e.target));draw(e.target.textContent)};
-draw('Todos');
+const qc=new URLSearchParams(location.search).get('cat');if(qc==='eventos'){[...filters.children].forEach(b=>b.classList.toggle('on',b.textContent==='Eventos e pilotos'));draw('Eventos e pilotos')}else draw('Todos');
 </script>
 <script src="common.js"></script>
 </body>

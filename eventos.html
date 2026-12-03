@@ -140,6 +140,7 @@
 .ncard .nb{padding:14px 16px 16px}
 #pilotos>.pcard{flex:0 0 calc((100% - 64px)/5);min-width:250px}
 #redes>.ncard{flex:0 0 260px}
+#ncards>.vmais{justify-content:center;background:#0b0b0d;color:#fff;border-color:#0b0b0d}#ncards>.vmais h3{color:#fff}#ncards>.vmais p{color:#a1a1aa}
 @media(max-width:860px){#ncards>.ncard{flex-basis:78%}#pilotos>.pcard{flex-basis:85%}#redes>.ncard{flex-basis:75%}}
 </style>
 </head>
@@ -368,8 +369,8 @@ cv.addEventListener('pointerdown',()=>{O.autoRotate=false});
  var ld=function(){if(igOn)return;igOn=1;var sc=document.createElement('script');sc.async=1;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc)};
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en.some(function(x){return x.isIntersecting})){ld();io.disconnect()}},{rootMargin:'600px'});io.observe(pg)}else ld();
  var L=document.getElementById('list');document.querySelector('.car .pv').onclick=function(){L.scrollBy({left:-L.clientWidth*.9,behavior:'smooth'})};document.querySelector('.car .nx').onclick=function(){L.scrollBy({left:L.clientWidth*.9,behavior:'smooth'})};
- if(typeof POSTS!=='undefined'){var n=POSTS.filter(function(p){return p.categoria==='Pista'||p.categoria==='Pilotos'}).sort(function(a,b){return (b.data||'').localeCompare(a.data||'')});
-  document.getElementById('ncards').innerHTML=n.map(function(p){var d=(p.data||'').split('-');var im=(p.texto||'').match(/<img[^>]+src=["']\/?([^"']+)["']/),bg=im?'background-image:url(/'+im[1].replace(/^\//,'')+')':'background:linear-gradient(135deg,'+(p.cor||'#e10600')+',#0b0b0d)';return '<a class="ncard" href="blog/'+E(p.id)+'"><div class="nimg" style="'+E(bg)+'">'+(im?'':'<span>'+E(p.capaNome||p.categoria)+'</span>')+'</div><div class="nb"><small>'+E(p.categoria)+'</small><h3>'+E(p.titulo)+'</h3><p>'+E(p.resumo)+'</p>'+(d.length==3?'<time datetime="'+E(p.data)+'">'+d[2]+'/'+d[1]+'/'+d[0]+'</time>':'')+'</div></a>'}).join('')}
+ if(typeof POSTS!=='undefined'){var n=POSTS.filter(function(p){return p.evento||p.categoria==='Pilotos'}).sort(function(a,b){return (b.data||'').localeCompare(a.data||'')}).slice(0,6);
+  document.getElementById('ncards').innerHTML=n.map(function(p){var d=(p.data||'').split('-');var im=(p.texto||'').match(/<img[^>]+src=["']\/?([^"']+)["']/),bg=im?'background-image:url(/'+im[1].replace(/^\//,'')+')':'background:linear-gradient(135deg,'+(p.cor||'#e10600')+',#0b0b0d)';return '<a class="ncard" href="blog/'+E(p.id)+'"><div class="nimg" style="'+E(bg)+'">'+(im?'':'<span>'+E(p.capaNome||p.categoria)+'</span>')+'</div><div class="nb"><small>'+E(p.categoria)+'</small><h3>'+E(p.titulo)+'</h3><p>'+E(p.resumo)+'</p>'+(d.length==3?'<time datetime="'+E(p.data)+'">'+d[2]+'/'+d[1]+'/'+d[0]+'</time>':'')+'</div></a>'}).join('')+'<a class="ncard vmais" href="blog?cat=eventos"><div class="nb"><h3>Ver mais notícias de eventos e pilotos →</h3><p>Todas as coberturas e histórias no blog.</p></div></a>'}
  if(typeof EVENTOS!=='undefined'){var seen={},r=[];EVENTOS.forEach(function(e){[['insta','Instagram'],['site','Site oficial']].forEach(function(k){var u=e[k[0]];if(u&&!seen[u]){seen[u]=1;r.push({u:u,t:k[1],n:e.local||e.nome,c:(e.cidade||'')+(e.uf?' / '+e.uf:'')})}})});
   document.getElementById('redes').innerHTML=r.map(function(x){return '<a class="ncard" href="'+E(x.u)+'" target="_blank" rel="noopener"><small>'+x.t+'</small><h3>'+E(x.u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</h3><p>'+E(x.n)+' · '+E(x.c)+'</p></a>'}).join('')}
  var h=location.hash.slice(1),hx=document.getElementById('p-'+h);if(hx)setTimeout(function(){hx.scrollIntoView()},300);

@@ -436,7 +436,6 @@ h2{font-size:clamp(34px,4.5vw,54px)}
 <div class="mlbar"><b>🤝 Você compra no Mercado Livre</b><span>Todo produto daqui abre o anúncio oficial no Mercado Livre: pagamento, entrega e garantia são deles, com Compra Garantida.</span></div>
 <section class="ofs" id="ofertas"><h2><span>Ofertas de hoje</span><a class="vt" href="pecas/ofertas">Ver todas →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="ofT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
 <section class="mv" id="maisvendidos"><h2><span>Produtos mais vendidos</span><a class="vt" href="pecas/mais-vendidos">Ver todos →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="mvT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
-<section class="mv" id="novidades"><h2><span>Novidades na loja</span><a class="vt" href="loja.html?sort=novo">Ver todas →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="nvT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
 <section class="mv" id="camisas"><h2><span>Camisetas e bonés de arrancada</span><a class="vt" href="vestuario">Ver vestuário →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="vsT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
 <section class="evh" id="proximos-eventos"><h2><span>Próximos eventos</span><a class="vt" href="eventos">Ver agenda →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="evT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
 <section class="g402i"><div><h1>Grid 402 Performance: peças para arrancada e preparação</h1><p>A <b>Grid 402</b> é uma vitrine de peças de performance para arrancada, turbo, injeção e preparação. Selecionamos os produtos, conferimos o preço todos os dias e você compra com segurança direto no Mercado Livre. <a href="sobre">Conheça a Grid 402 →</a></p></div></section>
@@ -553,7 +552,7 @@ const card=p=>{const off=offOf(p);return `<a class="prod" href="${p.link}" targe
 
 const marcas=[...new Set(PRODUTOS.map(p=>p.marca))].sort();
 const slug=m=>m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function renderBrands(){const _bh=marcas.filter(m=>m!=='Universal').sort((a,b)=>(LOGOS[slug(b)]?1:0)-(LOGOS[slug(a)]?1:0)).map(m=>`<span data-brand="${m}" class="bl${LOGOS[slug(m)]?' has':''}">${LOGOS[slug(m)]?`<img src="${LOGOS[slug(m)]}" alt="Logo ${m}" loading="lazy">`:''}<em>${m}</em></span>`).join('');
+function renderBrands(){const _bh=marcas.filter(m=>m!=='Universal'&&LOGOS[slug(m)]).map(m=>`<span data-brand="${m}" class="bl${LOGOS[slug(m)]?' has':''}">${LOGOS[slug(m)]?`<img src="${LOGOS[slug(m)]}" alt="Logo ${m}" loading="lazy">`:''}<em>${m}</em></span>`).join('');
 document.getElementById('brands').innerHTML=`<div class="btrack">${_bh}${_bh}</div>`;}
 renderBrands();
 // logos (340 KB) só carregam quando a faixa de marcas chega perto da tela
@@ -625,16 +624,20 @@ document.getElementById('hvL').onclick=()=>{go(i-1);reset()};document.getElement
 T.addEventListener('scroll',()=>{i=Math.round(T.scrollLeft/T.clientWidth);[...D.children].forEach((b,j)=>b.classList.toggle('on',j===i))},{passive:true});
 T.addEventListener('pointerdown',reset);reset();
 
-// ofertas
-const O=withImg.filter(p=>off(p)>=1).sort((a,b)=>off(b)-off(a));
+// só peças de performance/racing nas vitrines da home
+const PERF=p=>{const n=(p.nome||'')+' '+(p.marca||'');if(/original|reposi[cç][aã]o|retrovisor|parachoque|maçaneta|chaveiro|tapete|capa de banco/i.test(n))return false;
+ if(['injecao','turbo','motor','alimentacao','nitro','acessorios','tanque'].includes(p.categoria))return true;
+ if(p.categoria==='rodas')return /weld|raw|drag|arrancada|krmai|slick|pneu|hoosier|m&h|mickey|tala/i.test(n);
+ if(p.categoria==='ignicao')return /fueltech|msd|blaster|sparkpro|individual|r[eé]gua|esportiv|performance|competi|step|corte|conta.?giro|shift|racing|alta/i.test(n);
+ return false};
+const O=withImg.filter(PERF).filter(p=>off(p)>=1).sort((a,b)=>off(b)-off(a));
 document.getElementById('ofT').innerHTML=O.map(p=>`<a class="of" href="${E(p.link)}" target="_blank" rel="sponsored noopener"><div class="tile"><i></i><img src="${E(p.img)}" alt="${E(p.nome)}" loading="lazy"><b>${off(p)}% OFF</b></div><h3>${E(p.nome)}</h3><s>${R(p.de)}</s><div class="pr">${R(p.preco)}</div><span class="go">COMPRAR NO MERCADO LIVRE</span></a>`).join('');
 if(!O.length)document.getElementById('ofertas').remove();
 // mais vendidos
-const M=shuf(withImg.filter(p=>vend(p)>=100).sort((a,b)=>vend(b)-vend(a)||(b.nota||0)-(a.nota||0)).slice(0,36)).slice(0,18);
+const M=shuf(withImg.filter(PERF).filter(p=>vend(p)>=100).sort((a,b)=>vend(b)-vend(a)||(b.nota||0)-(a.nota||0)).slice(0,36)).slice(0,18);
 document.getElementById('mvT').innerHTML=M.map(p=>`<a class="mvc" href="${E(p.link)}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${E(p.img)}" alt="${E(p.nome)}" loading="lazy"></div>${off(p)?(BN?'<span class="tg">BLACK NOVEMBER</span>':'<span class="tg">OFERTA</span>'):''}<h3>${E(p.nome)}</h3>${p.chega?`<span class="ch">🚚 Chega ${E(p.chega)}</span>`:''}<div class="st">${p.nota?`<b>★ ${(+p.nota).toFixed(1)}</b> · `:''}${E(p.vendidos)} vendidos</div>${off(p)?`<s>${R(p.de)}</s>`:''}<div class="pr">${R(p.preco)}${off(p)?`<em>${off(p)}% OFF</em>`:''}</div><span class="mlb">Ver preço no Mercado Livre →</span></a>`).join('');
 // novidades e vestuário (ordem muda a cada visita)
 const mini=p=>`<a class="mvc" href="${E(p.link)}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${E(p.img)}" alt="${E(p.nome)}" loading="lazy"></div>${off(p)?'<span class="tg">OFERTA</span>':'<span class="tg nv">NOVO</span>'}<h3>${E(p.nome)}</h3><div class="st">${p.nota?`<b>★ ${(+p.nota).toFixed(1)}</b> · `:''}${p.vendidos?E(p.vendidos)+' vendidos':''}</div>${off(p)?`<s>${R(p.de)}</s>`:''}<div class="pr">${R(p.preco)}${off(p)?`<em>${off(p)}% OFF</em>`:''}</div><span class="mlb">Ver preço no Mercado Livre →</span></a>`;
-{const N=shuf(withImg.filter(p=>p.novo));if(N.length)document.getElementById('nvT').innerHTML=N.slice(0,20).map(mini).join('');else document.getElementById('novidades').remove()}
 {const V=shuf(ve.filter(v=>v.preco));if(V.length)document.getElementById('vsT').innerHTML=V.slice(0,16).map(mini).join('');else document.getElementById('camisas').remove()}
 // setas dos trilhos
 document.querySelectorAll('.rail').forEach(r=>{const t=r.querySelector('.rail-t');r.querySelector('.ra.l').onclick=()=>t.scrollBy({left:-t.clientWidth*.8,behavior:'smooth'});r.querySelector('.ra.r').onclick=()=>t.scrollBy({left:t.clientWidth*.8,behavior:'smooth'})});
