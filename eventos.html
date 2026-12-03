@@ -107,6 +107,7 @@
 <div id="hdr"></div>
 
 <section class="next" id="next"></section>
+<section id="aovivo" style="display:none"></section>
 
 <div class="wrap" style="padding-top:70px">
   <div class="sh reveal"><div><small class="mono">AGENDA</small><h2>Próximos eventos</h2></div><p>Arrancada, No Prep e festivais pelo Brasil. Clique para ver o Instagram, comprar ingresso ou salvar na sua agenda.</p></div>
@@ -170,7 +171,7 @@ if(n){
     <div class="cd" id="cd"></div></div>`;
   const alvo=new Date(n.inicio+'T09:00:00'),fim=new Date(d(n.fim||n.inicio).getTime()+864e5);
   const tick=()=>{const t=alvo-new Date();
-    if(t<=0){cd.innerHTML=new Date()<fim?((n.ingresso||n.site)?`<a class="live" href="${n.ingresso||n.site}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">🔴 Acontecendo agora · Comprar ingresso →</a>`:'<div class="live">🔴 Acontecendo agora</div>'):'';return}
+    if(t<=0){cd.innerHTML=new Date()<fim?((n.live||n.canal)?`<a class="live" href="#aovivo" style="display:inline-block;text-decoration:none">🔴 Ao vivo agora · Assistir aqui ↓</a>`:(n.ingresso||n.site)?`<a class="live" href="${n.ingresso||n.site}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">🔴 Acontecendo agora · Comprar ingresso →</a>`:'<div class="live">🔴 Acontecendo agora</div>'):'';return}
     const v=[t/864e5,t/36e5%24,t/6e4%60,t/1e3%60].map(x=>String(Math.floor(x)).padStart(2,'0'));
     cd.innerHTML=['dias','horas','min','seg'].map((l,i)=>`<div><b>${v[i]}</b><span>${l}</span></div>`).join('')};
   tick();setInterval(tick,1000);
@@ -201,6 +202,42 @@ mclose.onclick=fechar;modal.onclick=ev=>{if(ev.target===modal)fechar()};addEvent
 
 </script>
 <script src="common.js"></script>
+<style>
+#aovivo{background:#0b0b0d;color:#fff;padding:28px 0 34px}
+#aovivo .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+#aovivo .tt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+#aovivo .dot{background:#e10600;color:#fff;font:800 12px Inter,sans-serif;letter-spacing:.08em;padding:5px 10px;border-radius:999px;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.55}}
+#aovivo h2{font:800 clamp(20px,3vw,30px) Inter,sans-serif;margin:0}
+#aovivo .gr{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px}
+#aovivo .pl{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+#aovivo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#aovivo .sd h3{font:800 15px Inter,sans-serif;margin:0 0 10px;color:#ffd60a;text-transform:uppercase;letter-spacing:.04em}
+#aovivo .pc{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;background:#17171a;border:1px solid #26262a;border-radius:12px;padding:8px;margin-bottom:8px;color:#fff;text-decoration:none}
+#aovivo .pc img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:8px}
+#aovivo .pc b{display:block;font:600 13px/1.3 Inter,sans-serif;max-height:2.6em;overflow:hidden}
+#aovivo .pc s{color:#8e8e93;font-size:12px;margin-right:6px}#aovivo .pc span{color:#34c759;font:800 15px Inter,sans-serif}
+#aovivo .pc i{display:block;font-style:normal;color:#ff453a;font:700 12px Inter,sans-serif}
+#aovivo .ax{font-size:12.5px;color:#8e8e93;margin-top:10px}#aovivo .ax a{color:#c7c7cc}
+@media(max-width:860px){#aovivo .gr{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+const ds=s=>new Date(s+'T00:00:00');const agora=new Date();
+const ev=(typeof EVENTOS!=="undefined"?EVENTOS:[]).find(e=>e.inicio&&(e.live||e.canal)&&agora>=ds(e.inicio)&&agora<new Date(ds(e.fim||e.inicio).getTime()+864e5));
+if(!ev)return;
+const box=document.getElementById('aovivo');box.style.display='block';
+const src=ev.live?'https://www.youtube-nocookie.com/embed/'+ev.live+'?autoplay=1&mute=1&rel=0':'https://www.youtube-nocookie.com/embed/live_stream?channel='+ev.canal+'&autoplay=1&mute=1';
+box.innerHTML='<div class="wrap"><div class="tt"><span class="dot">● AO VIVO</span><h2>'+ev.nome+'</h2></div><div class="gr"><div><div class="pl"><iframe src="'+src+'" title="Transmissão ao vivo: '+ev.nome.replace(/"/g,'')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p class="ax">Transmissão oficial do organizador no YouTube. Se o vídeo não abrir, <a href="'+(ev.canalUrl||'https://www.youtube.com')+'" target="_blank" rel="noopener">veja no canal</a>.</p></div><div class="sd" id="avp"><h3>Ofertas FuelTech de hoje</h3></div></div></div>';
+try{clarity('event','live_aberta')}catch(e){}
+const sc=document.createElement('script');sc.src='produtos.js';sc.onload=()=>{
+ const A=(typeof PRODUTOS!=='undefined'?PRODUTOS:[]).filter(p=>p.preco);let P=A.filter(p=>/fueltech/i.test(p.nome+' '+(p.marca||'')));if(P.length<5)P=P.concat(A.filter(p=>!P.includes(p)&&/wideband|3.step|bico injetor|turbina/i.test(p.nome)));
+ P.sort((a,b)=>((b.de>b.preco?(b.de-b.preco)/b.de:0)-(a.de>a.preco?(a.de-a.preco)/a.de:0))||((b.vendidos||0)-(a.vendidos||0)));
+ const f=n=>'R$ '+(+n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById('avp').insertAdjacentHTML('beforeend',P.slice(0,5).map(p=>'<a class="pc" href="'+p.link+'" target="_blank" rel="sponsored noopener" data-local="live"><img src="'+p.img+'" alt="'+p.nome.replace(/"/g,'')+'" loading="lazy"><div><b>'+p.nome+'</b>'+(p.de>p.preco?'<s>'+f(p.de)+'</s>':'')+'<span>'+f(p.preco)+'</span><i>Ver no Mercado Livre →</i></div></a>').join(''));
+};document.body.appendChild(sc);
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';

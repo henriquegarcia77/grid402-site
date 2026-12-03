@@ -12,7 +12,7 @@ const USR='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.
 const CRT='<svg viewBox="0 0 24 24"><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>';
 const BAG='<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
 const cats=[["Injeção e FuelTech","/pecas/injecao"],["Turbo","/pecas/turbo"],["Motor","/pecas/motor"],["Alimentação","/pecas/alimentacao"],["Ignição","/pecas/ignicao"],["Rodas","/pecas/rodas"],["Acessórios","/pecas/acessorios"],["Vestuário","/vestuario.html"],["Ofertas","/pecas/ofertas","hot"]];
-const top=[["Loja","/loja.html"],["Eventos","/eventos.html"],["Na pista","/na-pista.html"],["Blog","/blog.html"]];
+const top=[["Blog","/blog.html"],["Eventos","/eventos.html"],["Na pista","/na-pista.html"]];
 const isIndex=!!document.getElementById('pq');
 const here=p=>{const a=location.pathname.replace(/\.html$/,'').replace(/\/$/,''),b=p.replace(/\.html$/,'');return a===b||a.endsWith(b)};
 const st=document.createElement('style');st.textContent=`
@@ -39,7 +39,8 @@ const st=document.createElement('style');st.textContent=`
 .strust li b{display:block;color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
 .strust svg{width:26px;height:26px;fill:none;stroke:#ff3b30;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .snav .mb{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
-@media(max-width:1150px){.snav .rt a.tl{display:none}.snav .rt{gap:6px}}
+.snav .r2 li.mo{display:none}.snav .r2 a.mo{color:#ffd60a}
+@media(max-width:1150px){.snav .rt a.tl{display:none}.snav .rt{gap:6px}.snav .r2 li.mo{display:block}}
 @media(max-width:860px){.snav .r1{grid-template-columns:auto 1fr auto;padding:8px 14px}.snav .sf{order:3;grid-column:1/-1;max-width:none}.snav .hlogo{height:38px}.snav .rt a.tl{display:none}.snav .r2 ul{justify-content:flex-start;padding:0 14px}.strust ul{padding:8px 14px}}
 body>nav:not(.gnav):not(.snav){display:none}`;document.head.appendChild(st);
 const T=(ic,b,s)=>`<li><svg viewBox="0 0 24 24">${ic}</svg><span><b>${b}</b>${s}</span></li>`;
@@ -50,7 +51,7 @@ document.getElementById('hdr').outerHTML=`
   <a href="/" aria-label="Grid 402 Performance — início">${LOGO}</a>
   <div class="rt">${top.map(l=>`<a class="tl${here(l[1])?' cur':''}" href="${l[1]}">${l[0]}</a>`).join('')}<a class="hi" href="conta.html" aria-label="Minha conta" title="Minha conta">${USR}</a><a class="hi" href="favoritos.html" aria-label="Favoritos" title="Favoritos">${HRT}<i id="hFav" class="hcnt"></i></a><button class="hi" id="hProj" aria-label="Meu projeto (carrinho)" title="Meu projeto">${CRT}<i id="hCnt"></i></button></div>
  </div>
- <div class="r2" role="navigation" aria-label="Categorias"><ul>${cats.map(c=>`<li><a href="${c[1]}" class="${c[2]||''}${here(c[1])?' cur':''}">${c[0]}</a></li>`).join('')}<li><a href="/loja.html"${here('loja.html')?' class="cur"':''}>Todos os produtos</a></li></ul></div>
+ <div class="r2" role="navigation" aria-label="Menu"><ul>${top.map(l=>`<li class="mo"><a href="${l[1]}" class="mo${here(l[1])?' cur':''}">${l[0]}</a></li>`).join('')}${cats.map(c=>`<li><a href="${c[1]}" class="${c[2]||''}${here(c[1])?' cur':''}">${c[0]}</a></li>`).join('')}<li><a href="/loja.html"${here('loja.html')?' class="cur"':''}>Todos os produtos</a></li></ul></div>
 </header>
 <div class="strust"><ul>
 ${T('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>','Compra protegida','pelo Mercado Livre')}
