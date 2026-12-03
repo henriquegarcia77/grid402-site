@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favoritos | Grid 402 Performance</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="stylesheet" href="style.css?v=6">
+<style>
+body{background:#f4f3f0}.fv{max-width:1240px;margin:0 auto;padding:30px 20px 60px;font-family:Inter,system-ui,sans-serif}
+.fv h1{font-size:30px!important;margin:0 0 4px!important;line-height:1.1!important}.fv .sub{color:#666;margin:0 0 20px;font-size:14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.fc{background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fc img{width:100%;aspect-ratio:1;object-fit:contain}.fc h3{font-size:15px;line-height:1.3;margin:0;min-height:40px}.fc b{font-size:18px}
+.fc .a{display:block;text-align:center;background:#ffe600;color:#2d3277;font-weight:800;border-radius:10px;padding:10px;text-decoration:none}
+.fc .r{display:flex;gap:6px}.fc .r button{flex:1;border:1px solid #ddd;background:#fff;border-radius:10px;padding:9px;font:700 13px Inter,sans-serif;cursor:pointer}
+.vz{background:#fff;border-radius:16px;padding:40px;text-align:center;color:#555}.vz a{color:#e10600;font-weight:700}
+</style>
+</head>
+<body>
+<div id="hdr"></div>
+<main class="fv"><h1>Meus favoritos</h1><p class="sub">As peças que você marcou com ♥. Ficam salvas neste navegador.</p><div class="fg" id="fg"></div></main>
+<script src="config.js"></script><script src="header.js?v=11"></script><script src="common.js"></script>
+<script>
+const E=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const brl=v=>v?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'';
+function draw(){let f=[];try{f=JSON.parse(localStorage.getItem('g402fav')||'[]')}catch(e){}
+ const g=document.getElementById('fg');if(!f.length){g.outerHTML='<div class="vz" id="fg">Você ainda não tem favoritos. Toque no ♡ dos produtos para salvar aqui.<br><br><a href="loja.html">Ir para a loja →</a></div>';return}
+ g.innerHTML=f.map((p,i)=>`<div class="fc"><img src="${E(p.img)}" alt="${E(p.nome)}" loading="lazy"><h3>${E(p.nome)}</h3><b>${brl(p.preco)}</b><a class="a" href="${E(p.link)}" target="_blank" rel="sponsored noopener">Ver no Mercado Livre →</a><div class="r"><button data-g4add data-l="${E(p.link)}" data-n="${E(p.nome)}" data-i="${E(p.img)}" data-p="${p.preco||0}">🛒 Carrinho</button><button data-rm="${i}">Remover</button></div></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;let f=JSON.parse(localStorage.getItem('g402fav')||'[]');f.splice(+b.dataset.rm,1);localStorage.setItem('g402fav',JSON.stringify(f));draw()});
+draw();
+</script>
+</body></html>

@@ -17,6 +17,8 @@ const has=l=>cart.some(x=>x.link===l);
 
 /* estilos */
 const st=document.createElement('style');st.textContent=`
+.pdact{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 8px}.pdact button{border-radius:14px;padding:13px 14px;font:800 15px Inter,system-ui,sans-serif;cursor:pointer;border:2px solid #111;background:#fff;color:#111}.pdact .pda.on{background:#111;color:#fff}.pdact .pdf{border-color:#e10600;color:#e10600}.pdact .pdf.on{background:#e10600;color:#fff}
+.g4fav{position:absolute;top:10px;left:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#e10600;font:700 18px/1 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center}.g4fav.on{background:#e10600;color:#fff}.g4exi .g4fav{display:none}
 .g4add{position:absolute;top:10px;right:10px;z-index:5;border:0;background:#fff;color:#111;font:700 12px/1 Inter,system-ui,sans-serif;padding:8px 11px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;display:flex;gap:5px;align-items:center;transition:.2s}
 .g4add:hover{transform:scale(1.06)}.g4add.on{background:#e10600;color:#fff}
 .g4fab{position:fixed;right:18px;bottom:18px;z-index:9998;background:#111;color:#fff;border:0;border-radius:99px;padding:14px 20px;font:700 15px Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:pointer;display:none;align-items:center;gap:10px}
@@ -108,13 +110,26 @@ function add(item){if(has(item.link)){cart=cart.filter(x=>x.link!==item.link);sa
   cart.push({link:item.link,nome:item.nome,img:item.img||'',preco:item.preco||0});save();
   const f=$('g4fab');f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');toast('Adicionado ao seu projeto 🏁')}
 
+/* favoritos */
+const FK='g402fav';let fav=[];try{fav=JSON.parse(localStorage.getItem(FK)||'[]')}catch(e){}
+const isFav=l=>fav.some(x=>x.link===l);
+const favPaint=()=>{document.querySelectorAll('.g4fav').forEach(b=>{const on=isFav(b._l);b.classList.toggle('on',on);b.innerHTML=on?'♥':'♡';b.title=on?'Remover dos favoritos':'Favoritar'});document.querySelectorAll('[data-g4fav]').forEach(b=>{const on=isFav(b.dataset.l);b.classList.toggle('on',on);b.textContent=on?'♥ Nos favoritos':'♡ Favoritar'});const c=document.getElementById('hFav');if(c){c.textContent=fav.length;c.classList.toggle('on',fav.length>0)}};
+function favToggle(item){if(isFav(item.link)){fav=fav.filter(x=>x.link!==item.link);toast('Removido dos favoritos')}else{fav.push({link:item.link,nome:item.nome,img:item.img||'',preco:item.preco||0});toast('Salvo nos favoritos ♥')}try{localStorage.setItem(FK,JSON.stringify(fav))}catch(e){}favPaint()}
+window.G4fav={toggle:favToggle,list:()=>fav,has:isFav};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-g4add],[data-g4fav]');if(!a)return;e.preventDefault();const it={link:a.dataset.l,nome:a.dataset.n,img:a.dataset.i,preco:+a.dataset.p||0};if(a.hasAttribute('data-g4fav'))favToggle(it);else{if(!has(it.link))add(it);else open()}paintAdd()});
+const paintAdd=()=>document.querySelectorAll('[data-g4add]').forEach(b=>{const on=has(b.dataset.l);b.classList.toggle('on',on);b.textContent=on?'✓ No carrinho — ver':'🛒 Adicionar ao carrinho'});
+
+/* página de produto: botões carrinho + favorito */
+(()=>{const bu=document.querySelector('.pd .buy');if(!bu||document.querySelector('.pdact'))return;const p=find(bu.href)||{};const im=document.querySelector('.pd-img img');const at=`data-l="${bu.href}" data-n="${(p.nome||document.querySelector('h1')?.textContent||'').replace(/"/g,'&quot;')}" data-i="${(p.img||im?.src||'').replace(/"/g,'&quot;')}" data-p="${p.preco||0}"`;
+ bu.insertAdjacentHTML('afterend',`<div class="pdact"><button type="button" class="pda" data-g4add ${at}>🛒 Adicionar ao carrinho</button><button type="button" class="pdf" data-g4fav ${at}>♡ Favoritar</button></div>`)})();
+
 /* botões "+ Projeto" em todos os cards de produto com link de afiliado */
 function scan(){document.querySelectorAll('a[href^="https://meli.la/"]').forEach(a=>{
-  if(a.__g4||a.classList.contains('plink')||!a.querySelector('img,h2,h3,h4')||a.closest('.g4dr'))return;a.__g4=1;
-  if(getComputedStyle(a).position==='static')a.style.position='relative';
+  if(a.__g4||a.classList.contains('plink')||a.closest('.g4dr'))return;let host=a;if(!a.querySelector('img,h2,h3,h4')){host=a.closest('.lpg > *');if(!host||host.__g4)return;host.__g4=1}a.__g4=1;
+  if(getComputedStyle(host).position==='static')host.style.position='relative';
   const b=document.createElement('button');b.type='button';b.className='g4add';b._l=a.href;
-  b.onclick=e=>{e.preventDefault();e.stopPropagation();add(find(a.href)||fromDom(a))};
-  a.appendChild(b)});paint()}
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();add(find(a.href)||fromDom(host))};
+  host.appendChild(b);const fv=document.createElement('button');fv.type='button';fv.className='g4fav';fv._l=a.href;fv.onclick=e=>{e.preventDefault();e.stopPropagation();favToggle(find(a.href)||fromDom(host))};host.appendChild(fv)});paint();favPaint();paintAdd()}
 let tm;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(scan,120)}).observe(document.body,{childList:true,subtree:true});
 scan();
 if(document.getElementById('sbar'))document.body.classList.add('g4sticky');

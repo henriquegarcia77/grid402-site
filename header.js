@@ -7,6 +7,7 @@ try{sessionStorage.setItem('g402load','1');if(!/index\.html$|\/$/.test(location.
 (()=>{
 const LOGO='<img src="logo-sm.png" alt="Grid 402 Performance" class="hlogo">';
 const SEARCH='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+const HRT='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 const USR='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c1.2-4.4 4.6-6.6 8.5-6.6s7.3 2.2 8.5 6.6"/></svg>';
 const CRT='<svg viewBox="0 0 24 24"><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>';
 const BAG='<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
@@ -25,7 +26,7 @@ const st=document.createElement('style');st.textContent=`
 .snav .hlogo{height:40px;width:auto;display:block}
 .snav .rt{display:flex;justify-content:flex-end;align-items:center;gap:18px;font:600 13px Inter,sans-serif}
 .snav .rt a.tl{color:#c7c7cc}.snav .rt a.tl:hover,.snav .rt a.tl.cur{color:#fff}
-.snav .hi{position:relative;display:grid;place-items:center;width:40px;height:40px;background:none;border:0;color:#fff;cursor:pointer;padding:0}.snav .hi svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.snav .hi:hover{color:#e10600}.snav #hCnt{position:absolute;top:1px;right:-2px;background:#e10600;color:#fff;font:700 11px Inter,sans-serif;font-style:normal;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 4px}.snav #hCnt.on{display:grid}
+.snav .hi{position:relative;display:grid;place-items:center;width:40px;height:40px;background:none;border:0;color:#fff;cursor:pointer;padding:0}.snav .hi svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.snav .hi:hover{color:#e10600}.snav #hFav{position:absolute;top:1px;right:-2px;background:#e10600;color:#fff;font:700 11px Inter,sans-serif;font-style:normal;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 4px}.snav #hFav.on{display:grid}.snav #hCnt{position:absolute;top:1px;right:-2px;background:#e10600;color:#fff;font:700 11px Inter,sans-serif;font-style:normal;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 4px}.snav #hCnt.on{display:grid}
 .snav .ic{display:flex;align-items:center;gap:6px;background:#e10600;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:700 13px Inter,sans-serif;cursor:pointer}
 .snav .r2{border-top:1px solid #1f1f22}
 .snav .r2 ul{max-width:1280px;margin:0 auto;padding:0 22px;list-style:none;display:flex;justify-content:space-between;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -47,7 +48,7 @@ document.getElementById('hdr').outerHTML=`
  <div class="r1">
   <form class="sf" id="searchForm" role="search">${SEARCH}<input id="q" placeholder="Buscar seu produto" autocomplete="off" aria-label="Buscar produto"></form>
   <a href="/" aria-label="Grid 402 Performance — início">${LOGO}</a>
-  <div class="rt">${top.map(l=>`<a class="tl${here(l[1])?' cur':''}" href="${l[1]}">${l[0]}</a>`).join('')}<a class="hi" href="conta.html" aria-label="Minha conta" title="Minha conta">${USR}</a><button class="hi" id="hProj" aria-label="Meu projeto (carrinho)" title="Meu projeto">${CRT}<i id="hCnt"></i></button></div>
+  <div class="rt">${top.map(l=>`<a class="tl${here(l[1])?' cur':''}" href="${l[1]}">${l[0]}</a>`).join('')}<a class="hi" href="conta.html" aria-label="Minha conta" title="Minha conta">${USR}</a><a class="hi" href="favoritos.html" aria-label="Favoritos" title="Favoritos">${HRT}<i id="hFav" class="hcnt"></i></a><button class="hi" id="hProj" aria-label="Meu projeto (carrinho)" title="Meu projeto">${CRT}<i id="hCnt"></i></button></div>
  </div>
  <div class="r2" role="navigation" aria-label="Categorias"><ul>${cats.map(c=>`<li><a href="${c[1]}" class="${c[2]||''}${here(c[1])?' cur':''}">${c[0]}</a></li>`).join('')}<li><a href="/loja.html"${here('loja.html')?' class="cur"':''}>Todos os produtos</a></li></ul></div>
 </header>
@@ -81,7 +82,7 @@ const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hi
 for(let i=0;i<22;i++){const f=document.createElement('i');const z=2+Math.random()*5;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;s.appendChild(f)}
 document.body.appendChild(s)})();
 
-(()=>{const s=document.createElement('script');s.src=new URL('cart.js?v=5',(document.currentScript&&document.currentScript.src)||location.href).href;s.defer=true;(document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(s)):document.body.appendChild(s))})();
+(()=>{const s=document.createElement('script');s.src=new URL('cart.js?v=6',(document.currentScript&&document.currentScript.src)||location.href).href;s.defer=true;(document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(s)):document.body.appendChild(s))})();
 
 /* ===== Rodapé padrão Grid 402 (todas as páginas, menos o blog) ===== */
 (()=>{
