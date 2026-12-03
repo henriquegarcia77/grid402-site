@@ -12,7 +12,7 @@ body{background:#f0f1f3}
 .ac .vl{display:inline-block;background:#e10600;color:#fff;border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px;text-decoration:none}
 .col{max-width:650px;margin:0 auto}.topo{display:flex;justify-content:flex-end;margin-bottom:10px}
 .ac h1{text-align:center;font-size:28px!important;line-height:1.2!important;letter-spacing:-.02em;margin:0 0 8px!important;padding:0!important}.ac .sub{text-align:center;font-size:14px;color:#333;margin:0 0 22px}
-#gbtn,#gbtn2{display:flex;justify-content:center;margin-bottom:22px}#gbtn:empty,#gbtn2:empty{margin:0}
+
 .card{background:#fff;border-radius:14px;padding:36px;display:grid;gap:10px}
 .card input[type=text],.card input[type=email],.card input[type=password]{width:100%;padding:13px 14px;border:1px solid #dcdde0;border-radius:8px;font:15px Inter,sans-serif;background:#fff}
 .card input:focus{outline:2px solid #e10600;border-color:transparent}
@@ -37,7 +37,6 @@ body{background:#f0f1f3}
 
 <section id="vLogin" hidden>
 <h1>Acesse sua conta</h1><p class="sub">Preencha seus dados de login para acessar seu projeto e seus avisos de oferta</p>
-<div id="gbtn"></div>
 <form class="card" id="fE">
 <input type="email" name="email" placeholder="E-mail" required autocomplete="email">
 <input type="password" name="senha" placeholder="Senha" required autocomplete="current-password">
@@ -50,7 +49,6 @@ body{background:#f0f1f3}
 
 <section id="vCad" hidden>
 <h1>Criar conta</h1><p class="sub">Salve seu projeto em qualquer aparelho e receba aviso quando as peças baixarem de preço</p>
-<div id="gbtn2"></div>
 <form class="card" id="fC">
 <input type="text" name="nome" placeholder="Nome" maxlength="60" required autocomplete="given-name">
 <input type="email" name="email" placeholder="E-mail" required autocomplete="email">
@@ -62,14 +60,6 @@ body{background:#f0f1f3}
 </form>
 <div class="ou">OU</div>
 <button class="bt o" data-v="vLogin">Já tenho conta? <u>Entrar</u></button>
-</section>
-
-<section id="vGoo" hidden>
-<h1>Quase lá</h1><p class="sub">Para criar sua conta com o Google, confirme abaixo</p>
-<div class="card">
-<label class="ck"><input type="checkbox" id="gT"> <span>Li e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
-<label class="ck"><input type="checkbox" id="gP"> <span>Quero receber e-mails quando peças do meu projeto entrarem em oferta (opcional).</span></label>
-<button class="bt" id="gOk">Criar conta</button><p class="msg" id="mG"></p></div>
 </section>
 
 <section id="vRec" hidden>
@@ -95,7 +85,7 @@ body{background:#f0f1f3}
 <script src="config.js"></script><script src="header.js?v=12"></script><script src="common.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const V=['vLogin','vCad','vGoo','vRec','vNova','vDentro'];const ver=v=>{V.forEach(x=>$(x).hidden=x!==v);scrollTo(0,0)};
+const V=['vLogin','vCad','vRec','vNova','vDentro'];const ver=v=>{V.forEach(x=>$(x).hidden=x!==v);scrollTo(0,0)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=e=>{e.preventDefault();ver(b.dataset.v)});
 const api=(r,o)=>fetch('/api/conta/'+r,o).then(async x=>{let d={};try{d=await x.json()}catch(e){};if(!x.ok){const er=new Error(d.erro||'Não foi possível agora. Tente de novo.');er.d=d;throw er}return d});
 const post=(r,b)=>api(r,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
@@ -107,15 +97,9 @@ $('fC').onsubmit=e=>{e.preventDefault();const f=e.target;$('mC').textContent='Cr
 $('fR').onsubmit=e=>{e.preventDefault();post('recuperar',{email:e.target.email.value}).then(()=>{$('mR').className='msg v';$('mR').textContent='Se o e-mail tiver conta, o link chega em instantes. Veja também o spam.'}).catch(x=>$('mR').textContent=x.message)};
 const tk=new URLSearchParams(location.search).get('nova');
 $('fN').onsubmit=e=>{e.preventDefault();post('nova-senha',{token:tk,senha:e.target.senha.value}).then(go).catch(x=>$('mN').textContent=x.message)};
-// Google
-let cred='';const gLogin=c=>{cred=c.credential;post('google',{credential:cred}).then(go).catch(x=>{if(x.d&&x.d.precisaTermos)ver('vGoo');else alert(x.message)})};
-$('gOk').onclick=()=>{if(!$('gT').checked){$('mG').textContent='É preciso aceitar a Política de Privacidade.';return}
- post('google',{credential:cred,termos:true,promo:$('gP').checked,itens:proj()}).then(go).catch(x=>$('mG').textContent=x.message)};
-api('config').then(c=>{if(!c.google)return;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
- s.onload=()=>{google.accounts.id.initialize({client_id:c.google,callback:gLogin});['gbtn','gbtn2'].forEach(id=>google.accounts.id.renderButton($(id),{type:'icon',shape:'square',theme:'outline',size:'large'}))};document.head.append(s)}).catch(()=>{});
 // estado
 $('sa').onclick=()=>post('sair',{}).then(go);
-$('ex').onclick=()=>{const s=prompt('Para excluir sua conta e todos os dados, digite sua senha (ou EXCLUIR se entrou com o Google):');if(!s)return;
+$('ex').onclick=()=>{const s=prompt('Para excluir sua conta e todos os dados, digite sua senha :');if(!s)return;
  post('excluir',{senha:s}).then(()=>{try{localStorage.removeItem('g402projeto')}catch(e){};$('mX').textContent='Conta excluída.';setTimeout(()=>location.href='/',1500)}).catch(x=>$('mX').textContent=x.message)};
 if(tk){ver('vNova')}else api('eu').then(u=>{if(!u.logado){ver(location.hash==='#cadastro'?'vCad':'vLogin');return}
  ver('vDentro');$('nm').textContent=u.nome;$('em').textContent=u.email;$('pr').checked=u.promo;$('pr').onchange=()=>post('preferencias',{promo:$('pr').checked});

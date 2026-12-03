@@ -1,3 +1,4 @@
+globalThis.__T402=new Set();
 /* Gera uma página de texto para cada produto: /produto/<slug>.html
    Uso (na pasta do site): node tools/gerar-produtos.js
    - Lê produtos.js, antigos.js, posts.js e tools/fichas.json (ficha técnica e estoque lidos do anúncio)
@@ -227,7 +228,11 @@ ${sim.length ? `<h2 class="sec">Produtos parecidos</h2><div class="sim">${sim.ma
 ${posts.length ? `<h2 class="sec">Guias do blog</h2><div class="rel">${posts.map(x => `<a href="blog/${x.id}"><span>${esc(x.categoria || 'Guia')}</span>${esc(x.titulo)}</a>`).join('')}</div>` : ''}
 <p class="aff">Os links são de afiliado do Mercado Livre: você paga o mesmo preço e ajuda o Grid 402. <a href="${cat.href}" style="color:var(--red)">Ver todos: ${esc(cat.nome)} →</a></p></main>`;
 
-  const titulo = `${nomeCurto.slice(0, 58)} | Preço e onde comprar`;
+  const corta = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '');
+  let base = corta(nomeCurto, 50);
+  if (globalThis.__T402.has(base)) base = corta(nomeCurto, 38) + ' ' + brl(p.preco);
+  globalThis.__T402.add(base);
+  const titulo = `${base} | Grid 402`;
   const desc = `${nomeCurto.slice(0, 80)} por ${brl(p.preco)}${o ? ` (${o}% OFF)` : ''}${p.vendidos ? `, ${p.vendidos} vendidos` : ''}. Ficha técnica, como escolher e compra segura pelo Mercado Livre.`.slice(0, 158);
   const graph = [
     {
