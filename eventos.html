@@ -107,6 +107,13 @@
 .evtabs button{flex:1;max-width:200px;border:1px solid #d4d4d8;background:#fff;border-radius:999px;padding:10px 14px;font:600 15px Inter,sans-serif;cursor:pointer;color:#111}
 .evtabs button[aria-selected=true]{background:#e10600;border-color:#e10600;color:#fff}
 .evpanel[hidden]{display:none}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}
+.pcard{border:1px solid #e4e4e7;border-radius:18px;background:#fff;padding:14px;overflow:hidden}
+.pcard .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.pcard h3{margin:0;font-size:17px}.pcard .ph small{color:#71717a;font-size:13px;display:block}
+.pcard .fw{background:#e10600;color:#fff;border-radius:999px;padding:7px 12px;font:700 12px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.pcard .instagram-media{min-width:0!important;width:100%!important;margin:0!important}
+.pcard .hist{display:inline-block;margin-top:10px;color:#e10600;font-weight:600;font-size:14px}
 .ncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .ncard{display:block;border:1px solid #e4e4e7;border-radius:16px;padding:16px;text-decoration:none;color:inherit;background:#fff}
 .ncard:hover{border-color:#e10600}
@@ -127,7 +134,8 @@
   <nav class="evtabs" role="tablist" aria-label="Seções de eventos">
     <button role="tab" aria-selected="true" data-p="agenda">📅 Agenda</button>
     <button role="tab" aria-selected="false" data-p="noticias">📰 Notícias</button>
-    <button role="tab" aria-selected="false" data-p="redes">📲 Listas e redes</button>
+    <button role="tab" aria-selected="false" data-p="pilotos">🏁 Pilotos</button>
+    <button role="tab" aria-selected="false" data-p="redes">📲 Redes</button>
   </nav>
   <div class="evpanel" id="p-agenda">
   <div class="sh reveal"><div><small class="mono">AGENDA</small><h2>Próximos eventos</h2></div><p>Arrancada, No Prep e festivais pelo Brasil. Clique para ver o Instagram, comprar ingresso ou salvar na sua agenda.</p></div>
@@ -139,6 +147,10 @@
   <div class="evpanel" id="p-noticias" hidden>
     <div class="sh"><div><small class="mono">NOTÍCIAS</small><h2>Pista, eventos e pilotos</h2></div><p>Cobertura de eventos, histórias de pilotos e guias de pista do blog Grid 402.</p></div>
     <div class="ncards" id="ncards"></div>
+  </div>
+  <div class="evpanel" id="p-pilotos" hidden>
+    <div class="sh"><div><small class="mono">PILOTOS</small><h2>Pilotos e listas em destaque</h2></div><p>Publicações oficiais do Instagram de cada piloto ou lista, direto do perfil deles.</p></div>
+    <div class="pgrid" id="pilotos"></div>
   </div>
   <div class="evpanel" id="p-redes" hidden>
     <div class="sh"><div><small class="mono">LISTAS E REDES</small><h2>Siga as listas e os eventos</h2></div><p>Instagram e sites oficiais dos organizadores. Fotos e vídeos ficam nos perfis oficiais.</p></div>
@@ -333,11 +345,22 @@ cv.addEventListener('pointerdown',()=>{O.autoRotate=false});
  var tabs=document.querySelectorAll('.evtabs button');
  function show(p){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.p===p)});document.querySelectorAll('.evpanel').forEach(function(d){d.hidden=d.id!=='p-'+p});try{history.replaceState(null,'',p==='agenda'?location.pathname:'#'+p)}catch(e){}window.scrollTo({top:document.querySelector('.evtabs').parentNode.offsetTop-10})}
  tabs.forEach(function(b){b.onclick=function(){show(b.dataset.p)}});
+ var PIL=[
+  {n:'Fábio Wisniewski',c:'Opala Blue Shark',ig:'opalablueshark_896',p:'https://www.instagram.com/p/DgdhFH7FuRn/',b:'opala-blue-shark-fabio-wisniewski-armageddon'},
+  {n:'Josimar Hudema',c:'Opala Carbon V8 · Hudema Drag Race',ig:'hudemadrag',p:'https://www.instagram.com/reel/DgP_MO0RyuC/',b:'hudema-drag-race-opala-carbon-historia'},
+  {n:'Helder Gandolfo',c:'Camaro V8',ig:'heldergandolfo',p:'https://www.instagram.com/reel/C70Gc-hMtZI/',b:'helder-gandolfo-camaro-v8-historia'},
+  {n:'Maurício Debarba',c:'Dragster',ig:'mauriciodebarba',p:'https://www.instagram.com/reel/Dgd8F1IhU5H/',b:'mauricio-debarba-dragster-brasil'},
+  {n:'Roderjan Busato',c:'Pro Mod · Equipe MRB',ig:'roderjanbusato',p:'https://www.instagram.com/reel/DgayOrTJKHf/',b:'roderjan-busato-equipe-mrb-pro-mod'},
+  {n:'Lista Área 43',c:'Lista No Prep · Londrina e Sul',ig:'area43alista',p:'https://www.instagram.com/p/Dgf06qQlaUB/',b:''}
+ ];
+ var pg=document.getElementById('pilotos'),igOn=0;
+ pg.innerHTML=PIL.map(function(x){return '<article class="pcard"><div class="ph"><div><h3>'+E(x.n)+'</h3><small>'+E(x.c)+'</small></div><a class="fw" href="https://www.instagram.com/'+E(x.ig)+'/" target="_blank" rel="noopener">@'+E(x.ig)+'</a></div><blockquote class="instagram-media" data-instgrm-permalink="'+E(x.p)+'?utm_source=ig_embed" data-instgrm-version="14"><a href="'+E(x.p)+'" target="_blank" rel="noopener">Ver esta publicação no Instagram</a></blockquote>'+(x.b?'<a class="hist" href="blog/'+E(x.b)+'">Ler a história →</a>':'')+'</article>'}).join('');
+ var _show=show;show=function(p){_show(p);if(p==='pilotos'&&!igOn){igOn=1;var sc=document.createElement('script');sc.async=1;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc)}else if(p==='pilotos'&&window.instgrm)instgrm.Embeds.process()};
  if(typeof POSTS!=='undefined'){var n=POSTS.filter(function(p){return p.categoria==='Pista'||p.categoria==='Pilotos'}).sort(function(a,b){return (b.data||'').localeCompare(a.data||'')});
   document.getElementById('ncards').innerHTML=n.map(function(p){var d=(p.data||'').split('-');return '<a class="ncard" href="blog/'+E(p.id)+'"><small>'+E(p.categoria)+'</small><h3>'+E(p.titulo)+'</h3><p>'+E(p.resumo)+'</p>'+(d.length==3?'<time datetime="'+E(p.data)+'">'+d[2]+'/'+d[1]+'/'+d[0]+'</time>':'')+'</a>'}).join('')}
  if(typeof EVENTOS!=='undefined'){var seen={},r=[];EVENTOS.forEach(function(e){[['insta','Instagram'],['site','Site oficial']].forEach(function(k){var u=e[k[0]];if(u&&!seen[u]){seen[u]=1;r.push({u:u,t:k[1],n:e.local||e.nome,c:(e.cidade||'')+(e.uf?' / '+e.uf:'')})}})});
   document.getElementById('redes').innerHTML=r.map(function(x){return '<a class="ncard" href="'+E(x.u)+'" target="_blank" rel="noopener"><small>'+x.t+'</small><h3>'+E(x.u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</h3><p>'+E(x.n)+' · '+E(x.c)+'</p></a>'}).join('')}
- var h=location.hash.slice(1);if(h==='noticias'||h==='redes')show(h);
+ var h=location.hash.slice(1);if(h==='noticias'||h==='redes'||h==='pilotos')show(h);
 })();
 </script>
 </body>
