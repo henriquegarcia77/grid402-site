@@ -39,19 +39,20 @@ const st=document.createElement('style');st.textContent=`
 .strust li b{display:block;color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
 .strust svg{width:26px;height:26px;fill:none;stroke:#ff3b30;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .snav .mb{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
-.snav #hMore{display:none}.snav .mdd{position:absolute;right:14px;top:100%;background:#151518;border:1px solid #2c2c30;border-radius:14px;padding:6px;min-width:180px;box-shadow:0 12px 30px rgba(0,0,0,.5);display:none;z-index:120}.snav .mdd.on{display:block}.snav .mdd a{display:block;padding:12px 14px;border-radius:10px;font:600 15px Inter,sans-serif;color:#fff}.snav .mdd a:hover,.snav .mdd a.cur{background:#232327;color:#ff453a}.snav .r1{position:relative}
-@media(max-width:1150px){.snav .rt a.tl,.snav .pb{display:none}.snav .rt{gap:6px}.snav #hMore{display:grid}}
+.snav #hMore{display:none!important}.snav .mdd{position:absolute;right:14px;top:100%;background:#151518;border:1px solid #2c2c30;border-radius:14px;padding:6px;min-width:180px;box-shadow:0 12px 30px rgba(0,0,0,.5);display:none;z-index:120}.snav .mdd.on{display:block}.snav .mdd a{display:block;padding:12px 14px;border-radius:10px;font:600 15px Inter,sans-serif;color:#fff}.snav .mdd a:hover,.snav .mdd a.cur{background:#232327;color:#ff453a}.snav .r1{position:relative}
+@media(max-width:1150px){.snav .rt{gap:12px}}
+@media(max-width:860px){.snav .rt a.tl,.snav .pb{display:none!important}.snav .mdd{left:14px;right:14px;min-width:0}}
 @media(max-width:860px){.snav .mb{display:grid;place-items:center;width:40px;height:40px;padding:0}.snav .mb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.snav a.lg{justify-self:center}.snav .r2{display:none}.snav.mopen .r2{display:block;max-height:70vh;overflow:auto}.snav.mopen .r2 ul{flex-direction:column;gap:0}.snav.mopen .r2 a{padding:14px 4px;font-size:14px;border-bottom:1px solid #1f1f22}.strust{display:none}.snav .rt .hi{width:36px}.snav .r1{grid-template-columns:auto 1fr auto;padding:8px 14px}.snav .sf{order:3;grid-column:1/-1;max-width:none}.snav .hlogo{height:38px}.snav .rt a.tl{display:none}.snav .r2 ul{justify-content:flex-start;padding:0 14px}.strust ul{padding:8px 14px}}
 body>nav:not(.gnav):not(.snav){display:none}`;document.head.appendChild(st);
 const T=(ic,b,s)=>`<li><svg viewBox="0 0 24 24">${ic}</svg><span><b>${b}</b>${s}</span></li>`;
 document.getElementById('hdr').outerHTML=`
 <header class="snav" id="gnav">
  <div class="r1">
-  <button class="mb" id="hMenu" type="button" aria-label="Abrir categorias" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="mb" id="hMenu" type="button" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <form class="sf" id="searchForm" role="search">${SEARCH}<input id="q" placeholder="Buscar seu produto" autocomplete="off" aria-label="Buscar produto"></form>
   <a class="lg" href="/" aria-label="Grid 402 Performance — início">${LOGO}</a>
   <div class="rt">${top.map(l=>`<a class="tl${here(l[1])?' cur':''}" href="${l[1]}">${l[0]}</a>`).join('')}<a class="pb tl${/\/(loja|pecas\/|vestuario|antigos)/.test(location.pathname)?' cur':''}" id="hProd" href="/loja.html">Produtos</a><a class="hi" href="conta.html" aria-label="Minha conta" title="Minha conta">${USR}</a><a class="hi" href="favoritos.html" aria-label="Favoritos" title="Favoritos">${HRT}<i id="hFav" class="hcnt"></i></a><button class="hi" id="hProj" aria-label="Meu projeto (carrinho)" title="Meu projeto">${CRT}<i id="hCnt"></i></button><button class="hi" id="hMore" type="button" aria-label="Blog, eventos e na pista" aria-expanded="false" title="Mais"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg></button></div>
-  <div class="mdd" id="hMdd">${[...top,["Todos os produtos","/loja.html"]].map(l=>`<a href="${l[1]}"${here(l[1])?' class="cur"':''}>${l[0]}</a>`).join('')}</div>
+  <div class="mdd" id="hMdd">${[["Produtos (loja)","/loja.html"],...top].map(l=>`<a href="${l[1]}"${here(l[1])?' class="cur"':''}>${l[0]}</a>`).join('')}</div>
  </div>
  <div class="r2" role="navigation" aria-label="Menu"><ul>${cats.map(c=>`<li><a href="${c[1]}" class="${c[2]||''}${here(c[1])?' cur':''}">${c[0]}</a></li>`).join('')}<li><a href="/loja.html"${here('loja.html')?' class="cur"':''}>Todos os produtos</a></li></ul></div>
 </header>
@@ -68,7 +69,7 @@ document.getElementById('searchForm').onsubmit=e=>{e.preventDefault();go(q.value
 const hc=()=>{try{const n=JSON.parse(localStorage.getItem('g402projeto')||'[]').length,e=document.getElementById('hCnt');if(e){e.textContent=n;e.classList.toggle('on',n>0)}}catch(e){}};hc();setInterval(hc,1500);addEventListener('storage',hc);
 (function(){const nav=document.getElementById('gnav'),mb=document.getElementById('hMenu'),mo=document.getElementById('hMore'),dd=document.getElementById('hMdd');
 if(/\/(loja|pecas\/|vestuario|antigos)/.test(location.pathname))nav.classList.add('loja');
-mb.onclick=e=>{e.stopPropagation();const o=nav.classList.toggle('mopen');mb.setAttribute('aria-expanded',o);dd.classList.remove('on')};
+mb.onclick=e=>{e.stopPropagation();const o=dd.classList.toggle('on');mb.setAttribute('aria-expanded',o)};
 mo.onclick=e=>{e.stopPropagation();const o=dd.classList.toggle('on');mo.setAttribute('aria-expanded',o);nav.classList.remove('mopen')};
 document.addEventListener('click',e=>{if(!nav.contains(e.target)){dd.classList.remove('on');nav.classList.remove('mopen')}});})();
 document.getElementById('hProj').onclick=()=>{if(window.G4projeto&&G4projeto.open)G4projeto.open();else{const b=document.querySelector('.g4fab');if(b)b.click();else location.href='/loja.html'}};
