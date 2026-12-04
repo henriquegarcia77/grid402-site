@@ -64,3 +64,23 @@ export function nomeValido(n){const s=String(n||'').normalize('NFC').replace(/\s
  if(FAKE.test(s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')))return '';
  return s.split(' ').map(w=>/^(da|de|do|das|dos|e)$/i.test(w)?w.toLowerCase():w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');}
 export const primeiroNome=n=>String(n||'').trim().split(/\s+/)[0]||'';
+
+// e-mail de verdade: formato, sem domínios descartáveis/erros de digitação e domínio que recebe e-mail (consulta MX no DNS)
+const DESCART=/^(mailinator\.com|guerrillamail\.(com|net|org)|10minutemail\.(com|net)|tempmail\.(com|net|org)|temp-mail\.(org|io)|yopmail\.(com|fr|net)|trashmail\.(com|de)|sharklasers\.com|getnada\.com|dispostable\.com|maildrop\.cc|throwawaymail\.com|fakeinbox\.com|mohmal\.com|emailondeck\.com|mintemail\.com|tempr\.email|discard\.email|spamgourmet\.com|example\.(com|org|net)|teste\.com|test\.com)$/i;
+const TYPO={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.con':'gmail.com','gmail.co':'gmail.com','gmail.com.br':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.con':'hotmail.com','outlok.com':'outlook.com','yaho.com':'yahoo.com','yahoo.con':'yahoo.com','icloud.con':'icloud.com'};
+export async function emailReal(email){
+  if(!emailOk(email))return 'Digite um e-mail válido.';
+  const dom=email.split('@')[1];
+  if(TYPO[dom])return 'Confira o e-mail: você quis dizer @'+TYPO[dom]+'?';
+  if(DESCART.test(dom))return 'Use um e-mail pessoal de verdade (e-mails temporários não são aceitos).';
+  try{
+    const q=async t=>{const r=await fetch('https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(dom)+'&type='+t,{headers:{accept:'application/dns-json'}});return r.ok?r.json():null};
+    const mx=await q('MX');
+    if(!mx)return ''; // DNS fora do ar: não bloqueia
+    const ans=(mx.Answer||[]).filter(a=>a.type===15);
+    if(ans.length){if(ans.every(a=>/^0\s+\.$/.test(String(a.data).trim())))return 'Esse domínio de e-mail não recebe mensagens. Use outro e-mail.';return ''}
+    if(mx.Status===3)return 'Esse domínio de e-mail não existe. Confira o que foi digitado.';
+    const a=await q('A');if(a&&(a.Answer||[]).length)return '';
+    return 'Esse domínio de e-mail não recebe mensagens. Confira o que foi digitado.';
+  }catch(e){return ''}
+}

@@ -1,4 +1,4 @@
-import {nomeValido,json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde,pronto,teto,origemOk} from '../_util.js';
+import {emailReal,nomeValido,json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde,pronto,teto,origemOk} from '../_util.js';
 const ck=(t,max)=>`g402s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${max}`;
 async function sessao(env,uid){const t=rnd(32);await env.DB.prepare('INSERT INTO sessoes(token,uid,expira) VALUES(?,?,?)').bind(await sha(t),uid,Date.now()+2592e6).run();return ck(t,2592000)}
 const itensOk=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.link==='string'&&/^https:\/\/meli\.la\//.test(x.link)).slice(0,100).map(x=>({link:x.link,nome:limpa(x.nome||x.t,140),img:/^https:\/\//.test(x.img||'')?String(x.img).slice(0,300):'',preco:Number(x.preco)||0})):[];
@@ -16,7 +16,7 @@ async function rotear({request,env,params}){
     const b=await body();if(b.site)return json({ok:true});
     const email=String(b.email||'').trim().toLowerCase(),nome=nomeValido(limpa(b.nome,60)),senha=String(b.senha||'');
     if(!nome)return json({erro:'Digite seu nome completo verdadeiro (nome e sobrenome, só letras). Apelidos não são aceitos.'},400);
-    if(!emailOk(email))return json({erro:'Digite um e-mail válido.'},400);
+    {const ee=await emailReal(email);if(ee)return json({erro:ee},400);}
     if(senha.length<8||senha.length>128)return json({erro:'A senha precisa ter pelo menos 8 caracteres.'},400);
     if(b.termos!==true)return json({erro:'É preciso aceitar a Política de Privacidade.'},400);
     if(await env.DB.prepare('SELECT 1 FROM usuarios WHERE email=?').bind(email).first())return json({erro:'Este e-mail já tem conta. Faça login.'},409);
