@@ -24,7 +24,23 @@ async function rotear({request,env,params}){
     const r=await env.DB.prepare('INSERT INTO usuarios(nome,email,senha,promo,consent_em,criado_em) VALUES(?,?,?,?,?,?)').bind(nome,email,await hashSenha(senha),b.promo===true?1:0,agora,agora).run();
     const uid=r.meta.last_row_id;
     await env.DB.prepare('INSERT OR REPLACE INTO carrinho(uid,itens,atualizado) VALUES(?,?,?)').bind(uid,JSON.stringify(itensOk(b.itens)),agora).run();
-    await enviaEmail(env,email,nome,'Bem-vindo à Grid 402! Seu acesso está liberado',molde(`Seja bem-vindo à Grid 402, ${nome}!`,`<p>Seu cadastro foi concluído e <b>seu acesso já está liberado</b>.</p><p>Agora você pode usar todas as ferramentas do <b>Na pista</b>: o Desafio da largada (tempo de reação), a calculadora de bico injetor e o cálculo do tempo do carro. As peças do seu projeto também ficam salvas na sua conta.</p>${b.promo===true?'<p>Você escolheu receber avisos quando peças do seu projeto entrarem em oferta.</p>':''}<p><a href="https://grid402performance.com.br/na-pista" style="background:#e10600;color:#fff;padding:12px 18px;text-decoration:none;font-weight:700;border-radius:8px;display:inline-block">Ir para o Na pista</a></p><p style="font-size:13px;color:#888">Se não foi você que criou esta conta, ignore este e-mail.</p>`));
+    const pn=nome.split(' ')[0];
+    await enviaEmail(env,email,nome,'Seja bem-vindo à Grid 402, '+pn+'! Seu acesso está liberado',`<div style="background:#f4f4f5;padding:24px 10px;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden">
+<tr><td style="background:#0b0b0d;background-image:linear-gradient(135deg,#0b0b0d 55%,#3a0000);padding:34px 24px 30px;text-align:center;border-bottom:4px solid #e10600">
+<img src="https://grid402performance.com.br/logo-sm.png" alt="Grid 402 Performance" width="120" style="width:120px;height:auto;display:inline-block;border:0">
+<div style="color:#e10600;font-size:12px;font-weight:800;letter-spacing:4px;margin-top:18px">GRID 402 PERFORMANCE</div>
+<div style="color:#ffffff;font-size:30px;line-height:1.15;font-weight:900;margin-top:8px;text-transform:uppercase">Seja bem-vindo,<br>${pn}!</div>
+<div style="width:60px;height:3px;background:#e10600;margin:16px auto 0"></div></td></tr>
+<tr><td style="padding:28px 28px 8px;color:#1d1d1f;font-size:16px;line-height:1.6">
+<p style="margin:0 0 14px"><b>Seu cadastro foi concluído e seu acesso já está liberado.</b></p>
+<p style="margin:0 0 14px">Agora você pode usar todas as ferramentas do <b>Na pista</b>:</p>
+<p style="margin:0 0 6px">🏁 <b>Desafio da largada</b> — teste seu tempo de reação e entre no ranking</p>
+<p style="margin:0 0 6px">💧 <b>Calculadora de bico injetor</b></p>
+<p style="margin:0 0 18px">⏱️ <b>Tempo do carro</b> no 201 e no 402 m</p>
+${b.promo===true?'<p style="margin:0 0 18px">Você escolheu receber avisos quando peças do seu projeto entrarem em oferta.</p>':''}
+<p style="text-align:center;margin:8px 0 26px"><a href="https://grid402performance.com.br/na-pista" style="background:#e10600;color:#ffffff;padding:14px 26px;text-decoration:none;font-weight:800;border-radius:999px;display:inline-block">Ir para o Na pista →</a></p>
+<p style="margin:0 0 6px;font-size:14px;color:#52525b">Confira também as <a href="https://grid402performance.com.br/pecas/ofertas" style="color:#e10600">ofertas de peças para arrancada</a> e o <a href="https://grid402performance.com.br/eventos" style="color:#e10600">calendário de eventos</a>.</p></td></tr>
+<tr><td style="padding:18px 28px 24px;font-size:12px;color:#8e8e93;border-top:1px solid #eeeeee">Se não foi você que criou esta conta, ignore este e-mail.<br>Você recebe este e-mail porque se cadastrou em grid402performance.com.br. <a href="https://grid402performance.com.br/politica-de-privacidade" style="color:#8e8e93">Política de privacidade</a></td></tr></table></div>`);
     return json({ok:true,nome},200,{'set-cookie':await sessao(env,uid)});
   }
   if(rota==='recuperar'&&M==='POST'){ // envia link para criar nova senha (resposta igual exista ou não o e-mail)
