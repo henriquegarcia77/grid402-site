@@ -154,3 +154,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 (()=>{const G=['3-step-o-que-e-como-funciona','vela-de-ignicao-grau-termico-motor-preparado','turbina-com-folga-no-eixo-sintomas','sonda-wideband-o-que-e-qual-comprar','relacao-de-diferencial-arrancada-como-escolher','lambda-mistura-ar-combustivel-ideal'];
 const m=location.pathname.match(/\/blog\/([\w-]+?)(?:\.html)?$/);if(!m||!G.includes(m[1]))return;
 const s=document.createElement('script');s.src='/gate.js?v=1';s.defer=true;(document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(s)):document.body.appendChild(s))})();
+
+// Botão flutuante: grupo de ofertas no WhatsApp (canto inferior esquerdo; o carrinho fica à direita)
+(()=>{if(document.getElementById('g4wa'))return;const L='https://chat.whatsapp.com/LipEUEQroQ2I0sc0tdT54S';
+const add=()=>{const st=document.createElement('style');st.textContent='#g4wa{position:fixed;left:18px;bottom:18px;z-index:9997;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;border-radius:99px;padding:12px 16px 12px 13px;font:700 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s}#g4wa:hover{transform:translateY(-2px)}#g4wa svg{width:24px;height:24px;flex:none}@media(max-width:640px){#g4wa{padding:13px}#g4wa span{display:none}}@media print{#g4wa{display:none}}';document.head.appendChild(st);
+const a=document.createElement('a');a.id='g4wa';a.href=L;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Entrar no grupo de ofertas da Grid 402 no WhatsApp');
+a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg><span>Grupo de ofertas</span>';
+a.addEventListener('click',()=>{try{(window.dataLayer=window.dataLayer||[]).push({event:'clique_whatsapp_grupo'});window.clarity&&clarity('event','clique_whatsapp_grupo')}catch(e){}});
+document.body.appendChild(a)};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',add):add()})();
