@@ -25,7 +25,7 @@ export async function onRequestPost({ request, env }) {
   n = n.split(' ').map(w => w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w).join(' ');
   const t = Math.round(Number(b.t) * 1000) / 1000;
   if (n.replace(/ /g, '').length < 2 || FAKE.test(n.normalize('NFD').replace(/[̀-ͯ]/g, ''))) return json({ erro: 'Use o nome real do piloto.' }, 400);
-  if (!(t >= 0.08 && t < 5 && Number.isFinite(t))) return json({ erro: 'Tempo inválido.' }, 400);
+  if (!(t >= 0 && t < 10 && Number.isFinite(t))) return json({ erro: 'Tempo inválido.' }, 400);
   const k = n.toLowerCase();
   await env.DB.prepare('INSERT INTO ranking_p(k,n,t,d,uid) VALUES(?,?,?,?,?) ON CONFLICT(k) DO UPDATE SET d=CASE WHEN excluded.t<ranking_p.t THEN excluded.d ELSE ranking_p.d END, uid=CASE WHEN excluded.t<ranking_p.t THEN excluded.uid ELSE ranking_p.uid END, t=MIN(ranking_p.t, excluded.t)').bind(k, n, t, Date.now(), u.id).run();
   const me = await env.DB.prepare('SELECT t FROM ranking_p WHERE k=?').bind(k).first();
