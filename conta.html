@@ -50,7 +50,7 @@ body{background:#f0f1f3}
 <section id="vCad" hidden>
 <h1>Criar conta</h1><p class="sub">Salve seu projeto em qualquer aparelho e receba aviso quando as peças baixarem de preço</p>
 <form class="card" id="fC">
-<input type="text" name="nome" placeholder="Nome" maxlength="60" required autocomplete="given-name">
+<input type="text" name="nome" placeholder="Nome completo (nome e sobrenome)" maxlength="60" required autocomplete="name" title="Digite seu nome completo verdadeiro, com nome e sobrenome. Só letras.">
 <input type="email" name="email" placeholder="E-mail" required autocomplete="email">
 <input type="password" name="senha" placeholder="Senha (mínimo 8 caracteres)" minlength="8" required autocomplete="new-password">
 <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -90,7 +90,8 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=e=>{e.preventDefault(
 const api=(r,o)=>fetch('/api/conta/'+r,o).then(async x=>{let d={};try{d=await x.json()}catch(e){};if(!x.ok){const er=new Error(d.erro||'Não foi possível agora. Tente de novo.');er.d=d;throw er}return d});
 const post=(r,b)=>api(r,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
 const proj=()=>{try{return JSON.parse(localStorage.getItem('g402projeto')||'[]')}catch(e){return[]}};
-const go=()=>location.href='conta.html';
+const VOLTA=(()=>{const v=new URLSearchParams(location.search).get('volta')||'';return /^\/[a-z0-9\-\/._#]*$/i.test(v)&&!v.startsWith('//')?v:''})();
+const go=()=>location.href=VOLTA||'conta.html';
 $('fE').onsubmit=e=>{e.preventDefault();const f=e.target;$('mE').textContent='Entrando…';post('entrar',{email:f.email.value,senha:f.senha.value}).then(go).catch(x=>$('mE').textContent=x.message)};
 $('fC').onsubmit=e=>{e.preventDefault();const f=e.target;$('mC').textContent='Criando…';
  post('cadastro',{nome:f.nome.value,email:f.email.value,senha:f.senha.value,site:f.site.value,termos:f.termos.checked,promo:f.promo.checked,itens:proj()}).then(go).catch(x=>$('mC').textContent=x.message)};
@@ -101,7 +102,7 @@ $('fN').onsubmit=e=>{e.preventDefault();post('nova-senha',{token:tk,senha:e.targ
 $('sa').onclick=()=>post('sair',{}).then(go);
 $('ex').onclick=()=>{const s=prompt('Para excluir sua conta e todos os dados, digite sua senha :');if(!s)return;
  post('excluir',{senha:s}).then(()=>{try{localStorage.removeItem('g402projeto')}catch(e){};$('mX').textContent='Conta excluída.';setTimeout(()=>location.href='/',1500)}).catch(x=>$('mX').textContent=x.message)};
-if(tk){ver('vNova')}else api('eu').then(u=>{if(!u.logado){ver(location.hash==='#cadastro'?'vCad':'vLogin');return}
+if(tk){ver('vNova')}else api('eu').then(u=>{if(!u.logado){ver(location.hash==='#cadastro'?'vCad':'vLogin');return}if(VOLTA){location.href=VOLTA;return}
  ver('vDentro');$('nm').textContent=u.nome;$('em').textContent=u.email;$('pr').checked=u.promo;$('pr').onchange=()=>post('preferencias',{promo:$('pr').checked});
  api('carrinho').then(d=>{const l=d.itens||[];if(!l.length)$('lst').innerHTML='<p style="color:#666;font-size:14px;margin-top:8px">Nenhuma peça ainda.</p>';
   l.forEach(i=>{const a=document.createElement('a');a.className='it';a.href=i.link;a.target='_blank';a.rel='noopener sponsored';

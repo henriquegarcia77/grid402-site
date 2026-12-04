@@ -41,7 +41,7 @@ export async function enviaEmail(env,para,nome,assunto,html){
     body:JSON.stringify({sender:{name:'Grid 402 Performance',email:env.EMAIL_REMETENTE||'contato@grid402performance.com.br'},to:[{email:para,name:nome||para}],subject:assunto,htmlContent:html})});
   return r.ok;
 }
-export const molde=(titulo,corpo,rodape='')=>`<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1d1d1f"><div style="background:#0a0a0a;color:#fff;padding:18px 22px;font-weight:800;font-size:20px">GRID <span style="color:#e10600">402</span> PERFORMANCE</div><div style="padding:22px"><h2 style="margin:0 0 12px">${titulo}</h2>${corpo}</div><div style="padding:14px 22px;font-size:12px;color:#6e6e73;border-top:1px solid #eee">${rodape}Você recebe este e-mail porque se cadastrou em grid402performance.com.br. <a href="https://grid402performance.com.br/politica-de-privacidade">Política de privacidade</a></div></div>`;
+export const molde=(titulo,corpo,rodape='')=>`<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1d1d1f"><div style="background:#0a0a0a;color:#fff;padding:16px 22px;text-align:center"><img src="https://grid402performance.com.br/logo-sm.png" alt="Grid 402 Performance" height="56" style="height:56px;width:auto;display:inline-block"><div style="font-weight:800;font-size:13px;letter-spacing:.12em;margin-top:6px">GRID <span style="color:#e10600">402</span> PERFORMANCE</div></div><div style="padding:22px"><h2 style="margin:0 0 12px">${titulo}</h2>${corpo}</div><div style="padding:14px 22px;font-size:12px;color:#6e6e73;border-top:1px solid #eee">${rodape}Você recebe este e-mail porque se cadastrou em grid402performance.com.br. <a href="https://grid402performance.com.br/politica-de-privacidade">Política de privacidade</a></div></div>`;
 
 // cria as tabelas na primeira chamada (seguro repetir)
 let _ok=false;
@@ -53,3 +53,14 @@ export function origemOk(request){
   const o=request.headers.get('origin');if(!o)return false;
   try{const h=new URL(o).hostname;return h==='grid402performance.com.br'||h==='www.grid402performance.com.br'||h.endsWith('.grid402-site.pages.dev')||h==='grid402-site.pages.dev'}catch(e){return false}
 }
+
+// nome completo de verdade: nome + sobrenome, só letras, sem apelidos/nomes de brincadeira
+const FAKE=/\b(mestre|magos?|teste|test|asdf|qwert|fulano|ciclano|beltrano|admin|anonim[oa]|ningu[eé]m|batman|superman|homem|aranha|goku|naruto|xxx+|lol|kkk+|nada|sem nome|piloto|corredor|racing|motors?|turbo|performance|grid|402|deus|diabo|capeta|jesus cristo|zezinho|joaozinho|bob esponja|ze ruela|mickey|pateta)\b/i;
+export function nomeValido(n){const s=String(n||'').normalize('NFC').replace(/\s+/g,' ').trim();
+ if(s.length<5||s.length>60)return '';
+ if(!/^[A-Za-zÀ-ÖØ-öø-ÿ' ]+$/.test(s))return '';
+ const p=s.split(' ').filter(w=>!/^(da|de|do|das|dos|e)$/i.test(w));if(p.length<2)return '';
+ if(p.some(w=>w.length<2||/(.)\1\1/i.test(w)||!/[aeiouáéíóúâêôãõà]/i.test(w)))return '';
+ if(FAKE.test(s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')))return '';
+ return s.split(' ').map(w=>/^(da|de|do|das|dos|e)$/i.test(w)?w.toLowerCase():w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');}
+export const primeiroNome=n=>String(n||'').trim().split(/\s+/)[0]||'';

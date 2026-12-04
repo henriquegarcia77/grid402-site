@@ -1,4 +1,4 @@
-import {json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde,pronto,teto,origemOk} from '../_util.js';
+import {nomeValido,json,emailOk,limpa,rnd,sha,hashSenha,confere,limite,usuario,enviaEmail,molde,pronto,teto,origemOk} from '../_util.js';
 const ck=(t,max)=>`g402s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${max}`;
 async function sessao(env,uid){const t=rnd(32);await env.DB.prepare('INSERT INTO sessoes(token,uid,expira) VALUES(?,?,?)').bind(await sha(t),uid,Date.now()+2592e6).run();return ck(t,2592000)}
 const itensOk=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.link==='string'&&/^https:\/\/meli\.la\//.test(x.link)).slice(0,100).map(x=>({link:x.link,nome:limpa(x.nome||x.t,140),img:/^https:\/\//.test(x.img||'')?String(x.img).slice(0,300):'',preco:Number(x.preco)||0})):[];
@@ -14,8 +14,9 @@ async function rotear({request,env,params}){
     if(!await limite(env,request,'cad',5))return json({erro:'Muitas tentativas. Aguarde 15 minutos.'},429);
     if(!await teto(env,'cadastro',300))return json({erro:'Muitos cadastros hoje. Tente amanhã.'},429);
     const b=await body();if(b.site)return json({ok:true});
-    const email=String(b.email||'').trim().toLowerCase(),nome=limpa(b.nome,60),senha=String(b.senha||'');
-    if(!nome||!emailOk(email))return json({erro:'Nome e e-mail válidos são obrigatórios.'},400);
+    const email=String(b.email||'').trim().toLowerCase(),nome=nomeValido(limpa(b.nome,60)),senha=String(b.senha||'');
+    if(!nome)return json({erro:'Digite seu nome completo verdadeiro (nome e sobrenome, só letras). Apelidos não são aceitos.'},400);
+    if(!emailOk(email))return json({erro:'Digite um e-mail válido.'},400);
     if(senha.length<8||senha.length>128)return json({erro:'A senha precisa ter pelo menos 8 caracteres.'},400);
     if(b.termos!==true)return json({erro:'É preciso aceitar a Política de Privacidade.'},400);
     if(await env.DB.prepare('SELECT 1 FROM usuarios WHERE email=?').bind(email).first())return json({erro:'Este e-mail já tem conta. Faça login.'},409);
@@ -23,7 +24,7 @@ async function rotear({request,env,params}){
     const r=await env.DB.prepare('INSERT INTO usuarios(nome,email,senha,promo,consent_em,criado_em) VALUES(?,?,?,?,?,?)').bind(nome,email,await hashSenha(senha),b.promo===true?1:0,agora,agora).run();
     const uid=r.meta.last_row_id;
     await env.DB.prepare('INSERT OR REPLACE INTO carrinho(uid,itens,atualizado) VALUES(?,?,?)').bind(uid,JSON.stringify(itensOk(b.itens)),agora).run();
-    await enviaEmail(env,email,nome,'Sua conta na Grid 402 foi criada',molde(`Bem-vindo, ${nome}!`,`<p>Sua conta está pronta. As peças do seu projeto ficam salvas e você pode acessar de qualquer aparelho.</p>${b.promo===true?'<p>Você escolheu receber avisos quando peças do seu projeto entrarem em oferta.</p>':''}<p><a href="https://grid402performance.com.br/conta.html">Minha conta</a></p>`));
+    await enviaEmail(env,email,nome,'Bem-vindo à Grid 402! Seu acesso está liberado',molde(`Seja bem-vindo à Grid 402, ${nome}!`,`<p>Seu cadastro foi concluído e <b>seu acesso já está liberado</b>.</p><p>Agora você pode usar todas as ferramentas do <b>Na pista</b>: o Desafio da largada (tempo de reação), a calculadora de bico injetor e o cálculo do tempo do carro. As peças do seu projeto também ficam salvas na sua conta.</p>${b.promo===true?'<p>Você escolheu receber avisos quando peças do seu projeto entrarem em oferta.</p>':''}<p><a href="https://grid402performance.com.br/na-pista" style="background:#e10600;color:#fff;padding:12px 18px;text-decoration:none;font-weight:700;border-radius:8px;display:inline-block">Ir para o Na pista</a></p><p style="font-size:13px;color:#888">Se não foi você que criou esta conta, ignore este e-mail.</p>`));
     return json({ok:true,nome},200,{'set-cookie':await sessao(env,uid)});
   }
   if(rota==='recuperar'&&M==='POST'){ // envia link para criar nova senha (resposta igual exista ou não o e-mail)

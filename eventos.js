@@ -17,7 +17,7 @@ const EVENTOS = [
     local:"Autódromo FuelTech Velopark", cidade:"Nova Santa Rita", uf:"RS",
     desc:"Última etapa da Copa FT BR Sport de Arrancada junto com o Festival FT Viemar. Cerca de 350 pilotos e mais de 30 categorias.",
     insta:"", ingresso:"https://www.autodromofueltech.com.br", site:"https://www.autodromofueltech.com.br",
-    live:"56JgduuD8d4", canal:"UCn3pP8HyegyTmXtCDNVf6sw", canalUrl:"https://www.youtube.com/@autodromofueltech/streams" },
+    live:"-cj2KbRGdcc", canal:"UCn3pP8HyegyTmXtCDNVf6sw", canalUrl:"https://www.youtube.com/@autodromofueltech/streams" },
   { nome:"KM de Arrancada BSB", prova:"Dois dias de arrancada na reta do Autódromo Internacional de Brasília. Aberto a carros de rua e preparados, com tomada de tempo e disputas por categoria.", metros:402, pista:'Reta principal do autódromo adaptada para arrancada, com 2 raias e cronometragem.', tipo:"Arrancada", inicio:"2026-12-04", fim:"2026-12-05",
     local:"Autódromo Internacional de Brasília", cidade:"Brasília", uf:"DF",
     desc:"Dois dias de arrancada no autódromo de Brasília.",
