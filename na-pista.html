@@ -206,23 +206,30 @@ const getR=()=>{try{return JSON.parse(localStorage.getItem(RK))||[]}catch(e){ret
 const setR=r=>{mem=r;try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}};
 try{pname.value=localStorage.getItem('grid402-nome')||''}catch(e){}
 pname.oninput=()=>{pname.classList.remove('need');pmsg.textContent='';try{localStorage.setItem('grid402-nome',pname.value)}catch(e){}};
-async function saveRank(n,t){
-  // mostra na hora (como antes) e confirma no servidor
-  const loc=getR(),k=n.toLowerCase(),i=loc.findIndex(x=>x.n.toLowerCase()===k);
-  if(i<0)loc.push({n,t});else if(t<loc[i].t)loc[i]={n:loc[i].n,t};loc.sort((a,b)=>a.t-b.t);setR(loc.slice(0,100));drawRank();
-  const p=loc.findIndex(x=>x.n.toLowerCase()===k)+1;pmsg.textContent='Salvando… '+(p?p+'º lugar':'');
-  try{const r=await fetch('/api/ranking',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({n,t})});
-    let d={};try{d=await r.json()}catch(e){}
-    if(r.ok&&Array.isArray(d.top)){setR(d.top);drawRank();const pos=d.top.findIndex(x=>x.n.toLowerCase()===d.nome.toLowerCase())+1;
-      pmsg.textContent=(Math.abs(d.meu-t)<0.0005?'Tempo salvo! ':'Salvo. Melhor de '+d.nome+': '+f3(d.meu)+' s. ')+(pos?pos+'º lugar no ranking.':'');return}
-    pmsg.textContent=d.erro||'Não deu para salvar no ranking agora. Tente de novo.';
-    (async()=>{try{const g=await fetch('/api/ranking',{cache:'no-store'});const top=await g.json();if(Array.isArray(top)){setR(top);drawRank()}}catch(e){}})();
-  }catch(e){pmsg.textContent='Sem conexão: o tempo não foi salvo no ranking.'}}
+// tempos ainda não confirmados pelo servidor (não somem se outra resposta chegar antes)
+const PEND={};
+function merge(top){const m=top.map(x=>({n:x.n,t:x.t}));for(const k in PEND){const p=PEND[k],i=m.findIndex(x=>x.n.toLowerCase()===k);if(i<0)m.push({n:p.n,t:p.t});else if(p.t<m[i].t)m[i].t=p.t;}return m.sort((a,b)=>a.t-b.t).slice(0,100)}
+let fila=Promise.resolve();
+function saveRank(n,t){
+  const k=n.toLowerCase();if(!PEND[k]||t<PEND[k].t)PEND[k]={n,t};
+  setR(merge(getR()));drawRank();
+  const p=getR().findIndex(x=>x.n.toLowerCase()===k)+1;pmsg.textContent='Tempo salvo! '+(p?p+'º lugar no ranking.':'');
+  fila=fila.then(()=>enviar(n,t)).catch(()=>{});}
+async function enviar(n,t){const k=n.toLowerCase();
+  for(let tent=0;tent<3;tent++){
+    try{const r=await fetch('/api/ranking',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({n,t})});
+      let d={};try{d=await r.json()}catch(e){}
+      if(r.ok&&Array.isArray(d.top)){if(PEND[k]&&d.meu<=PEND[k].t+0.0005)delete PEND[k];setR(merge(d.top));drawRank();return}
+      if(r.status>=400&&r.status<500){delete PEND[k];pmsg.textContent=d.erro||'Não deu para salvar no ranking.';setR(merge(getR().filter(x=>x.n.toLowerCase()!==k||x.t!==t)));drawRank();return}
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,1500*(tent+1)));
+  }
+  pmsg.textContent='Sem conexão agora: o tempo de '+n+' será enviado quando você largar de novo.';}
 function drawRank(){const r=getR(),me=pname.value.trim().toLowerCase();
   rank.innerHTML=r.length?r.slice(0,10).map((x,i)=>`<li class="${x.n.toLowerCase()===me?'me':''}"><span>${i+1}º ${x.n.replace(/[<>&"]/g,'')}</span><b>${f3(x.t)} s</b></li>`).join(''):'<li class="empty">Ninguém largou ainda. Seja o primeiro!</li>'}
 (async()=>{try{const r=await fetch('/api/ranking',{cache:'no-store'});if(r.ok){const top=await r.json();if(Array.isArray(top)){setR(top);drawRank()}}}catch(e){}})();
 drawRank();
-setInterval(async()=>{if(document.hidden)return;try{const g=await fetch('/api/ranking',{cache:'no-store'});const top=await g.json();if(Array.isArray(top)){setR(top);drawRank()}}catch(e){}},15000);
+setInterval(async()=>{if(document.hidden)return;try{const g=await fetch('/api/ranking',{cache:'no-store'});const top=await g.json();if(Array.isArray(top)){setR(merge(top));drawRank()}}catch(e){}},15000);
 addEventListener('keydown',e=>{if(e.code==='Space'&&document.getElementById('reacao').classList.contains('on')&&e.target.tagName!=='INPUT'){e.preventDefault();hit()}});
 
 // bico
