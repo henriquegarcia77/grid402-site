@@ -207,15 +207,22 @@ const setR=r=>{mem=r;try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}};
 try{pname.value=localStorage.getItem('grid402-nome')||''}catch(e){}
 pname.oninput=()=>{pname.classList.remove('need');pmsg.textContent='';try{localStorage.setItem('grid402-nome',pname.value)}catch(e){}};
 async function saveRank(n,t){
-  try{const r=await fetch('/api/ranking',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({t})});
+  // mostra na hora (como antes) e confirma no servidor
+  const loc=getR(),k=n.toLowerCase(),i=loc.findIndex(x=>x.n.toLowerCase()===k);
+  if(i<0)loc.push({n,t});else if(t<loc[i].t)loc[i]={n:loc[i].n,t};loc.sort((a,b)=>a.t-b.t);setR(loc.slice(0,100));drawRank();
+  const p=loc.findIndex(x=>x.n.toLowerCase()===k)+1;pmsg.textContent='Salvando… '+(p?p+'º lugar':'');
+  try{const r=await fetch('/api/ranking',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({n,t})});
     let d={};try{d=await r.json()}catch(e){}
-    if(r.ok&&Array.isArray(d.top)){setR(d.top);const pos=d.top.findIndex(x=>Math.abs(x.t-d.meu)<0.0005&&x.n===d.nome)+1;
-      pmsg.textContent=Math.abs(d.meu-t)<0.0005?'Novo recorde pessoal salvo! '+(pos?'Você está em '+pos+'º lugar.':''):'Seu melhor continua '+f3(d.meu)+' s'+(pos?' ('+pos+'º lugar)':'')+'.';drawRank();return}
-    pmsg.textContent=d.erro||'Não deu para salvar no ranking agora. Tente de novo.'}catch(e){pmsg.textContent='Sem conexão: o tempo não foi salvo no ranking.'}}
+    if(r.ok&&Array.isArray(d.top)){setR(d.top);drawRank();const pos=d.top.findIndex(x=>x.n.toLowerCase()===d.nome.toLowerCase())+1;
+      pmsg.textContent=(Math.abs(d.meu-t)<0.0005?'Tempo salvo! ':'Salvo. Melhor de '+d.nome+': '+f3(d.meu)+' s. ')+(pos?pos+'º lugar no ranking.':'');return}
+    pmsg.textContent=d.erro||'Não deu para salvar no ranking agora. Tente de novo.';
+    (async()=>{try{const g=await fetch('/api/ranking',{cache:'no-store'});const top=await g.json();if(Array.isArray(top)){setR(top);drawRank()}}catch(e){}})();
+  }catch(e){pmsg.textContent='Sem conexão: o tempo não foi salvo no ranking.'}}
 function drawRank(){const r=getR(),me=pname.value.trim().toLowerCase();
   rank.innerHTML=r.length?r.slice(0,10).map((x,i)=>`<li class="${x.n.toLowerCase()===me?'me':''}"><span>${i+1}º ${x.n.replace(/[<>&"]/g,'')}</span><b>${f3(x.t)} s</b></li>`).join(''):'<li class="empty">Ninguém largou ainda. Seja o primeiro!</li>'}
 (async()=>{try{const r=await fetch('/api/ranking',{cache:'no-store'});if(r.ok){const top=await r.json();if(Array.isArray(top)){setR(top);drawRank()}}}catch(e){}})();
 drawRank();
+setInterval(async()=>{if(document.hidden)return;try{const g=await fetch('/api/ranking',{cache:'no-store'});const top=await g.json();if(Array.isArray(top)){setR(top);drawRank()}}catch(e){}},15000);
 addEventListener('keydown',e=>{if(e.code==='Space'&&document.getElementById('reacao').classList.contains('on')&&e.target.tagName!=='INPUT'){e.preventDefault();hit()}});
 
 // bico
@@ -270,7 +277,7 @@ plano.onclick=e=>{e.preventDefault();const kg=+peso.value,c=+cv.value;const lb=k
  var st=document.createElement('style');st.textContent='.npg{position:fixed;inset:0;z-index:300;background:rgba(10,10,12,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Inter,system-ui,sans-serif}.npg .bx{background:#0b0b0d;color:#fff;border:1px solid #2c2c30;border-radius:22px;max-width:440px;width:100%;padding:30px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}.npg h2{font-size:26px;margin:6px 0 10px;color:#fff}.npg p{color:#c7c7cc;font-size:15px;line-height:1.5;margin:0 0 18px}.npg ul{list-style:none;padding:0;margin:0 0 20px;text-align:left;display:grid;gap:8px;font-size:14px;color:#e5e5ea}.npg li:before{content:"✓ ";color:#e10600;font-weight:800}.npg a{display:block;border-radius:999px;padding:14px;font-weight:700;text-decoration:none;margin-top:10px}.npg .c{background:#e10600;color:#fff}.npg .e{border:1px solid #3a3a3e;color:#fff}.npg small{display:block;margin-top:14px;color:#8e8e93;font-size:12px}';document.head.appendChild(st);
  var volta=encodeURIComponent(location.pathname+location.hash);
  fetch('/api/conta/eu',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(u){
-  if(u&&u.logado){var pn=document.getElementById('pname');if(pn){pn.value=(u.nome||'').split(' ')[0];pn.readOnly=true;pn.title='Nome do seu cadastro';var sw=document.createElement('a');sw.href='#';sw.textContent='Não é '+pn.value+'? Trocar piloto';sw.style.cssText='display:inline-block;margin-left:10px;font-size:13px;color:#e10600;font-weight:700;text-decoration:underline;cursor:pointer';sw.onclick=function(e){e.preventDefault();fetch('/api/conta/sair',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:'{}'}).finally(function(){try{localStorage.removeItem('grid402-nome')}catch(x){}location.reload()})};pn.parentNode.insertBefore(sw,pn.nextSibling);try{localStorage.setItem('grid402-nome',pn.value)}catch(e){}}return;}
+  if(u&&u.logado){var pn=document.getElementById('pname');if(pn&&!pn.value.trim()){pn.value=(u.nome||'').split(' ')[0];try{localStorage.setItem('grid402-nome',pn.value)}catch(e){}}return;}
   var g=document.createElement('div');g.className='npg';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
   g.innerHTML='<div class="bx"><div style="font-size:40px">🏁</div><h2>Libere as ferramentas de pista</h2><p>Crie sua conta grátis em 30 segundos — só nome, e-mail e senha.</p><ul><li>Desafio da largada (tempo de reação)</li><li>Calculadora de bico injetor</li><li>Tempo do carro</li></ul><a class="c" href="/conta.html?volta='+volta+'#cadastro">Criar conta grátis</a><a class="e" href="/conta.html?volta='+volta+'">Já tenho conta — entrar</a><small>Usamos seu e-mail só para a sua conta e novidades da Grid 402, se você quiser. <a href="/politica-de-privacidade" style="display:inline;padding:0;color:#c7c7cc;text-decoration:underline">Privacidade</a></small></div>';
   document.body.appendChild(g);document.documentElement.style.overflow='hidden';
