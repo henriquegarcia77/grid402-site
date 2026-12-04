@@ -38,7 +38,7 @@ async function rotear({request,env,params}){
 <p style="margin:0 0 6px">💧 <b>Calculadora de bico injetor</b></p>
 <p style="margin:0 0 18px">⏱️ <b>Tempo do carro</b> no 201 e no 402 m</p>
 ${b.promo===true?'<p style="margin:0 0 18px">Você escolheu receber avisos quando peças do seu projeto entrarem em oferta.</p>':''}
-<p style="text-align:center;margin:8px 0 26px"><a href="https://grid402performance.com.br/na-pista" style="background:#e10600;color:#ffffff;padding:14px 26px;text-decoration:none;font-weight:800;border-radius:999px;display:inline-block">Ir para o Na pista →</a></p>
+<p style="text-align:center;margin:8px 0 26px"><a href="https://grid402performance.com.br/" style="background:#e10600;color:#ffffff;padding:14px 26px;text-decoration:none;font-weight:800;border-radius:999px;display:inline-block">Ir para a Grid →</a></p>
 <p style="margin:0 0 6px;font-size:14px;color:#52525b">Confira também as <a href="https://grid402performance.com.br/pecas/ofertas" style="color:#e10600">ofertas de peças para arrancada</a> e o <a href="https://grid402performance.com.br/eventos" style="color:#e10600">calendário de eventos</a>.</p></td></tr>
 <tr><td style="padding:18px 28px 24px;font-size:12px;color:#8e8e93;border-top:1px solid #eeeeee">Se não foi você que criou esta conta, ignore este e-mail.<br>Você recebe este e-mail porque se cadastrou em grid402performance.com.br. <a href="https://grid402performance.com.br/politica-de-privacidade" style="color:#8e8e93">Política de privacidade</a></td></tr></table></div>`);
     return json({ok:true,nome},200,{'set-cookie':await sessao(env,uid)});
