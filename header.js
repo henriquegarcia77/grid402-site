@@ -146,7 +146,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',put
 
 /* clique para o Mercado Livre: evento no Clarity e no dataLayer (GTM) */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="meli.la"],a[href*="mercadolivre.com"]');if(!a)return;
- var w=a.closest('.pcards')?'post_vitrine':a.closest('.related,.rel')?'post_lista':a.closest('.prod')?'cartao':a.closest('.of')?'ofertas':a.closest('.mvc')?'mais_vendidos':'outro';
+ var w=a.closest('.sbar')?'post_barra':a.closest('.pdica')?'post_dica':a.closest('.pb3')?'banner':a.closest('.pcards')?'post_vitrine':a.closest('.related,.rel')?'post_lista':a.closest('.prod')?'cartao':a.closest('.of')?'ofertas':a.closest('.mvc')?'mais_vendidos':'outro';
  try{window.clarity&&clarity('event','clique_ml');window.clarity&&clarity('set','clique_ml_local',w)}catch(_){}
  try{(window.dataLayer=window.dataLayer||[]).push({event:'clique_ml',ml_local:w,ml_link:a.href,pagina:location.pathname})}catch(_){}
 },true);
