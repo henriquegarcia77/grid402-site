@@ -19,7 +19,7 @@ for(let n=1;n<=N;n++){
   .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/,`<!--seo--><base href="/"><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${url(n)}">${n>1?`<link rel="prev" href="${SITE}${url(n-1)}">`:''}${n<N?`<link rel="next" href="${SITE}${url(n+1)}">`:''}<meta property="og:type" content="website"><meta property="og:site_name" content="Grid 402 Performance"><meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${url(n)}"><meta property="og:image" content="${SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e10600"><!--/seo-->`)
   .replace('</style>','.pag{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 0 100px}.pag a,.pag span{min-width:42px;text-align:center;padding:10px 14px;border-radius:980px;background:#e8e8ed;font:600 15px var(--font);color:inherit;text-decoration:none}.pag span.on{background:var(--ink);color:#fff}.pag a:hover{background:#d6d6dc}.posts{padding-bottom:40px}\n</style>')
   .replace(/<div class="posts stagger" id="posts">[\s\S]*?<\/div>\n<\/div>/,`<div class="posts stagger" id="posts">\n${cards}\n</div>\n${nav}\n</div>`)
-  .replace(/posts\.js\?v=\d+/,'posts.js?v='+v);
+  .replace(/posts(?:-lite)?\.js\?v=\d+/,'posts-lite.js?v='+v);
  if(n>1)h=h.replace('<h1>Do box para você.</h1>',`<h1>Blog — página ${n}</h1>`);
  // JS: página atual usa os cards estáticos (só troca a capa); filtro de categoria mostra todos daquela categoria
  h=h.replace(/<script>\nconst fmt=[\s\S]*?draw\('Todos'\);\n<\/script>/,`<script>
@@ -49,3 +49,6 @@ const hoje=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
 sm=sm.replace('</urlset>',Array.from({length:N-1},(_,i)=>`<url><loc>${SITE}/blog/pagina/${i+2}</loc><lastmod>${hoje}</lastmod></url>\n`).join('')+'</urlset>');
 fs.writeFileSync(sp,sm);
 console.log(`blog: ${posts.length} posts, ${N} páginas`);
+
+/* blog e posts usam posts-lite.js (sem o texto completo) */
+require('./gerar-posts-lite.js')();

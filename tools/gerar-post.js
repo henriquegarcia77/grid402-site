@@ -8,7 +8,7 @@ const tpl = fs.readFileSync(path.join(R, 'blog', 'weber-nao-segura-lenta-morre.h
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const ids = process.argv.slice(2);
-const v = (tpl.match(/posts\.js\?v=(\d+)/) || [])[1];
+const v = (tpl.match(/posts(?:-lite)?\.js\?v=(\d+)/) || [])[1];
 for (const p of POSTS) {
   if (ids.length && !ids.includes(p.id)) continue;
   const url = `${SITE}/blog/${p.id}`;
@@ -21,7 +21,10 @@ for (const p of POSTS) {
     .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, seo)
     .replace(/<article class="hero-in" id="art">[\s\S]*?<\/article>/, `<article class="hero-in" id="art"><h1>${p.titulo}</h1><p>${esc(p.resumo)}</p><div class="txt">\n${p.texto}\n</div></article>`)
     .replace(/window\.POST_ID="[^"]*"/, `window.POST_ID="${p.id}"`);
-  if (v) h = h.replace(/posts\.js\?v=\d+/, 'posts.js?v=' + Date.now());
+  if (v) h = h.replace(/posts(?:-lite)?\.js\?v=\d+/, 'posts-lite.js?v=' + Date.now());
   fs.writeFileSync(path.join(R, 'blog', p.id + '.html'), h);
   console.log(p.id, palavras, 'palavras', faq.length, 'FAQ');
 }
+
+/* página do post carrega posts-lite.js (leve); mantém ele em dia */
+require('./gerar-posts-lite.js')();

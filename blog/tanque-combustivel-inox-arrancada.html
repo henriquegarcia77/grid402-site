@@ -138,11 +138,12 @@ a:hover .pc-i2,.pcover.big:hover .pc-i2{transform:rotate(16deg) translateY(6px)}
 <script src="produtos.js"></script>
 <script src="antigos.js"></script>
 <script src="vestuario.js"></script>
-<script>window.POST_ID="tanque-combustivel-inox-arrancada";</script><script src="posts.js?v=1796563853957"></script>
+<script>window.POST_ID="tanque-combustivel-inox-arrancada";</script><script src="posts-lite.js?v=1797003986000"></script>
 <script src="blogui.js?v=8"></script>
 <script>
 const id=window.POST_ID||new URLSearchParams(location.search).get('id');
 const p=POSTS.find(x=>x.id===id)||POSTS[0];
+/*txt-estatico*/{const t=art.querySelector(".txt");if(t&&p.id===window.POST_ID)p.texto=t.innerHTML.trim()}
 document.title=p.titulo+' — Grid 402';
 const fmt=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
 art.innerHTML=`<a class="back" href="blog.html">← Blog</a><br><span class="cat" style="background:${p.cor}">${p.categoria}</span>
