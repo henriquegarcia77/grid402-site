@@ -377,21 +377,12 @@ h2{font-size:clamp(34px,4.5vw,54px)}
 .evc .ig{margin-top:auto;font:800 12px/1 Inter,sans-serif;color:#1fc0f0}
 
 /* ===== banners v3 (estilo vitrine com produto em destaque) ===== */
-.hv3{background:#0b0b0c;padding:18px 0 20px}.hv3-t{width:min(1240px,100%);margin:0 auto;padding:0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.pb3{position:relative;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,#17171a,#0d0d0f);border:1px solid #26262b;border-top:4px solid var(--ac);border-radius:16px;padding:14px 16px 16px;color:#fff;text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s}
-.pb3:hover{transform:translateY(-3px);border-color:var(--ac)}
-.pb3 .k{align-self:flex-start;background:var(--ac);color:#fff;font:800 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:4px}
-.pb3 .t{font:900 italic clamp(26px,2.6vw,38px)/.9 Inter,sans-serif;letter-spacing:-.03em;text-transform:uppercase}.pb3 .t em{color:var(--ac);font-style:italic}
-.pb3 .s{font:500 13px/1.35 Inter,sans-serif;color:#b9b9be;min-height:35px}
-.pb3 .im{position:relative;display:grid;place-items:center;background:#f3f3f1;border-radius:12px;height:150px;margin-top:4px}
-.pb3 .im img{max-width:88%;max-height:136px;object-fit:contain;mix-blend-mode:multiply}
-.pb3 .of{position:absolute;top:8px;left:8px;background:#e10600;color:#fff;font:800 12px/1 Inter,sans-serif;font-style:normal;padding:6px 8px;border-radius:6px}
-.pb3 .f{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:6px}
-.pb3 .pr{display:flex;flex-direction:column;font:900 20px/1.05 Inter,sans-serif}.pb3 .pr small{font:600 11px/1.2 Inter,sans-serif;color:#9a9aa0}
-.pb3 .c{background:#fff;color:#0b0b0c;font:800 13px/1 Inter,sans-serif;padding:11px 13px;border-radius:8px;white-space:nowrap;box-shadow:3px 3px 0 var(--ac)}
-@media(max-width:1000px){.hv3-t{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.hv3{padding:12px 0 14px}.hv3-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 14px;scrollbar-width:none}.hv3-t::-webkit-scrollbar{display:none}.pb3{flex:0 0 78%;scroll-snap-align:start}.pb3 .im{height:120px}.pb3 .im img{max-height:108px}}
 .pb2{flex:0 0 100%;scroll-snap-align:start;position:relative;height:clamp(400px,36vw,500px);overflow:hidden;text-decoration:none;color:#0b0b0c;display:block;background:linear-gradient(165deg,#f6f6f4 0%,#e4e4e0 60%,#d2d2cd 100%)}
+.pb2.pbf{background:#050506 var(--bgi) center/cover no-repeat}
+.pb2.pbf .bg{background:linear-gradient(90deg,rgba(5,5,6,.92) 0%,rgba(5,5,6,.7) 38%,rgba(5,5,6,.05) 70%)}.pb2.pbf .bg:after,.pb2.pbf .pnl{display:none}
+.pb2.pbf .sl{display:none}
+.pb2.pbf .p1{mix-blend-mode:normal;background:#fff;border-radius:22px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 4px rgba(255,255,255,.08),0 0 60px var(--ac);width:min(46%,340px);max-height:74%}
+.pb2.pbf .p2{mix-blend-mode:normal;background:#fff;border-radius:16px;padding:10px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
 .pb2 .bg{position:absolute;inset:0;background:radial-gradient(ellipse 45% 70% at 74% 50%,#fff 0,rgba(255,255,255,0) 72%)}
 .pb2 .bg:after{content:"";position:absolute;left:30%;right:-20%;bottom:-62%;height:95%;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-7deg)}
 .pb2 .pnl{position:absolute;left:0;top:0;bottom:0;width:50%;background:linear-gradient(120deg,#050506,#141416 70%);clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
@@ -482,7 +473,8 @@ h2{font-size:clamp(34px,4.5vw,54px)}
 
 <div id="hdr"></div>
 
-<section class="hv3" id="hv" aria-label="Destaques da Grid 402"><div class="hv3-t" id="hvT"></div></section><div class="trust" aria-label="Como funciona a compra"><div class="w"><div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Compra segura</b>finalizada no Mercado Livre</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Preços conferidos</b>atualizados todo dia</span></div><div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span><b>Frete e garantia</b>do próprio Mercado Livre</span></div><div><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-4a2 2 0 0 0-2 2"/></svg><span><b>Guias técnicos</b>no blog, de graça</span></div></div></div>
+<section class="hv" id="hv" aria-label="Destaques da Grid 402"><div class="hv-t" id="hvT"></div><button class="hv-a l" aria-label="Anterior" id="hvL">‹</button><button class="hv-a r" aria-label="Próximo" id="hvR">›</button><div class="hv-d" id="hvD"></div></section><div class="trust" aria-label="Como funciona a compra"><div class="w"><div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Compra segura</b>finalizada no Mercado Livre</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Preços conferidos</b>atualizados todo dia</span></div><div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span><b>Frete e garantia</b>do próprio Mercado Livre</span></div><div><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-4a2 2 0 0 0-2 2"/></svg><span><b>Guias técnicos</b>no blog, de graça</span></div></div></div>
+<div class="mlbar"><b>🤝 Você compra no Mercado Livre</b><span>Todo produto daqui abre o anúncio oficial no Mercado Livre: pagamento, entrega e garantia são deles, com Compra Garantida.</span></div>
 <section class="ofs" id="ofertas"><h2><span>Ofertas de hoje</span><a class="vt" href="pecas/ofertas">Ver todas →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="ofT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
 <section class="mv" id="maisvendidos"><h2><span>Produtos mais vendidos</span><a class="vt" href="pecas/mais-vendidos">Ver todos →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="mvT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
 <section class="mv" id="camisas"><h2><span>Camisetas e bonés de arrancada</span><a class="vt" href="vestuario">Ver vestuário →</a></h2><div class="rail"><button class="ra l" aria-label="Voltar">‹</button><div class="rail-t" id="vsT"></div><button class="ra r" aria-label="Avançar">›</button></div></section>
@@ -653,7 +645,7 @@ const ig=withImg.filter(p=>p.categoria==='ignicao'&&!/fueltech/i.test(p.nome+' '
 const ve=(typeof VESTUARIO!=='undefined'?VESTUARIO:[]).filter(v=>v.img);
 const BN=false;const B=[];const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const XM=(()=>{const d=new Date();return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)})();const hojeBr=(window.PRECOS_EM||'').split('-').reverse().join('/');
 const ph=(p,c)=>p&&p.img?`<img class="${c}" src="${E(p.img)}" alt="${E(p.nome)}"${c==='p1'?'':' loading="lazy"'}>`:'';
-const S=o=>o;
+const S=(o)=>`<a class="pb2 pbf" style="--ac:${o.ac||'#e10600'};--bgi:url(img/banner/g402-bg-${o.bgc||({'#1c8adb':'azul','#1f9d55':'verde','#ffb400':'laranja','#ff6a00':'laranja'})[o.ac]||'vermelho'}.webp)" href="${o.href}"${o.ext?' target="_blank" rel="sponsored noopener"':''}><i class="bg"></i><i class="pnl"></i><i class="sl"></i><div class="w"><div class="tx"><span class="kick">${o.kick}</span><b class="big">${o.t1}<em>${o.t2||''}</em></b><span class="sub">${o.sub}</span>${o.chips?`<span class="chips">${o.chips.map(c=>`<i>${c}</i>`).join('')}</span>`:''}<span class="cta">${o.cta||'Ver ofertas'} <span>→</span></span></div><div class="ph">${ph(o.p[0],'p1')}${ph(o.p[1],'p2')}${o.off?`<span class="off"><small>até</small>${o.off}%<small>OFF</small></span>`:''}${o.pr?`<span class="pr"><small>${o.prl||'a partir de'}</small>${o.pr}</span>`:''}</div></div></a>`;
 if(ft.length)B.push(S({href:'pecas/fueltech',kick:XM?'Natal Grid 402':'Injeção programável',t1:'FUEL',t2:'TECH',sub:'Módulos, wideband, sensores e chicotes para o seu projeto.',chips:['FT300 · FT450 · FT550','WB-O2 Nano','PS-10B'],off:ftOff,p:[ft[0],ft[1]],pr:R0(Math.min(...ft.map(p=>p.preco)))}));
 if(tb.length)B.push(S({href:'pecas/ofertas-turbo',ac:'#1c8adb',kick:'Linha turbo',t1:'TUR',t2:'BO',sub:'Turbinas, wastegates, blow off e aeroquip para encher com segurança.',chips:['Master Power','Wastegate','Blow off'],p:[tb[0],tb[1]],pr:R0(tbMin)}));
 const pn=withImg.filter(p=>p.categoria==='rodas'&&/pneu/i.test(p.nome)).sort((a,b)=>(b.novo?1:0)-(a.novo?1:0)||a.preco-b.preco);
@@ -669,10 +661,14 @@ const bx=withImg.filter(p=>p.baixou&&p.baixou>p.preco).sort((a,b)=>(b.baixou-b.p
 if(bx.length)B.splice(1,0,S({href:'pecas/ofertas',ac:'#1f9d55',kick:'Preço caiu hoje',t1:'BAI',t2:'XOU',sub:`${bx.length} ${bx.length>1?'peças ficaram':'peça ficou'} mais baratas desde a conferência anterior.`,p:[bx[0],bx[1]],off:Math.round((1-bx[0].preco/bx[0].baixou)*100),pr:R0(bx[0].preco),prl:'por'}));
 }
 if(ve.length)B.push(S({href:'vestuario',kick:'Vestuário racing',t1:'VISTA A',t2:' PISTA',sub:'Camisetas, bonés e moletons de arrancada e clássicos.',chips:['Camisetas','Bonés','Moletons'],cta:'Ver camisetas',p:[ve[0],ve[1]],pr:R0(Math.min(...ve.map(p=>p.preco)))}));
-{const f=B.shift();const bxi=B.findIndex(o=>o.kick==='Preço caiu hoje');const bxo=bxi>-1?B.splice(bxi,1):[];const r=shuf(B);B.length=0;B.push(f,...bxo,...r)}
-/* blocos fixos (antes era carrossel: 1/4 dos cliques da home ia na seta, quase nenhum no banner) */
-const tile=o=>`<a class="pb3" style="--ac:${o.ac||'#e10600'}" href="${o.href}"${o.ext?' target="_blank" rel="sponsored noopener"':''}><span class="k">${o.kick}</span><b class="t">${o.t1}<em>${o.t2||''}</em></b><span class="s">${o.sub}</span><span class="im">${o.p[0]&&o.p[0].img?`<img src="${E(o.p[0].img)}" alt="${E(o.p[0].nome)}" fetchpriority="high">`:''}${o.off?`<i class="of">até ${o.off}% OFF</i>`:''}</span><span class="f">${o.pr?`<span class="pr"><small>${o.prl||'a partir de'}</small>${o.pr}</span>`:'<span></span>'}<span class="c">${o.cta||'Ver ofertas'} →</span></span></a>`;
-const T=document.getElementById('hvT');T.innerHTML=B.slice(0,4).map(tile).join('');
+{const f=B.shift();const r=shuf(B);B.length=0;B.push(f,...r)}
+const T=document.getElementById('hvT'),D=document.getElementById('hvD');T.innerHTML=B.join('');
+const n=B.length;D.innerHTML=B.map((_,i)=>`<button aria-label="Banner ${i+1}"${i?'':' class="on"'}></button>`).join('');
+let i=0,t;const go=k=>{i=(k+n)%n;T.scrollTo({left:T.clientWidth*i,behavior:'smooth'})};const reset=()=>{clearInterval(t);t=setInterval(()=>go(i+1),5500)};
+D.onclick=e=>{const b=[...D.children].indexOf(e.target);if(b>-1){go(b);reset()}};
+document.getElementById('hvL').onclick=()=>{go(i-1);reset()};document.getElementById('hvR').onclick=()=>{go(i+1);reset()};
+T.addEventListener('scroll',()=>{i=Math.round(T.scrollLeft/T.clientWidth);[...D.children].forEach((b,j)=>b.classList.toggle('on',j===i))},{passive:true});
+T.addEventListener('pointerdown',reset);reset();
 
 // só peças de performance/racing nas vitrines da home
 const PERF=p=>{const n=(p.nome||'')+' '+(p.marca||'');if(/original|reposi[cç][aã]o|retrovisor|parachoque|maçaneta|chaveiro|tapete|capa de banco/i.test(n))return false;
