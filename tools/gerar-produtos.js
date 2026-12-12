@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://grid402performance.com.br';
+global.window = global; eval(fs.readFileSync(path.join(__dirname, '..', 'carros.js'), 'utf8'));
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const PRODUTOS = eval(rd('produtos.js') + ';PRODUTOS');
 const CATEGORIAS = eval(rd('produtos.js') + ';CATEGORIAS');
@@ -168,7 +169,7 @@ const CSS = `<style id="pd-css">.pd{max-width:1100px;margin:0 auto;padding:90px 
 .pd .faq{max-width:780px}.pd .faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}.pd .faq summary{font-weight:700;cursor:pointer}.pd .faq p{margin-top:10px;line-height:1.65}
 .pd .sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.pd .sim a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;line-height:1.3}.pd .sim img{width:100%;aspect-ratio:1;object-fit:contain}.pd .sim b{font-size:16px}
 .pd .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.pd .rel a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-weight:600;line-height:1.35}.pd .rel a span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:6px}
-.pd .aff{font-size:13px;color:var(--mut);margin-top:30px}@media(max-width:760px){.pd-top{grid-template-columns:1fr}.pd{padding-top:76px}}</style>`;
+.pd .aff{font-size:13px;color:var(--mut);margin-top:30px}@media(max-width:760px){.pd-top{grid-template-columns:1fr}.pd{padding-top:76px}}.fitp{margin:8px 0 4px;font-size:14.5px;color:#1d1d1f}.fitp a{color:#0a7a35;font-weight:700}.fitp small{color:#86868b;font-size:12px}.fitp.u{color:#6e6e73}</style>`;
 
 const urls = [];
 const mapa = {};
@@ -218,7 +219,7 @@ for (const p of LISTA) {
 
   const main = `<main class="pd"><nav class="crumb"><a href="/">Início</a> › <a href="${cat.href}">${esc(cat.nome)}</a> › ${esc(nomeCurto.slice(0, 60))}</nav>
 <div class="pd-top"><div class="pd-img"><img src="${esc(p.img)}" alt="${esc(nomeCurto)}" width="500" height="500"></div>
-<div><span class="tag">${esc(p.modelo ? (p.tipo || 'Peça') + ' · ' + modNome(p.modelo) : catNome(p.categoria))}</span><h1>${esc(nomeCurto)}</h1><div class="ps">${ps}</div>
+<div><span class="tag">${esc(p.modelo ? (p.tipo || 'Peça') + ' · ' + modNome(p.modelo) : catNome(p.categoria))}</span><h1>${esc(nomeCurto)}</h1>${(() => { const cs = carrosDe(p); return cs.length ? `<p class="fitp">✔ <b>Serve em:</b> ${cs.map(c => `<a href="/loja?carro=${c}">${esc(carroNome(c))}</a>`).join(', ')} <small>(conforme o título do anúncio; confira a compatibilidade no Mercado Livre)</small></p>` : `<p class="fitp u"><b>Peça universal:</b> serve em vários projetos. Confira medidas e conexões no anúncio.</p>`; })()}<div class="ps">${ps}</div>
 <div class="box">${o ? `<s>${brl(p.de)}</s><span class="off">${o}% OFF</span>` : ''}<div class="pr">${brl(p.preco)}</div>
 <a class="buy" href="${p.link}" target="_blank" rel="sponsored noopener">Ver no Mercado Livre →</a><div class="pdact"><button type="button" class="pda" data-g4add data-l="${p.link}" data-n="${esc(nomeCurto)}" data-i="${esc(p.img)}" data-p="${p.preco}">🛒 Adicionar ao carrinho</button><button type="button" class="pdf" data-g4fav data-l="${p.link}" data-n="${esc(nomeCurto)}" data-i="${esc(p.img)}" data-p="${p.preco}">♡ Favoritar</button></div>
 <p class="upd">Preço conferido em ${dataBr}. Compra, pagamento e entrega pelo Mercado Livre, com a garantia de devolução deles.</p></div></div></div>

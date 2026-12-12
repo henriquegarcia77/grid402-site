@@ -64,7 +64,10 @@ body{background:#f2f2f4;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;mar
 @media(max-width:860px){.ltools{width:100%}.lsearch{order:-1;flex:1 1 100%}.ftog{flex:1;justify-content:center}.ltools label{display:none}.pc4 .buy{font-size:0}.pc4 .buy::after{content:'Comprar';font-size:13px}.ltools select{flex:1}.pc4 .bd{font-size:9.5px;padding:3px 7px}.pc4 h3{font-size:11.5px!important}.lband{padding-top:84px}.lband p{font-size:14px}}
 .sov{display:none}@media(max-width:860px){.sov{display:block}}
 .sclose{display:none;position:absolute;top:16px;right:16px;background:#111;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:16px}
-.pgrid>*,.mpgrid>*,.hcats>*{min-width:0}.pgrid h3,.pgrid h4,.pgrid .nm,.mpgrid h3,.mpgrid h4{overflow-wrap:anywhere;hyphens:auto}</style>
+.pgrid>*,.mpgrid>*,.hcats>*{min-width:0}.pgrid h3,.pgrid h4,.pgrid .nm,.mpgrid h3,.mpgrid h4{overflow-wrap:anywhere;hyphens:auto}.carbar{background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:12px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.carbar>b{font-size:14px}.carbar .cars{display:flex;gap:6px;flex-wrap:wrap}.carbar button{border:1px solid #d2d2d7;background:#f5f5f7;border-radius:999px;padding:7px 12px;font:600 13px Inter,sans-serif;cursor:pointer;color:#1d1d1f}.carbar button.on{background:#e10600;border-color:#e10600;color:#fff}.carbar button.x{background:#fff}.carbar small{flex-basis:100%;color:#6e6e73;font-size:12.5px}
+.lres{min-width:0}.carbar{min-width:0;max-width:100%;box-sizing:border-box}.pc4 .fit{display:inline-block;align-self:flex-start;margin:6px 0 2px;background:#0a7a35;color:#fff;font:700 11px Inter,sans-serif;padding:4px 8px;border-radius:6px}.pc4 .fit.u{background:#1d1d1f}
+@media(max-width:860px){.carbar .cars{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.carbar button{white-space:nowrap}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Loja de peças para arrancada e carros antigos","url":"https://grid402performance.com.br/loja","isPartOf":{"@type":"WebSite","name":"Grid 402 Performance","url":"https://grid402performance.com.br/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://grid402performance.com.br/"},{"@type":"ListItem","position":2,"name":"Loja","item":"https://grid402performance.com.br/loja"}]}]}</script>
 </head>
 <body>
@@ -96,7 +99,7 @@ body{background:#f2f2f4;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;mar
       <div class="blk"><h5>Marcas</h5><input type="search" id="bq" placeholder="Digite sua busca…"><div class="blist" id="fBrand"></div></div>
       <div class="blk"><button class="clr" id="clear">Limpar todos os filtros</button></div>
     </aside>
-    <div class="lres"><div class="cnt" id="count"></div><div class="pgrid" id="grid"></div><button class="more" id="moreBtn">Ver mais produtos</button></div>
+    <div class="lres"><div class="carbar" id="carbar"></div><div class="cnt" id="count"></div><div class="pgrid" id="grid"></div><button class="more" id="moreBtn">Ver mais produtos</button></div>
   </div>
 </main>
 
@@ -113,11 +116,14 @@ body{background:#f2f2f4;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;mar
 <script src="header.js?v=12"></script>
 <script src="produtos.js"></script>
 <script src="precos-data.js"></script>
+<script src="carros.js?v=1"></script>
 <script>
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const TOP=["https://meli.la/1bR42xn","https://meli.la/2ufwkyX","https://meli.la/18nSSnr","https://meli.la/2E19FSP","https://meli.la/2YKW1eY","https://meli.la/2mjsDh8","https://meli.la/2PHYAsM","https://meli.la/1PzCW9o"];
-const st={cats:new Set(),brands:new Set(),mods:new Set(),q:'',min:null,max:null,lim:0};
+const st={cats:new Set(),brands:new Set(),mods:new Set(),q:'',min:null,max:null,lim:0,carro:''};
+try{st.carro=localStorage.getItem('g402carro')||''}catch(e){}
+const CK=p=>p._c||(p._c=carrosDe(p));
 let ALL=PRODUTOS.slice();
 const $=id=>document.getElementById(id);
 const cname=id=>(CATEGORIAS.find(c=>c.id===id)||{}).nome||'';
@@ -132,14 +138,17 @@ const ps=p=>{const a=[];if(p.nota)a.push(`<b>★ ${(+p.nota).toFixed(1)}</b>`);i
 const hot=p=>p.ultimas?'<span class="hot ult">ÚLTIMAS UNIDADES</span>':/mil|1000/.test(p.vendidos||'')?'<span class="hot">🔥 MAIS VENDIDO</span>':'';
 const card=p=>{const off=p.de>p.preco?Math.round((1-p.preco/p.de)*100):0;const top=TOP.indexOf(p.link);
  const bd=top>-1?`<span class="bd">⭐ ESCOLHA DO BOX</span>`:off?`<span class="bd">${off}% OFF</span>`:p.preco&&p.preco<=300?`<span class="bd dk">ATÉ R$ 300</span>`:`<span class="bd dk">${(p.tipo||cname(p.categoria)).toUpperCase()}</span>`;
- return `<a class="pc4" href="${p.link}" target="_blank" rel="sponsored noopener"><div class="im">${p.img?`<img src="${p.img}" alt="${p.nome.replace(/"/g,'')}" loading="lazy">`:''}</div>${bd}<div class="mk">${p.modelo&&window.__MOD?((__MOD.find(m=>m.id===p.modelo)||{}).nome||'')+' · ':''}${p.marca}</div>${hot(p)}<h3>${p.nome}</h3>${ps(p)}
+ const fit=st.carro&&CK(p).includes(st.carro)?`<span class="fit">✔ Serve no ${carroNome(st.carro)}</span>`:(st.carro&&!CK(p).length?`<span class="fit u">Universal</span>`:'');
+ return `<a class="pc4" href="${p.link}" target="_blank" rel="sponsored noopener"><div class="im">${p.img?`<img src="${p.img}" alt="${p.nome.replace(/"/g,'')}" loading="lazy">`:''}</div>${bd}${fit}<div class="mk">${p.modelo&&window.__MOD?((__MOD.find(m=>m.id===p.modelo)||{}).nome||'')+' · ':''}${p.marca}</div>${hot(p)}<h3>${p.nome}</h3>${ps(p)}
  ${p.de>p.preco?`<span class="old">${brl(p.de)}</span>`:''}${p.preco?`<div class="pr">${brl(p.preco)}</div>${p.parcelas>1?`<div class="pa">em até ${p.parcelas}x de ${brl(p.preco/p.parcelas)}</div>`:'<div class="pa">no Mercado Livre</div>'}`:'<div class="pr" style="font-size:15px">Ver preço</div>'}
  <div class="bts"><span class="buy">Ver preço no Mercado Livre</span></div></a>`};
 function render(){
-  let L=ALL.filter(p=>(!st.cats.size||st.cats.has(p.categoria))&&(!st.mods.size||st.mods.has(p.modelo))&&(!st.brands.size||st.brands.has(p.marca))&&(!st.q||norm(p.nome+' '+p.marca+' '+cname(p.categoria)+' '+(p.modelo||'')).includes(norm(st.q)))&&(st.min==null||p.preco>=st.min)&&(st.max==null||p.preco<=st.max));
+  drawCarbar();
+  let L=ALL.filter(p=>(!st.carro||CK(p).includes(st.carro)||!CK(p).length)&&(!st.cats.size||st.cats.has(p.categoria))&&(!st.mods.size||st.mods.has(p.modelo))&&(!st.brands.size||st.brands.has(p.marca))&&(!st.q||norm(p.nome+' '+p.marca+' '+cname(p.categoria)+' '+(p.modelo||'')).includes(norm(st.q)))&&(st.min==null||p.preco>=st.min)&&(st.max==null||p.preco<=st.max));
   const s=$('sort').value;
   if(s==='rel')L.sort((a,b)=>{const ia=TOP.indexOf(a.link),ib=TOP.indexOf(b.link);return (ia<0?99:ia)-(ib<0?99:ib)||(b.destaque?1:0)-(a.destaque?1:0)});
   if(s==='novo')L.sort((a,b)=>(b.novo?1:0)-(a.novo?1:0));if(s==='off')L.sort((a,b)=>((b.de>b.preco?(b.de-b.preco)/b.de:0)-(a.de>a.preco?(a.de-a.preco)/a.de:0)));if(s==='menor')L.sort((a,b)=>(a.preco||1e9)-(b.preco||1e9));if(s==='maior')L.sort((a,b)=>b.preco-a.preco);if(s==='az')L.sort((a,b)=>a.nome.localeCompare(b.nome));
+  if(st.carro){const ms=L.filter(p=>CK(p).includes(st.carro)),us=L.filter(p=>!CK(p).includes(st.carro));L=ms.concat(us)}
   const per=innerWidth<=860?10:16;st.lim=st.lim||per;
   $('grid').innerHTML=L.length?L.slice(0,st.lim).map(card).join(''):`<div class="empty">Nenhum produto encontrado com esses filtros.<br><br><button class="more" onclick="document.getElementById('clear').click()">Limpar filtros</button></div>`;
   $('moreBtn').style.display=L.length>st.lim?'':'none';
@@ -168,6 +177,11 @@ if(hp.get('sort')){$('sort').value=hp.get('sort')}
 if(hp.get('q')){st.q=hp.get('q');$('pq').value=st.q}
 if(hp.get('modelo'))st.mods.add(hp.get('modelo'));
 if(hp.get('preco')){const[a,b]=hp.get('preco').split('-');st.min=a?+a:null;st.max=b?+b:null}
+
+function drawCarbar(){const b=$('carbar');if(!b)return;
+ b.innerHTML=`<b>Meu carro:</b><div class="cars">`+CARROS.map(c=>`<button data-car="${c.id}" class="${st.carro===c.id?'on':''}" title="${c.sub}">${c.nome}</button>`).join('')+(st.carro?`<button data-car="" class="x">✕ Todos</button>`:'')+`</div>`+(st.carro?`<small>Mostrando peças para <b>${carroNome(st.carro)}</b> primeiro, depois as universais (FuelTech, bicos, wideband...).</small>`:`<small>Escolha o seu carro e veja primeiro as peças que servem nele.</small>`)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-car]');if(!c)return;st.carro=c.dataset.car;try{localStorage.setItem('g402carro',st.carro)}catch(_){}st.lim=0;render();try{window.clarity&&clarity('set','meu_carro',st.carro||'todos')}catch(_){}});
+if(hp.get('carro')!==null&&hp.get('carro')!==undefined&&new URLSearchParams(location.search).has('carro')){st.carro=hp.get('carro');try{localStorage.setItem('g402carro',st.carro)}catch(_){}}
 
 function fillSide(){
  document.getElementById('fCat').innerHTML=CATEGORIAS.map(c=>`<label class="chk"><span>${c.nome}</span><em>${count(p=>p.categoria===c.id)}</em><input type="checkbox" value="${c.id}" data-f="cats"${st.cats.has(c.id)?' checked':''}></label>`).join('');
