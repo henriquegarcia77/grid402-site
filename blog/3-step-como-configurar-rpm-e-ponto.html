@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>3-step: como configurar rpm, corte e ponto na injeção programável | Grid 402</title>
-<!--seo--><meta name="description" content="Rotação de corte, tipo de corte, atraso de ponto e acionamento: roteiro para configurar 3-step e 2-step na injeção programável com segurança."><meta name="keywords" content="3 step como configurar, 2 step configuração, rpm 3 step, ponto 2 step, corte de ignição, launch injeção programável"><link rel="canonical" href="https://grid402performance.com.br/blog/3-step-como-configurar-rpm-e-ponto"><meta property="og:type" content="article"><meta property="og:title" content="3-step: como configurar rpm, corte e ponto na injeção programável"><meta property="og:description" content="Rotação de corte, tipo de corte, atraso de ponto e acionamento: roteiro para configurar 3-step e 2-step na injeção programável com segurança."><meta property="og:url" content="https://grid402performance.com.br/blog/3-step-como-configurar-rpm-e-ponto"><meta property="og:image" content="https://grid402performance.com.br/og.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"3-step: como configurar rpm, corte e ponto na injeção programável","description":"Rotação de corte, tipo de corte, atraso de ponto e acionamento: roteiro para configurar 3-step e 2-step na injeção programável com segurança.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://grid402performance.com.br/og.jpg","wordCount":1139,"author":{"@type":"Organization","name":"Grid 402 Performance"},"publisher":{"@type":"Organization","name":"Grid 402 Performance","logo":{"@type":"ImageObject","url":"https://grid402performance.com.br/logo.png"}},"mainEntityOfPage":"https://grid402performance.com.br/blog/3-step-como-configurar-rpm-e-ponto"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual a rotação certa do 3-step?","acceptedAnswer":{"@type":"Answer","text":"Não há um valor único. Depende do motor, da turbina e do uso (burnout ou encher turbo). Comece com rotação baixa e suba aos poucos olhando datalogger e comportamento do carro."}},{"@type":"Question","name":"Atrasar muito o ponto no 2-step faz mal?","acceptedAnswer":{"@type":"Answer","text":"Pode fazer. Aumenta muito a temperatura de escape e da turbina. Use o atraso mínimo para atingir a pressão que você precisa e segure o limitador pelo menor tempo possível."}},{"@type":"Question","name":"Corte de ignição ou de combustível?","acceptedAnswer":{"@type":"Answer","text":"Corte de ignição ajuda a encher o turbo, mas esquenta mais e gera estouros. Corte de combustível é mais suave. Em aspirado, o corte de combustível ou um corte de ignição leve costuma bastar."}},{"@type":"Question","name":"Posso usar 3-step no carro de rua?","acceptedAnswer":{"@type":"Answer","text":"O uso é para pista. Na rua, além de desgastar o carro, os estouros e chamas no escape trazem risco e problemas legais."}}]}</script><!--/seo-->
+<!--seo--><meta name="description" content="Acionamento, rpm de corte, tipo de corte, atraso de ponto e datalog: roteiro passo a passo para configurar 3-step e 2-step sem fritar turbina e coletor."><meta name="keywords" content="3 step como configurar, como configurar 3 step, 2 step configuração, rpm 3 step, ponto 2 step, corte de ignição, launch injeção programável, 3 step fueltech"><link rel="canonical" href="https://grid402performance.com.br/blog/3-step-como-configurar-rpm-e-ponto"><meta property="og:type" content="article"><meta property="og:title" content="3-step: como configurar rpm, corte e ponto na injeção programável"><meta property="og:description" content="Acionamento, rpm de corte, tipo de corte, atraso de ponto e datalog: roteiro passo a passo para configurar 3-step e 2-step sem fritar turbina e coletor."><meta property="og:url" content="https://grid402performance.com.br/blog/3-step-como-configurar-rpm-e-ponto"><meta property="og:image" content="https://grid402performance.com.br/og.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"3-step: como configurar rpm, corte e ponto na injeção programável","description":"Acionamento, rpm de corte, tipo de corte, atraso de ponto e datalog: roteiro passo a passo para configurar 3-step e 2-step sem fritar turbina e coletor.","datePublished":"2026-12-11","dateModified":"2026-12-18","image":"https://grid402performance.com.br/og.jpg","wordCount":1574,"author":{"@type":"Organization","name":"Grid 402 Performance"},"publisher":{"@type":"Organization","name":"Grid 402 Performance","logo":{"@type":"ImageObject","url":"https://grid402performance.com.br/logo.png"}},"mainEntityOfPage":"https://grid402performance.com.br/blog/3-step-como-configurar-rpm-e-ponto"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual a rotação certa do 3-step?","acceptedAnswer":{"@type":"Answer","text":"Não há um valor único. Depende do motor, da turbina e do uso (burnout ou encher turbo). Comece com rotação baixa e suba aos poucos olhando datalogger e comportamento do carro."}},{"@type":"Question","name":"Atrasar muito o ponto no 2-step faz mal?","acceptedAnswer":{"@type":"Answer","text":"Pode fazer. Aumenta muito a temperatura de escape e da turbina. Use o atraso mínimo para atingir a pressão que você precisa e segure o limitador pelo menor tempo possível."}},{"@type":"Question","name":"Corte de ignição ou de combustível?","acceptedAnswer":{"@type":"Answer","text":"Corte de ignição ajuda a encher o turbo, mas esquenta mais e gera estouros. Corte de combustível é mais suave. Em aspirado, o corte de combustível ou um corte de ignição leve costuma bastar."}},{"@type":"Question","name":"O 3-step substitui o corte de rotação máxima?","acceptedAnswer":{"@type":"Answer","text":"Não. São funções diferentes. O corte de rotação máxima protege o motor o tempo todo e precisa continuar configurado."}},{"@type":"Question","name":"Posso usar 3-step no carro de rua?","acceptedAnswer":{"@type":"Answer","text":"O uso é para pista. Na rua, além de desgastar o carro, os estouros e chamas no escape trazem risco e problemas legais."}}]}</script><!--/seo-->
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -114,34 +114,34 @@ a:hover .pc-i2,.pcover.big:hover .pc-i2{transform:rotate(16deg) translateY(6px)}
 <body>
 <div id="hdr"></div>
 <div id="prog"></div><div class="hero-cover" id="hc"></div>
-<div class="postwrap"><article class="hero-in" id="art"><h1>3-step: como configurar rpm, corte e ponto na injeção programável</h1><p>Rotação de corte, tipo de corte, atraso de ponto e acionamento: roteiro para configurar 3-step e 2-step na injeção programável com segurança.</p><div class="txt">
-<p>3-step é fácil de instalar e fácil de configurar errado. Na injeção programável, ele e o 2-step se resumem a poucos parâmetros: rotação de corte, tipo de corte, ponto de ignição e, em alguns casos, enriquecimento e alvo de pressão de turbo. O problema é que cada um desses números mexe com temperatura de escape, embreagem, câmbio e turbina. Este guia mostra como pensar cada ajuste, em que ordem testar e quais limites de segurança respeitar.</p>
+<div class="postwrap"><article class="hero-in" id="art"><h1>3-step: como configurar rpm, corte e ponto na injeção programável</h1><p>Acionamento, rpm de corte, tipo de corte, atraso de ponto e datalog: roteiro passo a passo para configurar 3-step e 2-step sem fritar turbina e coletor.</p><div class="txt">
+<p>Para <strong>configurar o 3-step</strong> na injeção programável você define cinco coisas: como ele é acionado (botão, pedal ou condição de velocidade), a rotação de corte, o tipo de corte (ignição, combustível ou misto), o ponto de ignição durante o limitador e, se a central permitir, o enriquecimento. Comece com rotação baixa e pouco atraso de ponto, teste parado em lugar seguro, olhe o datalogger e suba um parâmetro por vez até chegar à pressão ou ao giro que você precisa, sem passar do limite de temperatura de escape.</p>
 <div class="pcards" data-l="https://meli.la/2ufwkyX,https://meli.la/1bR42xn,https://meli.la/1FsF6Wg"></div>
 <img src="img/blog/3-step-como-configurar-rpm-e-ponto-1.svg" alt="Desenho neon de um conta-giros com três marcas de limite e um botão de acionamento" width="800" height="420" loading="lazy" style="width:100%;height:auto;border-radius:18px;margin:8px 0 20px">
 <h2>Revisando: 2-step e 3-step</h2>
-<p>O <b>2-step</b> é o limitador de largada: com o carro parado e o acelerador no fundo, ele segura o motor numa rotação definida até você soltar a embreagem ou o botão. O <b>3-step</b> é um segundo limitador, normalmente acionado por botão, usado para o burnout ou para encher o turbo antes de ir para o 2-step, ou ainda para segurar rotação em outras situações previstas pela central. A diferença conceitual entre eles está explicada em <a href="blog/2-step-3-step-launch-control-diferenca">2-step, 3-step e launch control: qual a diferença</a> e em <a href="blog/3-step-o-que-e-como-funciona">3 step: o que é e como instalar</a>. Aqui o assunto é configuração.</p>
+<p>O <strong>2-step</strong> é o limitador de largada: com o carro parado e o acelerador no fundo, ele segura o motor numa rotação definida até você soltar a embreagem ou o botão. O <strong>3-step</strong> é um segundo limitador, normalmente acionado por botão, usado para o burnout ou para encher o turbo antes de ir para o 2-step, ou ainda para segurar rotação em outras situações previstas pela central. A diferença conceitual entre eles está explicada em <a href="blog/2-step-3-step-launch-control-diferenca">2-step, 3-step e launch control: qual a diferença</a> e em <a href="blog/3-step-o-que-e-como-funciona">3 step: o que é e como instalar</a>. Aqui o assunto é configuração.</p>
 <p>Importante: os nomes dos menus e as opções mudam conforme a marca e o modelo da central. Use este texto como roteiro e confira sempre o manual do seu equipamento.</p>
 <h2>Os parâmetros que você vai encontrar</h2>
 <h3>1. Forma de acionamento</h3>
 <p>A central precisa saber quando ativar cada limitador. As opções mais comuns são:</p>
 <ul>
-<li><b>Botão</b> no volante ou no painel, ligado a uma entrada da central.</li>
-<li><b>Interruptor do pedal de embreagem</b> ou da trava de freio (line lock).</li>
-<li><b>Velocidade</b>: o limitador só funciona abaixo de uma velocidade, para não atuar com o carro andando.</li>
+<li><strong>Botão</strong> no volante ou no painel, ligado a uma entrada da central.</li>
+<li><strong>Interruptor do pedal de embreagem</strong> ou da trava de freio (line lock).</li>
+<li><strong>Velocidade</strong>: o limitador só funciona abaixo de uma velocidade, para não atuar com o carro andando.</li>
 </ul>
 <p>Use sempre uma condição de segurança. Um 3-step que pode ser acionado em movimento por engano corta o motor no meio da pista.</p>
 <h3>2. Rotação de corte</h3>
 <p>É o valor em que o motor fica segurando. Não existe número certo universal: depende de motor, turbina, embreagem, pneu e pista. Comece baixo e suba aos poucos, observando:</p>
 <ul>
-<li><b>No 2-step:</b> se o carro patina, a rotação (ou a pressão de turbo) está alta demais para a pista ou o pneu. Se o carro "afoga" na saída e cai de giro, está baixa demais.</li>
-<li><b>No 3-step para burnout:</b> só o necessário para o pneu aquecer sem sobrecarregar o motor parado. Veja o procedimento em <a href="blog/burnout-arrancada-como-fazer">burnout na arrancada: como fazer certo</a>.</li>
-<li><b>No 3-step para encher turbo:</b> rotação suficiente para gerar pressão, mas nunca acima do limite seguro do motor parado.</li>
+<li><strong>No 2-step:</strong> se o carro patina, a rotação (ou a pressão de turbo) está alta demais para a pista ou o pneu. Se o carro "afoga" na saída e cai de giro, está baixa demais.</li>
+<li><strong>No 3-step para burnout:</strong> só o necessário para o pneu aquecer sem sobrecarregar o motor parado. Veja o procedimento em <a href="blog/burnout-arrancada-como-fazer">burnout na arrancada: como fazer certo</a>.</li>
+<li><strong>No 3-step para encher turbo:</strong> rotação suficiente para gerar pressão, mas nunca acima do limite seguro do motor parado.</li>
 </ul>
 <h3>3. Tipo de corte</h3>
 <ul>
-<li><b>Corte de ignição:</b> a central deixa de disparar algumas centelhas. O combustível que entra queima no escape, o que gera as famosas explosões e ajuda a manter a turbina girando. Em compensação, aumenta muito a temperatura do coletor e da turbina.</li>
-<li><b>Corte de combustível:</b> a central corta a injeção. É mais suave para o escape, mas pode empobrecer cilindros momentaneamente e não ajuda a gerar pressão.</li>
-<li><b>Corte misto:</b> algumas centrais permitem combinar os dois ou escolher a intensidade do corte.</li>
+<li><strong>Corte de ignição:</strong> a central deixa de disparar algumas centelhas. O combustível que entra queima no escape, o que gera as famosas explosões e ajuda a manter a turbina girando. Em compensação, aumenta muito a temperatura do coletor e da turbina.</li>
+<li><strong>Corte de combustível:</strong> a central corta a injeção. É mais suave para o escape, mas pode empobrecer cilindros momentaneamente e não ajuda a gerar pressão.</li>
+<li><strong>Corte misto:</strong> algumas centrais permitem combinar os dois ou escolher a intensidade do corte.</li>
 </ul>
 <h3>4. Ponto de ignição no limitador</h3>
 <p>Atrasar o ponto enquanto o limitador atua é o que faz o turbo encher com o carro parado: a queima termina mais tarde e manda mais energia para o escape. Quanto mais atrasado, mais pressão e mais calor. A regra prática:</p>
@@ -153,32 +153,61 @@ a:hover .pc-i2,.pcover.big:hover .pc-i2{transform:rotate(16deg) translateY(6px)}
 <h3>5. Enriquecimento</h3>
 <p>Algumas centrais permitem acrescentar combustível durante o limitador. Mistura um pouco mais rica ajuda a controlar temperatura, mas exagero lava cilindro e suja vela. Use a <a href="blog/sonda-wideband-o-que-e-qual-comprar">wideband</a> para ver o que está acontecendo.</p>
 <div class="pcards" data-l="https://meli.la/1vsc3j6,https://meli.la/2B4Mg6S,https://meli.la/1yS7rMa"></div>
+<h2>Tabela de referência: o que cada ajuste faz</h2>
+<table><tr><th>Parâmetro</th><th>Se aumentar</th><th>Se diminuir</th></tr>
+<tr><td>Rotação de corte</td><td>Mais pressão e mais tranco na saída; risco de patinar</td><td>Saída mais mansa; risco de o carro "afogar" e cair de giro</td></tr>
+<tr><td>Atraso de ponto</td><td>Turbo enche mais rápido; escape e turbina esquentam mais</td><td>Menos pressão parado; menos calor</td></tr>
+<tr><td>Intensidade do corte de ignição</td><td>Mais estouros e mais energia no escape</td><td>Rotação menos estável no limitador</td></tr>
+<tr><td>Enriquecimento</td><td>Ajuda a controlar temperatura; em excesso suja vela e lava cilindro</td><td>Mistura pode ficar pobre no limitador</td></tr>
+<tr><td>Tempo segurando</td><td>Mais pressão acumulada e muito mais calor</td><td>Menos desgaste de coletor, turbina e válvulas</td></tr>
+</table>
+<p>Os valores exatos dependem do seu conjunto. A tabela serve para você saber para que lado mexer quando o carro não faz o que você quer.</p>
 <h2>Roteiro de configuração passo a passo</h2>
+<ol>
+<li><strong>Instale e teste a entrada:</strong> com o motor desligado, aperte o botão ou o pedal e confirme no painel ou no software que a central reconhece o sinal.</li>
+<li><strong>Programe valores conservadores:</strong> rotação baixa, pouco atraso de ponto e condição de velocidade ativa.</li>
+<li><strong>Teste parado, em lugar seguro:</strong> carro calçado ou com freio bem seguro, motor quente, sem ninguém na frente ou atrás.</li>
+<li><strong>Registre:</strong> use o datalogger da central para ver rotação, pressão, temperatura de escape (se tiver sensor) e lambda durante o limitador.</li>
+<li><strong>Ajuste um parâmetro por vez:</strong> mudou a rotação, teste. Mudou o ponto, teste. Mudar tudo ao mesmo tempo impede saber o que funcionou.</li>
+<li><strong>Valide na pista:</strong> o comportamento real só aparece na largada. Ajuste conforme a patinagem e o tempo de 60 pés, se você mede.</li>
+</ol>
+<h2>Problemas comuns e como resolver</h2>
 <ul>
-<li><b>1. Instale e teste a entrada:</b> com o motor desligado, aperte o botão ou o pedal e confirme no painel ou no software que a central reconhece o sinal.</li>
-<li><b>2. Programe valores conservadores:</b> rotação baixa, pouco atraso de ponto e condição de velocidade ativa.</li>
-<li><b>3. Teste parado, em lugar seguro:</b> carro calçado ou com freio bem seguro, motor quente, sem ninguém na frente ou atrás.</li>
-<li><b>4. Registre:</b> use o datalogger da central para ver rotação, pressão, temperatura de escape (se tiver sensor) e lambda durante o limitador.</li>
-<li><b>5. Ajuste um parâmetro por vez:</b> mudou a rotação, teste. Mudou o ponto, teste. Mudar tudo ao mesmo tempo impede saber o que funcionou.</li>
-<li><b>6. Valide na pista:</b> o comportamento real só aparece na largada. Ajuste conforme a patinagem e o tempo de 60 pés, se você mede.</li>
+<li><strong>A central não entra no limitador:</strong> confira no software se a entrada está configurada com a polaridade certa (aciona com positivo ou com negativo) e se a condição de velocidade ou de TPS está sendo atendida. Muitas centrais exigem acelerador acima de um valor mínimo para armar o 2-step.</li>
+<li><strong>Rotação oscila muito no limitador:</strong> corte muito agressivo ou faixa de histerese curta. Veja se a central permite ajustar a suavidade do corte.</li>
+<li><strong>Turbo não enche parado:</strong> ponto pouco atrasado, rotação baixa demais para a turbina ou vazamento na pressurização. Antes de mexer no mapa, faça um <a href="blog/teste-de-vazamento-pressurizacao-turbo-como-fazer">teste de vazamento na pressurização</a>.</li>
+<li><strong>Carro patina na largada:</strong> rotação ou pressão altas demais para o pneu e a pista. Baixe a rotação do 2-step, reveja a <a href="blog/calibragem-pneu-traseiro-arrancada">calibragem do pneu</a> ou use controle de pressão por tempo.</li>
+<li><strong>Carro "morre" na saída:</strong> rotação baixa demais ou pressão insuficiente no momento da soltura. Suba aos poucos.</li>
+<li><strong>Vela suja depois de usar o limitador:</strong> enriquecimento exagerado ou tempo longo demais segurando.</li>
 </ul>
+<h2>O que olhar no datalogger</h2>
+<p>Depois de cada teste, abra o log e confira canal por canal:</p>
+<ol>
+<li><strong>Rotação</strong>: deve ficar estável no valor programado enquanto o limitador está ativo.</li>
+<li><strong>Pressão de turbo (MAP)</strong>: quanto tempo leva para chegar ao alvo e se estabiliza.</li>
+<li><strong>Ponto de ignição</strong>: confirme que a central está aplicando o valor do limitador, não o do mapa principal.</li>
+<li><strong>Lambda</strong>: veja se a mistura não fica pobre durante o corte.</li>
+<li><strong>Temperatura de escape</strong>, se houver sensor.</li>
+<li><strong>Entrada do botão</strong>: o momento exato em que você acionou e soltou.</li>
+</ol>
 <h2>Segurança: o que respeitar</h2>
 <ul>
-<li><b>Tempo no limitador:</b> segure o mínimo necessário. Ficar muito tempo com ponto atrasado e corte de ignição aquece coletor, turbina e válvulas de escape.</li>
-<li><b>Temperatura de escape:</b> se tiver sensor de EGT, acompanhe. Coletor ficando vermelho é sinal de excesso.</li>
-<li><b>Embreagem e transmissão:</b> rotação e pressão altas no 2-step aumentam o tranco na saída. Semieixos, juntas e diferencial precisam acompanhar.</li>
-<li><b>Escape e cuidados com fogo:</b> corte de ignição gera chama no escape. Não use perto de combustível derramado, mato seco ou pessoas atrás do carro.</li>
-<li><b>Regras do evento:</b> algumas categorias e pistas limitam ou proíbem certos recursos. Leia o regulamento.</li>
-<li><b>Limitador final de rotação:</b> não confunda o 3-step com o corte de rotação máxima do motor. Este último continua necessário e deve ser configurado separadamente.</li>
+<li><strong>Tempo no limitador:</strong> segure o mínimo necessário. Ficar muito tempo com ponto atrasado e corte de ignição aquece coletor, turbina e válvulas de escape.</li>
+<li><strong>Temperatura de escape:</strong> se tiver sensor de EGT, acompanhe. Coletor ficando vermelho é sinal de excesso.</li>
+<li><strong>Embreagem e transmissão:</strong> rotação e pressão altas no 2-step aumentam o tranco na saída. Semieixos, juntas e diferencial precisam acompanhar.</li>
+<li><strong>Escape e cuidados com fogo:</strong> corte de ignição gera chama no escape. Não use perto de combustível derramado, mato seco ou pessoas atrás do carro.</li>
+<li><strong>Regras do evento:</strong> algumas categorias e pistas limitam ou proíbem certos recursos. Leia o regulamento.</li>
+<li><strong>Limitador final de rotação:</strong> não confunda o 3-step com o corte de rotação máxima do motor. Este último continua necessário e deve ser configurado separadamente.</li>
 </ul>
 <h2>Módulo externo ou função da injeção?</h2>
-<p>Em carro carburado ou com ignição convencional, um módulo de 3-step externo ou um módulo de ignição com controle de rotação resolve. Em carro com injeção programável, use a função da própria central: ela já tem acesso ao ponto, ao combustível e ao datalogger, o que torna o ajuste mais preciso. Detalhes da FuelTech na arrancada estão em <a href="blog/fueltech-arrancada-two-step-controle-de-tracao">FuelTech na arrancada: two-step e controle de tração</a>.</p>
+<p>Em carro carburado ou com ignição convencional, um módulo de 3-step externo ou um módulo de ignição com controle de rotação resolve. Em carro com injeção programável, use a função da própria central: ela já tem acesso ao ponto, ao combustível e ao datalogger, o que torna o ajuste mais preciso. Em carro carburado com MSD, veja <a href="blog/2-step-carro-carburado-msd-6al-como-instalar">2-step com MSD 6AL</a>. Detalhes da FuelTech na arrancada estão em <a href="blog/fueltech-arrancada-two-step-controle-de-tracao">FuelTech na arrancada: two-step e controle de tração</a>.</p>
 <h2>Perguntas frequentes</h2>
 <h3>Qual a rotação certa do 3-step?</h3><p>Não há um valor único. Depende do motor, da turbina e do uso (burnout ou encher turbo). Comece com rotação baixa e suba aos poucos olhando datalogger e comportamento do carro.</p>
 <h3>Atrasar muito o ponto no 2-step faz mal?</h3><p>Pode fazer. Aumenta muito a temperatura de escape e da turbina. Use o atraso mínimo para atingir a pressão que você precisa e segure o limitador pelo menor tempo possível.</p>
 <h3>Corte de ignição ou de combustível?</h3><p>Corte de ignição ajuda a encher o turbo, mas esquenta mais e gera estouros. Corte de combustível é mais suave. Em aspirado, o corte de combustível ou um corte de ignição leve costuma bastar.</p>
+<h3>O 3-step substitui o corte de rotação máxima?</h3><p>Não. São funções diferentes. O corte de rotação máxima protege o motor o tempo todo e precisa continuar configurado.</p>
 <h3>Posso usar 3-step no carro de rua?</h3><p>O uso é para pista. Na rua, além de desgastar o carro, os estouros e chamas no escape trazem risco e problemas legais.</p>
-<!--rel--><h2>Leia também</h2><ul class="leia"><li><a href="blog/3-step-o-que-e-como-funciona">3 step: o que é, diferença para 2 step e como instalar no carro turbo</a></li><li><a href="blog/2-step-3-step-launch-control-diferenca">2-step, 3-step e launch control: qual a diferença</a></li><li><a href="blog/fueltech-arrancada-two-step-controle-de-tracao">FuelTech na arrancada: two-step, controle de tração e boost por tempo</a></li></ul><!--/rel-->
+<!--rel--><h2>Leia também</h2><ul class="leia"><li><a href="blog/3-step-o-que-e-como-funciona">3 step: o que é, diferença para 2 step e como instalar no carro turbo</a></li><li><a href="blog/2-step-3-step-launch-control-diferenca">2-step, 3-step e launch control: qual a diferença</a></li><li><a href="blog/fueltech-arrancada-two-step-controle-de-tracao">FuelTech na arrancada: two-step, controle de tração e boost por tempo</a></li><li><a href="blog/2-step-carro-carburado-msd-6al-como-instalar">2-step em carro carburado: como instalar com MSD 6AL e acertar o giro de largada</a></li></ul><!--/rel-->
 </div></article><aside class="promo" id="promo"></aside></div>
 <section class="more"><div class="wrap"><h2>Leia também</h2><div class="mg" id="more"></div></div></section>
 <footer><div class="wrap"><span>© <span id="y"></span> Grid 402 Performance · Compras pelo Mercado Livre</span></div></footer>
@@ -187,7 +216,7 @@ a:hover .pc-i2,.pcover.big:hover .pc-i2{transform:rotate(16deg) translateY(6px)}
 <script src="produtos.js"></script>
 <script src="antigos.js"></script>
 <script src="vestuario.js"></script>
-<script>window.POST_ID="3-step-como-configurar-rpm-e-ponto";</script><script src="posts-lite.js?v=1797008084542"></script>
+<script>window.POST_ID="3-step-como-configurar-rpm-e-ponto";</script><script src="posts-lite.js?v=1797611491772"></script>
 <script src="blogui.js?v=8"></script>
 <script>
 const id=window.POST_ID||new URLSearchParams(location.search).get('id');
