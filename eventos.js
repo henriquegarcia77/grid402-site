@@ -6,7 +6,7 @@
    site         : site oficial (opcional)
    Eventos com data que já passou somem sozinhos da lista "Próximos".
    Coloque data:"" em eventos sem data confirmada (aparecem em "Em breve").
-   Fonte das datas: SPID CUP, FuelTech/imprensa, PascoalDragster, Sympla (conferido em 07/12/2026)
+   Fonte das datas: SPID CUP, FuelTech/imprensa, PascoalDragster, Sympla (conferido em 21/12/2026)
    ========================================================= */
 const EVENTOS = [
   { nome:"Campeonato SMR de Arrancadas de Motos", prova:"Etapa do campeonato SMR de arrancada de motos, com pilotos de várias regiões em diferentes categorias.", metros:201, pista:'Autódromo Internacional de Santa Cruz do Sul.', tipo:"Campeonato", inicio:"2026-12-12", fim:"2026-12-12",
@@ -43,8 +43,12 @@ const EVENTOS = [
     local:"Race Valley e outras pistas", cidade:"Tremembé", uf:"SP",
     desc:"Os carros No Prep mais rápidos se enfrentando nos 201 metros. A edição de São Paulo foi em 22/08/2026; próximas etapas a confirmar.",
     insta:"", ingresso:"", site:"" },
-  { nome:"FT Show — aniversário do Autódromo FuelTech Velopark", prova:"Festa de um ano do Autódromo FuelTech Velopark, com exposição de cerca de mil veículos e apresentações de drift, conforme divulgado pela imprensa especializada. Programação completa e ingressos a confirmar pelo autódromo.", metros:0, pista:'Autódromo FuelTech Velopark.', tipo:"Festival", inicio:"2027-01-23", fim:"2027-01-23",
+  { nome:"FT Show — 1 ano do Autódromo FuelTech Velopark", prova:"Festa de um ano do Autódromo FuelTech Velopark e evento que abre o calendário de 2027: um dia inteiro para todas as tribos, do antigo ao preparado, do off-road ao drift, com cerca de mil veículos em exposição. Antes, de 20 a 22/01, a Caravana FuelTech sai do Dream Car (São Roque/SP), passa pelo Classics Meeting (Curitiba/PR) e chega ao autódromo na sexta (22/01).", metros:0, pista:'Autódromo FuelTech Velopark.', tipo:"Festival", inicio:"2027-01-23", fim:"2027-01-23",
     local:"Autódromo FuelTech Velopark", cidade:"Nova Santa Rita", uf:"RS",
-    desc:"Festa de aniversário do autódromo com exposição e drift. Confira a programação no site do autódromo.",
-    insta:"", ingresso:"", site:"https://www.autodromofueltech.com.br" }
+    desc:"Festa de 1 ano do autódromo, com exposição, drift e a chegada da Caravana FuelTech. Ingressos e programação no site do autódromo.",
+    insta:"", ingresso:"https://autodromofueltech.com.br/perguntas-frequentes/", site:"https://www.autodromofueltech.com.br" },
+  { nome:"Racha de Verão 2027 — Tarumã", prova:"Arrancada noturna para abrir o ano no Autódromo de Tarumã: pista liberada para todos os carros, premiação por categorias de tempo e mata-mata com os 16 mais rápidos.", metros:201, pista:'Autódromo Internacional de Tarumã.', tipo:"Campeonato", inicio:"2027-01-30", fim:"2027-01-30",
+    local:"Autódromo Internacional de Tarumã", cidade:"Viamão", uf:"RS",
+    desc:"Racha de verão a partir das 20h. Ingresso R$ 30 (+ taxa) e estacionamento/exposição R$ 15 na Sympla.",
+    insta:"", ingresso:"https://www.sympla.com.br/evento/racha-de-verao-2027/3675885", site:"" }
 ];
